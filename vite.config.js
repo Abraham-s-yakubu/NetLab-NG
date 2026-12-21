@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { swPrecache } from './scripts/sw-precache.mjs';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), swPrecache()],
   build: {
     target: 'es2020',
     sourcemap: false,

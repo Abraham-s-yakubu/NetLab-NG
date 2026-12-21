@@ -10,6 +10,7 @@ import {
   ZapOff
 } from 'lucide-react';
 import CidrCalculator from './components/CidrCalculator.jsx';
+import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
 const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
 const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
@@ -158,38 +159,23 @@ export default function App({ initialLowData = false }) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-3 pt-3 pb-8 sm:px-5 sm:pt-4">
         {activeTab === 'cidr' && <CidrCalculator />}
-        {activeTab === 'practice' && (
-          <Suspense
-            fallback={
-              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
-                Loading practice trainer…
-              </div>
-            }
-          >
-            <PracticeTrainer />
-          </Suspense>
-        )}
-        {activeTab === 'binary' && (
-          <Suspense
-            fallback={
-              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
-                Loading binary converter…
-              </div>
-            }
-          >
-            <BinaryConverter />
-          </Suspense>
-        )}
-        {activeTab === 'about' && (
-          <Suspense
-            fallback={
-              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
-                Loading offline info…
-              </div>
-            }
-          >
-            <AboutOffline isOnline={isOnline} lowData={lowData} />
-          </Suspense>
+        {activeTab !== 'cidr' && (
+          // Keyed by tab so moving to another screen clears an earlier error.
+          <ScreenErrorBoundary key={activeTab}>
+            <Suspense
+              fallback={
+                <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
+                  Loading…
+                </div>
+              }
+            >
+              {activeTab === 'practice' && <PracticeTrainer />}
+              {activeTab === 'binary' && <BinaryConverter />}
+              {activeTab === 'about' && (
+                <AboutOffline isOnline={isOnline} lowData={lowData} />
+              )}
+            </Suspense>
+          </ScreenErrorBoundary>
         )}
       </main>
     </div>

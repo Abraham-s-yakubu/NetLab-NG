@@ -26,7 +26,21 @@ if (initialLowData) {
   import('./fonts.css');
 }
 
+// On a first visit, fonts load before the service worker takes control. Ask for
+// them again so they are saved. The browser already has them, and Low-data mode
+// loads none.
+function saveLoadedFonts() {
+  document.fonts.ready.then(() => {
+    for (const { name } of performance.getEntriesByType('resource')) {
+      if (name.endsWith('.woff2')) fetch(name).catch(() => {});
+    }
+  });
+}
+
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  navigator.serviceWorker.addEventListener('controllerchange', saveLoadedFonts, {
+    once: true
+  });
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch(() => {
       // Service worker registration is best-effort

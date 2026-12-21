@@ -16,7 +16,7 @@ A free, offline-capable interactive networking trainer built for students prepar
 
 ## Offline PWA & Low-Data Mode
 
-Installable PWA with a hand-written service worker (`public/sw.js`), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
+Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
 
 ## Tech Stack
 
@@ -50,6 +50,16 @@ Both [`vercel.json`](vercel.json) and [`public/_headers`](public/_headers) confi
 - `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
 
 `tests/headers.test.js` verifies both files stay in sync.
+
+### Deploy to Cloudflare
+
+[`wrangler.jsonc`](wrangler.jsonc) serves `dist/` as Workers static assets, including `_headers`.
+
+```bash
+npm run build
+npx wrangler login
+npx wrangler deploy
+```
 
 ## Disclaimer & License
 
