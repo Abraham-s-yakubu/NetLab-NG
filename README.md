@@ -1,5 +1,49 @@
 # NetLab NG
 
-A free, offline-capable interactive networking trainer for students preparing for CCNA / Network+ style exams and for beginners.
+A free, offline-capable interactive networking trainer built for students preparing for CCNA / Network+ style exams and for beginners.
 
-> **Disclaimer:** NetLab NG is an independent educational project by Yakubu Abraham. All practice questions and examples are original. NetLab NG is not affiliated with, endorsed by, or sponsored by Cisco Systems, Inc. or CompTIA, Inc.
+## Milestone 1: IPv4 Subnetting Toolkit
+
+- **IPv4 CIDR Calculator**: Computes network address, broadcast address, first/last usable host, subnet mask, wildcard mask, usable host count, class, and scope (RFC 1918, loopback, APIPA, CGNAT). Handles `/31` (RFC 3021), `/32`, `/0`, and non-boundary host addresses.
+- **Interactive 32-Bit Visual Strip**: Color-coded network vs. host bits grouped by octet; tap any bit to flip it and recalculate live.
+- **Binary / Decimal Converter**: Interactive 8-bit octet bit-weight board (`128..1`) and full 32-bit IPv4 dotted-binary converter.
+- **Offline PWA & Low-Data Mode**: Installable PWA with a hand-written service worker (`public/sw.js`), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations and web fonts.
+
+## Tech Stack
+
+- React 18 + Vite + Tailwind CSS + `lucide-react`
+- Self-hosted fonts (`@fontsource/plus-jakarta-sans`, `@fontsource/jetbrains-mono`)
+- Node.js built-in test runner (`node --test`)
+
+## Local Development
+
+```bash
+npm install
+npm run dev
+```
+
+## Verification
+
+```bash
+npm run validate
+npm test
+npm run build
+npm audit --audit-level=high
+```
+
+## Deployment (Vercel & Cloudflare Workers Static Assets)
+
+Both [`vercel.json`](vercel.json) and [`public/_headers`](public/_headers) configure identical strict security headers:
+- `Content-Security-Policy` with no `unsafe-inline` or `unsafe-eval`, and `frame-ancestors 'none'`
+- `X-Content-Type-Options: nosniff`
+- `X-Frame-Options: DENY`
+- `Referrer-Policy: strict-origin-when-cross-origin`
+- `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`
+
+`tests/headers.test.js` verifies both files stay in sync.
+
+## Disclaimer & License
+
+All examples and practice questions in NetLab NG are original. NetLab NG is an independent educational project by **Yakubu Abraham** and is **not affiliated with, endorsed by, or sponsored by Cisco Systems, Inc. or CompTIA, Inc.**
+
+Licensed under the [MIT License](LICENSE).
