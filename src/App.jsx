@@ -1,14 +1,25 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
-import { Binary, Calculator, Download, Info, Network, WifiOff, ZapOff } from 'lucide-react';
+import {
+  Binary,
+  Calculator,
+  Download,
+  GraduationCap,
+  Info,
+  Network,
+  WifiOff,
+  ZapOff
+} from 'lucide-react';
 import CidrCalculator from './components/CidrCalculator.jsx';
 
 const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
+const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
 const AboutOffline = lazy(() => import('./components/AboutOffline.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
 
 const TABS = [
-  { id: 'cidr', label: 'CIDR Calc', icon: Calculator },
+  { id: 'cidr', label: 'CIDR', icon: Calculator },
+  { id: 'practice', label: 'Practice', icon: GraduationCap },
   { id: 'binary', label: 'Binary', icon: Binary },
   { id: 'about', label: 'Offline', icon: Info }
 ];
@@ -64,7 +75,7 @@ export default function App({ initialLowData = false }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#eef2f7] text-slate-900">
-      <header className="sticky top-0 z-20 px-3 pt-3 pb-1.5 sm:px-5 sm:pt-4">
+      <header className="sm:sticky sm:top-0 z-20 px-3 pt-3 pb-1.5 sm:px-5 sm:pt-4">
         <div className="mx-auto max-w-5xl bento-card px-3.5 py-2.5 sm:px-4 sm:py-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
@@ -119,7 +130,7 @@ export default function App({ initialLowData = false }) {
 
           <nav
             aria-label="Primary sections"
-            className="mt-2.5 grid grid-cols-3 gap-1.5 clay-well p-1"
+            className="mt-2.5 grid grid-cols-4 gap-1 clay-well p-1"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -130,7 +141,7 @@ export default function App({ initialLowData = false }) {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-2 text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                  className={`inline-flex items-center justify-center gap-1 rounded-full px-1.5 sm:px-2.5 py-2 text-[11px] sm:text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                     active
                       ? 'clay-pill-active text-white'
                       : 'border border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60'
@@ -147,6 +158,17 @@ export default function App({ initialLowData = false }) {
 
       <main className="mx-auto w-full max-w-5xl flex-1 px-3 pt-3 pb-8 sm:px-5 sm:pt-4">
         {activeTab === 'cidr' && <CidrCalculator />}
+        {activeTab === 'practice' && (
+          <Suspense
+            fallback={
+              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
+                Loading practice trainer…
+              </div>
+            }
+          >
+            <PracticeTrainer />
+          </Suspense>
+        )}
         {activeTab === 'binary' && (
           <Suspense
             fallback={

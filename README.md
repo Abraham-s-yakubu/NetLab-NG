@@ -7,7 +7,16 @@ A free, offline-capable interactive networking trainer built for students prepar
 - **IPv4 CIDR Calculator**: Computes network address, broadcast address, first/last usable host, subnet mask, wildcard mask, usable host count, class, and scope (RFC 1918, loopback, APIPA, CGNAT). Handles `/31` (RFC 3021), `/32`, `/0`, and non-boundary host addresses.
 - **Interactive 32-Bit Visual Strip**: Color-coded network vs. host bits grouped by octet; tap any bit to flip it and recalculate live.
 - **Binary / Decimal Converter**: Interactive 8-bit octet bit-weight board (`128..1`) and full 32-bit IPv4 dotted-binary converter.
-- **Offline PWA & Low-Data Mode**: Installable PWA with a hand-written service worker (`public/sw.js`), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations and web fonts.
+## Milestone 2: 3-Level Practice Generator
+
+- **Level A (Network / Broadcast / First Host)**: Non-boundary host addresses plus `/31` (RFC 3021) and `/32` edge cases.
+- **Level B (Hosts / Mask Sizing / Wildcard)**: Calculate usable host counts, smallest subnet mask for N hosts (accepts `/prefix` or dotted-decimal), and wildcard masks.
+- **Level C (Equal Subnets & VLSM)**: Split CIDR blocks into equal-sized subnets and solve multi-site VLSM allocations (largest-first sorting with original Nigerian office/branch scenarios).
+- **Worked Steps**: Every answer shows a numbered step-by-step walkthrough and generated subnet/VLSM table, never just the final value.
+
+## Offline PWA & Low-Data Mode
+
+Installable PWA with a hand-written service worker (`public/sw.js`), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
 
 ## Tech Stack
 
