@@ -218,6 +218,44 @@ pre,
   outline-offset: 4px;
 }
 
+/* Walkthrough packet. The mover is as wide as the track minus the packet (w-32),
+   so translating it by 100% of itself carries the packet to the far end. The
+   resting transform is the destination, which is all that shows without motion. */
+.packet-mover {
+  width: calc(100% - 8rem);
+}
+
+.packet-outbound {
+  transform: translateX(100%);
+  animation: packet-outbound 1.1s ease-in-out both;
+}
+
+.packet-inbound {
+  transform: translateX(0);
+  animation: packet-inbound 1.1s ease-in-out both;
+}
+
+@keyframes packet-outbound {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+@keyframes packet-inbound {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+/* Controls that only make sense when animations run. */
+html.low-data .motion-only {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-only {
+    display: none;
+  }
+}
+
 /* Low-data mode: flatten heavy shadows & gradients for battery/GPU efficiency */
 html.low-data .bento-card,
 html.low-data .bento-card-mint,
