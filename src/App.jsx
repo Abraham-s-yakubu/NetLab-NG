@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import {
   Binary,
+  BookOpen,
   Calculator,
   Download,
   Globe,
@@ -17,6 +18,7 @@ const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
 const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
 const AboutOffline = lazy(() => import('./components/AboutOffline.jsx'));
 const WebsiteWalkthrough = lazy(() => import('./components/WebsiteWalkthrough.jsx'));
+const ReferenceCards = lazy(() => import('./components/ReferenceCards.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
 
@@ -24,6 +26,7 @@ const TABS = [
   { id: 'cidr', label: 'CIDR', icon: Calculator, Screen: CidrCalculator },
   { id: 'practice', label: 'Practice', icon: GraduationCap, Screen: PracticeTrainer },
   { id: 'web', label: 'Website', icon: Globe, Screen: WebsiteWalkthrough },
+  { id: 'cards', label: 'Cards', icon: BookOpen, Screen: ReferenceCards },
   { id: 'binary', label: 'Binary', icon: Binary, Screen: BinaryConverter },
   { id: 'about', label: 'Offline', icon: Info, Screen: AboutOffline }
 ];
@@ -136,7 +139,7 @@ export default function App({ initialLowData = false }) {
 
           <nav
             aria-label="Primary sections"
-            className="mt-2.5 grid grid-cols-5 gap-1 clay-well p-1"
+            className="mt-2.5 grid grid-cols-3 min-[360px]:grid-cols-6 gap-1 clay-well p-1"
           >
             {TABS.map((tab) => {
               const Icon = tab.icon;
@@ -147,7 +150,7 @@ export default function App({ initialLowData = false }) {
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
                   aria-current={active ? 'page' : undefined}
-                  className={`inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-2xl sm:rounded-full min-h-11 px-0.5 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                  className={`inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-2xl sm:rounded-full min-h-11 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                     active
                       ? 'clay-pill-active text-white'
                       : 'border border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60'

@@ -21,6 +21,12 @@ A free, offline-capable interactive networking trainer built for students prepar
 - An animated packet shows who sends what. Animation is off in Low-data mode and under `prefers-reduced-motion`.
 - It is deliberately simplified (no routers on the path, TCP rather than HTTP/3), and says so on screen.
 
+## Milestone 4: Reference cards
+
+- Common ports, IP protocol numbers, OSI and TCP/IP layers, and private and special address ranges.
+- Search by word or number. Typing a full IPv4 address shows which special range holds it.
+- Bundled with the app, so it works offline.
+
 ## Offline PWA & Low-Data Mode
 
 Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
