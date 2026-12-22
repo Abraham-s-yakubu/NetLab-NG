@@ -14,6 +14,13 @@ A free, offline-capable interactive networking trainer built for students prepar
 - **Level C (Equal Subnets & VLSM)**: Split CIDR blocks into equal-sized subnets and solve multi-site VLSM allocations (largest-first sorting with original Nigerian office/branch scenarios).
 - **Worked Steps**: Every answer shows a numbered step-by-step walkthrough and generated subnet/VLSM table, never just the final value.
 
+## Milestone 3: What happens when you open a website
+
+- A ten-step walkthrough of DNS lookup, the TCP three-way handshake, the TLS 1.3 handshake and the HTTP request and response.
+- Each step has a plain-language explanation and a "what can go wrong here" note.
+- An animated packet shows who sends what. Animation is off in Low-data mode and under `prefers-reduced-motion`.
+- It is deliberately simplified (no routers on the path, TCP rather than HTTP/3), and says so on screen.
+
 ## Offline PWA & Low-Data Mode
 
 Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
