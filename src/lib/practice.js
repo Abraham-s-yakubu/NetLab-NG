@@ -78,6 +78,89 @@ const SITE_NAMES = [
   'Uyo Desk'
 ];
 
+/** /8, /16 and /24 end between octets, so there is no block size to work out. */
+function endsOnOctet(prefix) {
+  return prefix === 8 || prefix === 16 || prefix === 24;
+}
+
+function levelAHint(mode, sub, ip, prefix, info) {
+  if (prefix === 32) {
+    return 'A /32 is a single address: every bit belongs to the network part.';
+  }
+
+  if (endsOnOctet(prefix)) {
+    const count = prefix / 8;
+    const split = `/${prefix} ends between octets: the first ${count === 1 ? 'octet is' : `${count} octets are`} the network part and the rest is the host part.`;
+    if (mode === 'network') return `${split} Set every host octet to 0.`;
+    if (mode === 'broadcast') return `${split} Set every host octet to 255.`;
+    return `${split} Set every host octet to 0, then add 1.`;
+  }
+
+  if (mode === 'network') {
+    return `Convert /${prefix} to mask ${sub.mask}. Block size in octet ${info.octetNum} is 256 − ${info.maskOctet} = ${info.blockSize}.`;
+  }
+  if (mode === 'broadcast') {
+    return info.octetNum === 4
+      ? 'Find the network address first, then add (block size − 1) in octet 4.'
+      : `Find the network address first, then add (block size − 1) in octet ${info.octetNum} and set every later octet to 255.`;
+  }
+  return `Find the network address of ${ip}/${prefix}, then add 1 to get the first usable host.`;
+}
+
+function usableRangeStep(sub) {
+  return `Usable host range is ${sub.firstHost} – ${sub.lastHost} (${sub.usableHosts.toLocaleString('en-US')} usable hosts).`;
+}
+
+function levelASteps(sub, ip, prefix, info) {
+  if (prefix === 32) {
+    return [
+      `/32 (${sub.mask}) has 0 host bits — it identifies a single host route.`,
+      `Network, broadcast, and host address are all ${sub.network}.`
+    ];
+  }
+  if (prefix === 31) {
+    return [
+      `/31 (${sub.mask}) is an RFC 3021 point-to-point subnet with 2 addresses total.`,
+      `Block size in octet 4 is 2, so the pair starts at an even address: ${sub.network} and ${sub.broadcast}.`,
+      `Under RFC 3021 both addresses are usable endpoints (no separate broadcast address).`
+    ];
+  }
+
+  const convert = `Convert /${prefix} to dotted-decimal mask: ${sub.mask} (${sub.networkBits} network bits, ${sub.hostBits} host bits).`;
+
+  if (endsOnOctet(prefix)) {
+    const count = prefix / 8;
+    const kept = ip.split('.').slice(0, count).join('.');
+    return [
+      convert,
+      `The mask ends between octets, so the ${count === 1 ? 'first octet' : `first ${count} octets`} (${kept}) stay as they are. No block size is needed.`,
+      `Network address: set every host octet to 0 → ${sub.network}.`,
+      `Broadcast address: set every host octet to 255 → ${sub.broadcast}.`,
+      usableRangeStep(sub)
+    ];
+  }
+
+  const k = info.octetNum;
+  const value = Number(ip.split('.')[k - 1]);
+  const start = Number(sub.network.split('.')[k - 1]);
+  const end = Number(sub.broadcast.split('.')[k - 1]);
+  const nextStart = start + info.blockSize;
+  const zeroRest = k < 4 ? ', then set every later octet to 0' : '';
+  const fillRest = k < 4 ? ', and every later octet becomes 255' : '';
+  const blockEnd =
+    nextStart > 255
+      ? `This is the last block in octet ${k}, so it ends at 255`
+      : `The next block starts at ${nextStart}, so this one ends at ${end} in octet ${k}`;
+
+  return [
+    convert,
+    `The interesting octet is octet ${k} (mask value ${info.maskOctet}). Block size = 256 − ${info.maskOctet} = ${info.blockSize}.`,
+    `Find the largest multiple of ${info.blockSize} ≤ ${value}: that is ${start}${zeroRest} → network address = ${sub.network}.`,
+    `${blockEnd}${fillRest} → broadcast = ${sub.broadcast}.`,
+    usableRangeStep(sub)
+  ];
+}
+
 function generateLevelA(rng) {
   const roll = rng();
   const mode = roll < 0.4 ? 'network' : roll < 0.78 ? 'broadcast' : 'first';
@@ -93,47 +176,23 @@ function generateLevelA(rng) {
   const ip = generateNonBoundaryIp(rng, prefix);
   const sub = calculateSubnet(ip, prefix);
   const info = pickInterestingOctetInfo(prefix);
-  const ipOctets = ip.split('.').map(Number);
-  const targetOctetVal = ipOctets[info.octetNum - 1];
-  const netOctetVal = Number(sub.network.split('.')[info.octetNum - 1]);
-  const bcastOctetVal = Number(sub.broadcast.split('.')[info.octetNum - 1]);
 
   let prompt;
   let answer;
-  let hint;
   let topic;
 
   if (mode === 'network') {
     topic = 'Network address';
     prompt = `What is the network address for the host ${ip}/${prefix}?`;
     answer = sub.network;
-    hint = `Convert /${prefix} to mask ${sub.mask}. Block size in octet ${info.octetNum} is 256 − ${info.maskOctet} = ${info.blockSize}.`;
   } else if (mode === 'broadcast') {
     topic = 'Broadcast address';
     prompt = `What is the broadcast address for ${ip}/${prefix}?`;
     answer = sub.broadcast;
-    hint = `Find the network start first, then add (block size − 1) in octet ${info.octetNum} and set remaining octets to 255.`;
   } else {
     topic = 'First usable host';
     prompt = `What is the first usable host address in the subnet containing ${ip}/${prefix}?`;
     answer = sub.firstHost;
-    hint = `Find the network address of ${ip}/${prefix}, then add 1 to get the first usable host.`;
-  }
-
-  const steps = [];
-  if (prefix === 32) {
-    steps.push(`/${prefix} (${sub.mask}) has 0 host bits — it identifies a single host route.`);
-    steps.push(`Network, broadcast, and host address are all ${sub.network}.`);
-  } else if (prefix === 31) {
-    steps.push(`/${prefix} (${sub.mask}) is an RFC 3021 point-to-point subnet with 2 addresses total.`);
-    steps.push(`Block size in octet 4 is 2, so the pair starts at an even address: ${sub.network} and ${sub.broadcast}.`);
-    steps.push(`Under RFC 3021 both addresses are usable endpoints (no separate broadcast address).`);
-  } else {
-    steps.push(`Convert /${prefix} to dotted-decimal mask: ${sub.mask} (${sub.networkBits} network bits, ${sub.hostBits} host bits).`);
-    steps.push(`The interesting octet is octet ${info.octetNum} (mask value ${info.maskOctet}). Block size = 256 − ${info.maskOctet} = ${info.blockSize}.`);
-    steps.push(`Find the largest multiple of ${info.blockSize} ≤ ${targetOctetVal}: that is ${netOctetVal} → network address = ${sub.network}.`);
-    steps.push(`The next subnet starts at ${netOctetVal + info.blockSize} (or set all host bits to 1), so octet ${info.octetNum} ends at ${bcastOctetVal} → broadcast = ${sub.broadcast}.`);
-    steps.push(`Usable host range is ${sub.firstHost} – ${sub.lastHost} (${sub.usableHosts.toLocaleString('en-US')} usable hosts).`);
   }
 
   return {
@@ -144,8 +203,8 @@ function generateLevelA(rng) {
     prompt,
     placeholder: 'e.g. 192.168.10.128',
     answer,
-    hint,
-    steps,
+    hint: levelAHint(mode, sub, ip, prefix, info),
+    steps: levelASteps(sub, ip, prefix, info),
     meta: { ip, prefix, cidr: sub.cidr, subnet: sub }
   };
 }
