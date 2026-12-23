@@ -40,6 +40,13 @@ A free, offline-capable interactive networking trainer built for students prepar
 - **Make the number**, a binary game on the Binary tab.
 - All motion and buzzing is off in Low-data mode and under `prefers-reduced-motion`. No animation library, and no inline styles.
 
+## Beginner lessons
+
+- The **Learn** tab opens first: what a network is, IP addresses, and subnet masks.
+- Each lesson has a few short pages with pictures, then three questions. A wrong choice can be tried again.
+- Underlined words explain themselves when tapped. Lessons and words live in `src/lib/lessons.js`.
+- Finished lessons are saved in `localStorage` on the device.
+
 ## Offline PWA & Low-Data Mode
 
 Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
