@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { PRAISE, bitsToValue, isStreakMilestone, nextTarget, praiseFor } from '../src/lib/fun.js';
+import { PRAISE, bitStatus, bitsToValue, isStreakMilestone, nextTarget, praiseFor } from '../src/lib/fun.js';
 import { motionAllowed } from '../src/lib/motion.js';
 
 test('streaks of 3, 5 and every 10 are celebrated in a bigger way', () => {
@@ -36,4 +36,14 @@ test('motion is off in Low-data mode and under reduced motion', () => {
   assert.equal(motionAllowed(fakeWindow(false, false)), true);
   assert.equal(motionAllowed(fakeWindow(true, false)), false);
   assert.equal(motionAllowed(fakeWindow(false, true)), false);
+});
+
+test('the number game line cannot be misread as a decimal', () => {
+  assert.equal(bitStatus(0, 213), 'You have 0, so you need 213 more');
+  assert.equal(bitStatus(128, 213), 'You have 128, so you need 85 more');
+  assert.equal(bitStatus(240, 213), 'You have 240, which is 27 too many');
+  assert.equal(bitStatus(213, 213), 'Got it! 213 is 11010101.');
+  for (let value = 0; value <= 255; value++) {
+    assert.doesNotMatch(bitStatus(value, 213), /\d\.\s*\d/);
+  }
 });

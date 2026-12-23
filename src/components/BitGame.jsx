@@ -1,16 +1,11 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, RefreshCw } from 'lucide-react';
 import { BIT_WEIGHTS } from '../lib/constants.js';
-import { bitsToValue, nextTarget, praiseFor } from '../lib/fun.js';
+import { bitStatus, bitsToValue, nextTarget, praiseFor } from '../lib/fun.js';
 import { buzz, celebrate } from '../lib/motion.js';
 
 const ALL_OFF = BIT_WEIGHTS.map(() => false);
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-
-function status(value, target) {
-  if (value === target) return `Got it! ${target} is ${target.toString(2).padStart(8, '0')}.`;
-  return value < target ? `${target - value} to go` : `${value - target} too many`;
-}
 
 export default function BitGame() {
   const [target, setTarget] = useState(() => nextTarget(0));
@@ -83,7 +78,7 @@ export default function BitGame() {
       </div>
 
       <p role="status" className="text-center text-sm font-bold text-slate-800">
-        <span className="font-mono">You have {value}.</span> {status(value, target)}
+        {bitStatus(value, target)}
       </p>
 
       <button
