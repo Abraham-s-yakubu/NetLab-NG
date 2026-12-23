@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GLOSSARY, LESSONS, cleanProgress, joinPunctuation, nextLesson, splitTerms } from '../src/lib/lessons.js';
+import { sectionOf } from '../src/lib/navigation.js';
 import { calculateSubnet, classifyIpv4, maskToPrefix, parseIpv4 } from '../src/lib/subnetting.js';
 
 const texts = LESSONS.flatMap((lesson) => lesson.cards.map((card) => card.text));
@@ -39,12 +40,11 @@ test('every tappable word has a meaning and every meaning is used', () => {
 });
 
 test('each lesson has pages, three questions with one marked answer, and a tool to try', () => {
-  const tabs = ['cidr', 'practice', 'web', 'cards', 'binary'];
   assert.equal(new Set(LESSONS.map((item) => item.id)).size, LESSONS.length);
   for (const item of LESSONS) {
     assert.ok(item.cards.length >= 3);
     assert.equal(item.quiz.length, 3);
-    assert.ok(tabs.includes(item.tryIt.tab));
+    assert.ok(sectionOf(item.tryIt.page), item.tryIt.page);
     for (const { options, answer, why, prompt } of item.quiz) {
       assert.ok(prompt && why);
       assert.equal(new Set(options).size, options.length);

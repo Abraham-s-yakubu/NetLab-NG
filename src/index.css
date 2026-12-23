@@ -53,6 +53,23 @@ html.low-data *::after {
   }
 }
 
+/* Room for the fixed bottom bar, and for phone notches and gesture areas. */
+html {
+  scroll-padding-bottom: 6.5rem;
+}
+
+.page-top {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.bottom-nav {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.above-nav {
+  padding-bottom: calc(6rem + env(safe-area-inset-bottom));
+}
+
 body {
   font-family: var(--font-sans);
   background-color: var(--surface-canvas);

@@ -1,22 +1,14 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
-import {
-  Binary,
-  BookOpen,
-  Calculator,
-  Download,
-  Globe,
-  GraduationCap,
-  Info,
-  Network,
-  Route,
-  WifiOff,
-  ZapOff
-} from 'lucide-react';
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { Download, Info, Network, WifiOff, ZapOff } from 'lucide-react';
 import LearnScreen from './components/learn/LearnScreen.jsx';
+import { ABOUT_PAGE, pageFromHash, sectionOf } from './lib/navigation.js';
+import BottomNav from './components/BottomNav.jsx';
+import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
-const BinaryScreen = lazy(() => import('./components/BinaryScreen.jsx'));
+const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
+const BitGame = lazy(() => import('./components/BitGame.jsx'));
 const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
 const AboutOffline = lazy(() => import('./components/AboutOffline.jsx'));
 const WebsiteWalkthrough = lazy(() => import('./components/WebsiteWalkthrough.jsx'));
@@ -24,20 +16,23 @@ const ReferenceCards = lazy(() => import('./components/ReferenceCards.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
 
-const TABS = [
-  { id: 'learn', label: 'Learn', icon: Route, Screen: LearnScreen },
-  { id: 'cidr', label: 'CIDR', icon: Calculator, Screen: CidrCalculator },
-  { id: 'practice', label: 'Practice', icon: GraduationCap, Screen: PracticeTrainer },
-  { id: 'web', label: 'Website', icon: Globe, Screen: WebsiteWalkthrough },
-  { id: 'cards', label: 'Cards', icon: BookOpen, Screen: ReferenceCards },
-  { id: 'binary', label: 'Binary', icon: Binary, Screen: BinaryScreen }
-];
-
-// Reached from the footer, so the tab bar keeps to the learning tools.
-const ABOUT = { id: 'about', Screen: AboutOffline };
+const SCREENS = {
+  lessons: LearnScreen,
+  web: WebsiteWalkthrough,
+  questions: PracticeTrainer,
+  review: PracticeTrainer,
+  game: BitGame,
+  cidr: CidrCalculator,
+  binary: BinaryConverter,
+  cards: ReferenceCards,
+  about: AboutOffline
+};
 
 export default function App({ initialLowData = false }) {
-  const [activeTab, setActiveTab] = useState('learn');
+  const [page, setPage] = useState(() => pageFromHash(window.location.hash));
+  const [dueCount, setDueCount] = useState(0);
+  // Each section reopens where it was left.
+  const lastPages = useRef({});
   const [lowData, setLowData] = useState(initialLowData);
   const [isOnline, setIsOnline] = useState(
     typeof navigator !== 'undefined' ? navigator.onLine : true
@@ -63,6 +58,27 @@ export default function App({ initialLowData = false }) {
     };
   }, []);
 
+  useEffect(() => {
+    const onHistory = () => setPage(pageFromHash(window.location.hash));
+    window.addEventListener('popstate', onHistory);
+    return () => window.removeEventListener('popstate', onHistory);
+  }, []);
+
+  const section = sectionOf(page);
+
+  useEffect(() => {
+    if (section) lastPages.current[section.id] = page;
+  }, [section, page]);
+
+  const navigate = (next) => {
+    if (next === page) return;
+    window.history.pushState(null, '', `#${next}`);
+    setPage(next);
+    window.scrollTo(0, 0);
+  };
+
+  const openSection = (next) => navigate(lastPages.current[next.id] ?? next.pages[0].id);
+
   const toggleLowData = () => {
     const next = !lowData;
     setLowData(next);
@@ -79,7 +95,12 @@ export default function App({ initialLowData = false }) {
     }
   };
 
-  const { Screen } = [...TABS, ABOUT].find((tab) => tab.id === activeTab);
+  const Screen = SCREENS[page];
+  // Questions and Review are one screen, so moving between them keeps its state.
+  const screenKey = page === 'review' ? 'questions' : page;
+  const pageModes = section?.pages.map((item) =>
+    item.id === 'review' ? { ...item, badge: dueCount, badgeLabel: 'due' } : item
+  );
 
   const handleInstall = async () => {
     if (!installPrompt) return;
@@ -89,8 +110,8 @@ export default function App({ initialLowData = false }) {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#eef2f7] text-slate-900">
-      <header className="sm:sticky sm:top-0 z-20 px-3 pt-3 pb-1.5 sm:px-5 sm:pt-4">
-        <div className="mx-auto max-w-5xl bento-card px-3.5 py-2.5 sm:px-4 sm:py-3">
+      <header className="page-top px-4 pb-1">
+        <div className="mx-auto max-w-5xl">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center text-white">
@@ -141,38 +162,21 @@ export default function App({ initialLowData = false }) {
               </button>
             </div>
           </div>
-
-          <nav
-            aria-label="Primary sections"
-            className="mt-2.5 grid grid-cols-3 min-[360px]:grid-cols-6 gap-1 clay-well p-1"
-          >
-            {TABS.map((tab) => {
-              const Icon = tab.icon;
-              const active = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  onClick={() => setActiveTab(tab.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className={`inline-flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 rounded-2xl sm:rounded-full min-h-11 sm:px-2.5 py-1.5 text-[11px] sm:text-xs font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                    active
-                      ? 'clay-pill-active text-white'
-                      : 'border border-transparent text-slate-600 hover:text-slate-900 hover:bg-white/60'
-                  }`}
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{tab.label}</span>
-                </button>
-              );
-            })}
-          </nav>
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3 pt-3 pb-8 sm:px-5 sm:pt-4">
-        {/* Keyed by tab so moving to another screen clears an earlier error. */}
-        <ScreenErrorBoundary key={activeTab}>
+      <main className="mx-auto w-full max-w-5xl flex-1 space-y-4 px-3 pt-3 pb-4 sm:px-5 sm:pt-4">
+        {pageModes?.length > 1 && (
+          <ModeSwitch
+            label={`${section.label} pages`}
+            modes={pageModes}
+            value={page}
+            onChange={navigate}
+          />
+        )}
+
+        {/* Keyed by screen so moving to another one clears an earlier error. */}
+        <ScreenErrorBoundary key={screenKey}>
           <Suspense
             fallback={
               <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
@@ -181,23 +185,31 @@ export default function App({ initialLowData = false }) {
             }
           >
             <div className="screen-enter">
-              <Screen isOnline={isOnline} lowData={lowData} onNavigate={setActiveTab} />
+              <Screen
+                page={page}
+                isOnline={isOnline}
+                lowData={lowData}
+                onNavigate={navigate}
+                onDueChange={setDueCount}
+              />
             </div>
           </Suspense>
         </ScreenErrorBoundary>
       </main>
 
-      <footer className="pb-4 text-center">
+      <footer className="above-nav text-center">
         <button
           type="button"
-          onClick={() => setActiveTab(ABOUT.id)}
-          aria-current={activeTab === ABOUT.id ? 'page' : undefined}
+          onClick={() => navigate(ABOUT_PAGE)}
+          aria-current={page === ABOUT_PAGE ? 'page' : undefined}
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-slate-600 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
           About and offline use
         </button>
       </footer>
+
+      <BottomNav active={section?.id} onSelect={openSection} />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import LessonView from './LessonView.jsx';
 import { LESSONS, cleanProgress, nextLesson } from '../../lib/lessons.js';
@@ -7,9 +7,32 @@ import { readJson, writeJson } from '../../lib/storage.js';
 const PROGRESS_KEY = 'netlab-lessons-v1';
 const storage = () => localStorage;
 
+/** The open lesson is noted in history, so the phone's back button closes it. */
+function lessonInHistory() {
+  const id = window.history.state?.lesson;
+  return LESSONS.some((lesson) => lesson.id === id) ? id : null;
+}
+
 export default function LearnScreen({ onNavigate }) {
   const [done, setDone] = useState(() => cleanProgress(readJson(storage, PROGRESS_KEY, [])));
-  const [openId, setOpenId] = useState(null);
+  const [openId, setOpenId] = useState(lessonInHistory);
+
+  useEffect(() => {
+    const onHistory = () => setOpenId(lessonInHistory());
+    window.addEventListener('popstate', onHistory);
+    return () => window.removeEventListener('popstate', onHistory);
+  }, []);
+
+  const openLesson = (id) => {
+    window.history.pushState({ lesson: id }, '', '#lessons');
+    setOpenId(id);
+  };
+
+  // Moving to the next lesson replaces this one, so back still leads to the list.
+  const openFollowing = (id) => {
+    window.history.replaceState({ lesson: id }, '', '#lessons');
+    setOpenId(id);
+  };
 
   const finish = useCallback((id) => {
     setDone((previous) => {
@@ -27,8 +50,8 @@ export default function LearnScreen({ onNavigate }) {
         lesson={LESSONS[index]}
         following={LESSONS[index + 1]}
         onFinish={finish}
-        onExit={() => setOpenId(null)}
-        onOpen={setOpenId}
+        onExit={() => window.history.back()}
+        onOpen={openFollowing}
         onNavigate={onNavigate}
       />
     );
@@ -55,7 +78,7 @@ export default function LearnScreen({ onNavigate }) {
             <li key={lesson.id}>
               <button
                 type="button"
-                onClick={() => setOpenId(lesson.id)}
+                onClick={() => openLesson(lesson.id)}
                 className="bento-card flex w-full items-center gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
               >
                 <span className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center font-bold text-white">

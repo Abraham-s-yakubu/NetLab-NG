@@ -110,7 +110,7 @@ export default function LessonView({ lesson, following, onFinish, onExit, onOpen
                 )}
                 <button
                   type="button"
-                  onClick={() => onNavigate(lesson.tryIt.tab)}
+                  onClick={() => onNavigate(lesson.tryIt.page)}
                   className={following ? SECONDARY : PRIMARY}
                 >
                   {lesson.tryIt.label}

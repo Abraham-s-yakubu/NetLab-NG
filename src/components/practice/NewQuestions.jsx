@@ -63,50 +63,36 @@ export default function NewQuestions({ onMiss }) {
 
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-        <section
-          aria-label="Practice difficulty levels"
-          className="lg:col-span-7 bento-card p-4 sm:p-5 flex flex-col justify-between gap-3"
-        >
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-              Choose Difficulty
-            </h2>
-            <p className="text-xs text-slate-600 mt-0.5">
-              Original questions with step-by-step worked math after every answer.
-            </p>
-          </div>
-          <div className="grid grid-cols-3 gap-2">
-            {LEVELS.map((item) => {
-              const active = level === item.id;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => handleSelectLevel(item.id)}
-                  aria-pressed={active}
-                  className={`flex flex-col items-center justify-center rounded-2xl px-2 py-2.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                    active
-                      ? 'clay-pill-active text-white'
-                      : 'clay-control text-slate-700 hover:text-teal-900'
+      <section aria-label="Level and score" className="bento-card p-3 space-y-2">
+        <div className="grid grid-cols-3 gap-2">
+          {LEVELS.map((item) => {
+            const active = level === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => handleSelectLevel(item.id)}
+                aria-pressed={active}
+                className={`flex flex-col items-center justify-center rounded-2xl px-2 py-2.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+                  active
+                    ? 'clay-pill-active text-white'
+                    : 'clay-control text-slate-700 hover:text-teal-900'
+                }`}
+              >
+                <span className="text-xs font-bold leading-tight">{item.label}</span>
+                <span
+                  className={`text-[10px] mt-0.5 leading-tight ${
+                    active ? 'text-teal-100' : 'text-slate-500'
                   }`}
                 >
-                  <span className="text-xs font-bold leading-tight">{item.label}</span>
-                  <span
-                    className={`text-[10px] mt-0.5 leading-tight ${
-                      active ? 'text-teal-100' : 'text-slate-500'
-                    }`}
-                  >
-                    {item.sub}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </section>
-
+                  {item.sub}
+                </span>
+              </button>
+            );
+          })}
+        </div>
         <ScorePanel stats={stats} onReset={() => save({ level, stats: EMPTY_SCORE })} />
-      </div>
+      </section>
 
       <QuestionCard
         key={question.seed}

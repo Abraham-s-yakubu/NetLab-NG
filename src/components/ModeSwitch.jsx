@@ -1,4 +1,7 @@
-/** Two or more equal buttons that switch between parts of one screen. */
+/**
+ * Two or more equal buttons that switch between parts of one screen. A mode may
+ * carry a `badge` count, read out with its `badgeLabel`.
+ */
 export default function ModeSwitch({ label, modes, value, onChange }) {
   return (
     <div role="group" aria-label={label} className="bento-card grid grid-flow-col auto-cols-fr gap-1.5 p-2">
@@ -13,6 +16,12 @@ export default function ModeSwitch({ label, modes, value, onChange }) {
           }`}
         >
           {item.label}
+          {item.badge > 0 && (
+            <span className="ml-1.5 inline-block min-w-5 rounded-full bg-amber-200 px-1.5 text-[11px] text-amber-950">
+              {item.badge}
+              <span className="sr-only"> {item.badgeLabel}</span>
+            </span>
+          )}
         </button>
       ))}
     </div>
