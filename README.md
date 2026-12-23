@@ -27,6 +27,12 @@ A free, offline-capable interactive networking trainer built for students prepar
 - Search by word or number. Typing a full IPv4 address shows which special range holds it.
 - Bundled with the app, so it works offline.
 
+## Milestone 5: Spaced-repetition review
+
+- A question answered wrong in Practice is saved to Review, in five Leitner boxes.
+- Box 1 is due at once; boxes 2 to 5 wait 1, 3, 7 and 14 days. A right answer from box 5 removes the card.
+- Only the level, random seed, box and due date are saved, in `localStorage` on the device.
+
 ## Offline PWA & Low-Data Mode
 
 Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
