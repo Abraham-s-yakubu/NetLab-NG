@@ -37,15 +37,19 @@ A free, offline-capable interactive networking trainer built for students prepar
 
 - A stamp and confetti on correct answers, with a bigger burst for streaks, and a short buzz on phones that vibrate.
 - A gentle shake on wrong answers, and small transitions between screens.
-- **Make the number**, a binary game on the Binary tab.
+- **Make the number**, a binary game under Practice.
 - All motion and buzzing is off in Low-data mode and under `prefers-reduced-motion`. No animation library, and no inline styles.
 
 ## Beginner lessons
 
-- The **Learn** tab opens first: what a network is, IP addresses, and subnet masks.
+- The **Learn** section opens first: what a network is, IP addresses, and subnet masks.
 - Each lesson has a few short pages with pictures, then three questions. A wrong choice can be tried again.
 - Underlined words explain themselves when tapped. Lessons and words live in `src/lib/lessons.js`.
 - Finished lessons are saved in `localStorage` on the device.
+
+## Navigation
+
+A bottom bar with four sections: **Learn** (lessons, how websites load), **Practice** (questions, review, number game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
 
 ## Offline PWA & Low-Data Mode
 

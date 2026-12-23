@@ -1,0 +1,51 @@
+/**
+ * The app's map: four sections in the bottom bar, each with one or more pages.
+ * The page is kept in the address after '#', so the phone's back button works.
+ */
+
+export const SECTIONS = [
+  {
+    id: 'learn',
+    label: 'Learn',
+    pages: [
+      { id: 'lessons', label: 'Lessons' },
+      { id: 'web', label: 'How websites load' }
+    ]
+  },
+  {
+    id: 'practice',
+    label: 'Practice',
+    pages: [
+      { id: 'questions', label: 'Questions' },
+      { id: 'review', label: 'Review' },
+      { id: 'game', label: 'Number game' }
+    ]
+  },
+  {
+    id: 'tools',
+    label: 'Tools',
+    pages: [
+      { id: 'cidr', label: 'Subnet calculator' },
+      { id: 'binary', label: 'Binary converter' }
+    ]
+  },
+  {
+    id: 'reference',
+    label: 'Reference',
+    pages: [{ id: 'cards', label: 'Cards' }]
+  }
+];
+
+export const HOME_PAGE = 'lessons';
+export const ABOUT_PAGE = 'about';
+
+/** The section holding a page, or undefined for the About page. */
+export function sectionOf(page) {
+  return SECTIONS.find((section) => section.pages.some((item) => item.id === page));
+}
+
+/** Anything unknown in the address leads home. */
+export function pageFromHash(hash) {
+  const page = String(hash).replace(/^#/, '');
+  return page === ABOUT_PAGE || sectionOf(page) ? page : HOME_PAGE;
+}

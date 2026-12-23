@@ -152,7 +152,7 @@ export const LESSONS = [
         why: 'Wi-Fi is only a way of joining a network. You can have Wi-Fi with no internet.'
       }
     ],
-    tryIt: { tab: 'web', label: 'Watch a website load' }
+    tryIt: { page: 'web', label: 'Watch a website load' }
   },
   {
     id: 'ip-addresses',
@@ -219,7 +219,7 @@ export const LESSONS = [
         why: 'It starts with 192.168. The private 172 range stops at 172.31.'
       }
     ],
-    tryIt: { tab: 'binary', label: 'Make numbers out of bits' }
+    tryIt: { page: 'game', label: 'Make numbers out of bits' }
   },
   {
     id: 'subnet-masks',
@@ -292,7 +292,7 @@ export const LESSONS = [
         why: 'There are 256 addresses, less the network address and the broadcast address.'
       }
     ],
-    tryIt: { tab: 'cidr', label: 'Try masks in the CIDR tool' }
+    tryIt: { page: 'cidr', label: 'Try masks in the calculator' }
   }
 ];
 
