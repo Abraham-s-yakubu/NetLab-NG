@@ -2,9 +2,15 @@ import { useCallback, useEffect, useState } from 'react';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import LessonView from './LessonView.jsx';
 import { LESSONS, cleanProgress, nextLesson } from '../../lib/lessons.js';
+import {
+  DONE_KEY,
+  PLACE_KEY,
+  cleanPlaces,
+  describeStep
+} from '../../lib/lessonPlace.js';
+import { ABOUT_PAGE } from '../../lib/navigation.js';
 import { readJson, writeJson } from '../../lib/storage.js';
 
-const PROGRESS_KEY = 'netlab-lessons-v1';
 const storage = () => localStorage;
 
 /** The open lesson is noted in history, so the phone's back button closes it. */
@@ -14,7 +20,7 @@ function lessonInHistory() {
 }
 
 export default function LearnScreen({ onNavigate }) {
-  const [done, setDone] = useState(() => cleanProgress(readJson(storage, PROGRESS_KEY, [])));
+  const [done, setDone] = useState(() => cleanProgress(readJson(storage, DONE_KEY, [])));
   const [openId, setOpenId] = useState(lessonInHistory);
 
   useEffect(() => {
@@ -34,13 +40,25 @@ export default function LearnScreen({ onNavigate }) {
     setOpenId(id);
   };
 
-  const finish = useCallback((id) => {
-    setDone((previous) => {
-      const next = cleanProgress([...previous, id]);
-      writeJson(storage, PROGRESS_KEY, next);
+  const [places, setPlaces] = useState(() => cleanPlaces(readJson(storage, PLACE_KEY, {})));
+
+  const savePlace = useCallback((id, place) => {
+    setPlaces((previous) => {
+      const next = cleanPlaces({ ...previous, [id]: place });
+      writeJson(storage, PLACE_KEY, next);
       return next;
     });
   }, []);
+
+  const finish = useCallback((id) => {
+    setDone((previous) => {
+      const next = cleanProgress([...previous, id]);
+      writeJson(storage, DONE_KEY, next);
+      return next;
+    });
+    // A finished lesson starts from the top next time.
+    savePlace(id, null);
+  }, [savePlace]);
 
   const index = LESSONS.findIndex((lesson) => lesson.id === openId);
   if (index >= 0) {
@@ -49,6 +67,8 @@ export default function LearnScreen({ onNavigate }) {
         key={openId}
         lesson={LESSONS[index]}
         following={LESSONS[index + 1]}
+        start={places[openId]}
+        onPlace={savePlace}
         onFinish={finish}
         onExit={() => window.history.back()}
         onOpen={openFollowing}
@@ -74,6 +94,7 @@ export default function LearnScreen({ onNavigate }) {
       <ol className="space-y-2.5">
         {LESSONS.map((lesson, number) => {
           const finished = done.includes(lesson.id);
+          const place = places[lesson.id];
           return (
             <li key={lesson.id}>
               <button
@@ -86,7 +107,9 @@ export default function LearnScreen({ onNavigate }) {
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-bold text-slate-900">{lesson.title}</span>
-                  <span className="block text-xs text-slate-600">{lesson.summary}</span>
+                  <span className="block text-xs text-slate-600">
+                    {place ? `Continue at ${describeStep(lesson, place.step)}` : lesson.summary}
+                  </span>
                 </span>
                 {finished ? (
                   <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-teal-800">
@@ -105,6 +128,17 @@ export default function LearnScreen({ onNavigate }) {
           );
         })}
       </ol>
+
+      <p className="text-center text-xs text-slate-600">
+        Progress saves on this phone.{' '}
+        <button
+          type="button"
+          onClick={() => onNavigate(ABOUT_PAGE)}
+          className="min-h-11 rounded font-semibold text-teal-800 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+        >
+          Back it up
+        </button>
+      </p>
     </div>
   );
 }

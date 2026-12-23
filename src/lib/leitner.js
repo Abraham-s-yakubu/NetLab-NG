@@ -7,6 +7,7 @@
 export const BOX_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7, 5: 14 };
 export const LAST_BOX = 5;
 export const MAX_CARDS = 200;
+export const DECK_KEY = 'netlab-review-v1';
 
 /** Midnight (local time) `days` after `now`, so "tomorrow" means any time tomorrow. */
 export function dayAfter(now, days) {

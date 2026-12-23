@@ -1,8 +1,12 @@
 import { ShieldCheck, Wifi, WifiOff, ZapOff } from 'lucide-react';
+import Backup from './Backup.jsx';
 
 export default function AboutOffline({ isOnline, lowData }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+      <div className="md:col-span-12">
+        <Backup />
+      </div>
       <section className="md:col-span-7 bento-card p-5 space-y-3">
         <h2 className="text-sm font-bold text-slate-900">
           Offline &amp; Low-Data Design

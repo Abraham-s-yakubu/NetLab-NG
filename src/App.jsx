@@ -205,7 +205,7 @@ export default function App({ initialLowData = false }) {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-slate-600 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
-          About and offline use
+          About, backup and offline use
         </button>
       </footer>
 
