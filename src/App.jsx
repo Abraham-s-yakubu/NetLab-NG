@@ -7,6 +7,7 @@ import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
+const HomeNetwork = lazy(() => import('./components/HomeNetwork.jsx'));
 const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
 const BitGame = lazy(() => import('./components/BitGame.jsx'));
 const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
@@ -18,6 +19,7 @@ const LOW_DATA_KEY = 'netlab-low-data';
 
 const SCREENS = {
   lessons: LearnScreen,
+  home: HomeNetwork,
   web: WebsiteWalkthrough,
   questions: PracticeTrainer,
   review: PracticeTrainer,

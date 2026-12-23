@@ -152,7 +152,7 @@ export const LESSONS = [
         why: 'Wi-Fi is only a way of joining a network. You can have Wi-Fi with no internet.'
       }
     ],
-    tryIt: { page: 'web', label: 'Watch a website load' }
+    tryIt: { page: 'home', label: 'Explore a home network' }
   },
   {
     id: 'ip-addresses',
