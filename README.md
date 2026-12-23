@@ -48,6 +48,11 @@ A free, offline-capable interactive networking trainer built for students prepar
 - Any lesson can be opened in any order. Inside one, a menu jumps to another lesson and the progress bar jumps to a page or question.
 - A lesson left half way resumes there. A lesson counts as done once all its questions are answered.
 
+## Home network explorer
+
+- Tap the phone, router, provider or web server to see what it does and how it can fail.
+- Watch a request and reply hop by hop, with the from and to addresses changing at the router (NAT).
+
 ## Progress and backup
 
 - No accounts. Finished lessons, places in lessons and the review list are saved in `localStorage` on the device.
@@ -55,7 +60,7 @@ A free, offline-capable interactive networking trainer built for students prepar
 
 ## Navigation
 
-A bottom bar with four sections: **Learn** (lessons, how websites load), **Practice** (questions, review, number game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
+A bottom bar with four sections: **Learn** (lessons, home network, websites), **Practice** (questions, review, number game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
 
 ## Offline PWA & Low-Data Mode
 
