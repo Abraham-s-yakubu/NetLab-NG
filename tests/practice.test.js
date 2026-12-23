@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createRng, generateQuestion, checkAnswer } from '../src/lib/practice.js';
+import {
+  createRng,
+  generateQuestion,
+  checkAnswer,
+  questionFromSeed
+} from '../src/lib/practice.js';
 import { formatIpv4, prefixToMaskInt } from '../src/lib/subnetting.js';
 
 test('generateQuestion produces valid self-consistent questions across levels A, B, and C', () => {
@@ -65,4 +70,43 @@ test('level A includes /31 and /32 edge cases over multiple seeds', () => {
   }
   assert.ok(prefixes.has(31), 'Expected level A to generate /31 edge cases');
   assert.ok(prefixes.has(32), 'Expected level A to generate /32 edge cases');
+});
+
+test('saved review cards still rebuild the same questions', () => {
+  // [seed, id] pairs recorded before the worked steps were rewritten.
+  const pinned = [
+    [0, 'a-network-10.36.113.139-16'],
+    [16, 'a-broadcast-192.168.94.87-20'],
+    [13, 'a-broadcast-10.12.9.2-24'],
+    [11, 'a-broadcast-172.25.205.137-26'],
+    [10, 'a-broadcast-192.168.193.117-31'],
+    [24, 'a-network-10.22.127.30-32']
+  ];
+  for (const [seed, id] of pinned) assert.equal(questionFromSeed('a', seed).id, id);
+});
+
+test('/16 and /24 are explained with whole octets, not a block size of 1', () => {
+  for (let seed = 0; seed < 2000; seed++) {
+    const q = questionFromSeed('a', seed);
+    const { prefix, subnet } = q.meta;
+    if (prefix !== 16 && prefix !== 24) continue;
+    const text = [q.hint, ...q.steps].join(' ');
+    assert.doesNotMatch(text, /Block size|256/, q.id);
+    assert.ok(text.includes(`to 0 → ${subnet.network}.`), q.id);
+    assert.ok(text.includes(`to 255 → ${subnet.broadcast}.`), q.id);
+  }
+});
+
+test('no worked step points past 255', () => {
+  let lastBlocks = 0;
+  for (let seed = 0; seed < 4000; seed++) {
+    const q = questionFromSeed('a', seed);
+    assert.doesNotMatch(q.steps.join(' '), /starts at (25[6-9]|2[6-9]\d|[3-9]\d\d)\b/, q.id);
+    if (q.steps.some((step) => step.startsWith('This is the last block'))) {
+      lastBlocks++;
+      const octet = Number(q.steps[3].match(/octet (\d)/)[1]);
+      assert.equal(q.meta.subnet.broadcast.split('.')[octet - 1], '255', q.id);
+    }
+  }
+  assert.ok(lastBlocks > 0);
 });
