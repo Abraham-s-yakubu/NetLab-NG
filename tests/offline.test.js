@@ -46,4 +46,6 @@ test('the build fails if sw.js loses its placeholder lines', (t) => {
 test('wrangler serves the Vite build folder', () => {
   const config = JSON.parse(fs.readFileSync(path.join(root, 'wrangler.jsonc'), 'utf8'));
   assert.equal(config.assets.directory, './dist');
+  // `wrangler preview`, which builds pull request branches, needs this block.
+  assert.ok(config.previews);
 });

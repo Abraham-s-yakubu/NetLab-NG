@@ -419,3 +419,18 @@ export function checkAnswer(question, userInput) {
 
   return { correct: false, expectedDisplay: '', invalidFormat: true };
 }
+
+export function randomSeed() {
+  return Math.floor(Math.random() * 2 ** 32);
+}
+
+/** The same level and seed always give the same question, so only those are saved. */
+export function questionFromSeed(level, seed) {
+  return { ...generateQuestion(level, createRng(seed)), seed };
+}
+
+/** False when the learner has typed nothing, which should not count as a miss. */
+export function hasAnswer(question, input) {
+  const values = question.kind === 'vlsm' ? Object.values(input ?? {}) : [input];
+  return values.some((value) => String(value ?? '').trim() !== '');
+}
