@@ -1,11 +1,23 @@
+import { useEffect } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
+import { buzz, celebrate } from '../../lib/motion.js';
 
 /** Feedback and worked steps, shown after every answer. */
-export default function WorkedSolution({ question, result, note }) {
+export default function WorkedSolution({ question, result, note, praise }) {
+  // Runs once when the answer is marked; this panel closes before the next one.
+  useEffect(() => {
+    if (!result.correct) {
+      buzz([20, 40, 20]);
+      return undefined;
+    }
+    buzz(40);
+    return praise ? celebrate(praise) : undefined;
+  }, []);
+
   return (
       <section
         aria-live="polite"
-        className={`${result.correct ? 'bento-card-mint' : 'bento-card-amber'} p-4 sm:p-5 space-y-3.5`}
+        className={`${result.correct ? 'bento-card-mint pop-in' : 'bento-card-amber shake'} p-4 sm:p-5 space-y-3.5`}
       >
         <div className="flex items-start gap-2.5">
           {result.correct ? (
