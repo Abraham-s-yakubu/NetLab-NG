@@ -1,7 +1,9 @@
 import { useState } from 'react';
+import { praiseFor } from '../../lib/fun.js';
 import { questionFromSeed } from '../../lib/practice.js';
 import {
   BOX_DAYS,
+  LAST_BOX,
   boxCounts,
   dueCards,
   gradeCard,
@@ -32,6 +34,7 @@ export default function ReviewQueue({ deck, onDeckChange }) {
   const [current, setCurrent] = useState(() => firstDue(deck));
   const [result, setResult] = useState(null);
   const [turn, setTurn] = useState(0);
+  const [praise, setPraise] = useState(null);
   const dueCount = dueCards(deck, Date.now()).length;
 
   const show = (nextDeck) => {
@@ -42,6 +45,8 @@ export default function ReviewQueue({ deck, onDeckChange }) {
 
   const handleAnswer = (checked) => {
     setResult(checked);
+    const learned = checked.correct && current.card.box === LAST_BOX;
+    setPraise(learned ? { text: 'Learned it!', big: true } : praiseFor(0));
     onDeckChange(gradeCard(deck, current.card.id, checked.correct, Date.now()));
   };
 
@@ -83,6 +88,7 @@ export default function ReviewQueue({ deck, onDeckChange }) {
             <WorkedSolution
               question={current.question}
               result={result}
+              praise={praise}
               note={outcome(current.card, result.correct)}
             />
           )}

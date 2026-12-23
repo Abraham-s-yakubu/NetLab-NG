@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { addMiss, dueCards, parseDeck } from '../lib/leitner.js';
 import { questionFromSeed } from '../lib/practice.js';
 import { readJson, writeJson } from '../lib/storage.js';
+import ModeSwitch from './ModeSwitch.jsx';
 import NewQuestions from './practice/NewQuestions.jsx';
 import ReviewQueue from './practice/ReviewQueue.jsx';
 
@@ -32,21 +33,7 @@ export default function PracticeTrainer() {
 
   return (
     <div className="space-y-4">
-      <div role="group" aria-label="Practice mode" className="bento-card grid grid-cols-2 gap-1.5 p-2">
-        {modes.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setMode(item.id)}
-            aria-pressed={mode === item.id}
-            className={`min-h-11 text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-              mode === item.id ? 'clay-pill-active text-white' : 'clay-pill text-slate-700'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      <ModeSwitch label="Practice mode" modes={modes} value={mode} onChange={setMode} />
 
       {mode === 'new' ? (
         <NewQuestions onMiss={(question) => updateDeck(addMiss(deck, question, Date.now()))} />

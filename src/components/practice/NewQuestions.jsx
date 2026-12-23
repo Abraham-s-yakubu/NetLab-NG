@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { praiseFor } from '../../lib/fun.js';
 import { questionFromSeed, randomSeed } from '../../lib/practice.js';
 import { readJson, writeJson } from '../../lib/storage.js';
 import QuestionCard from './QuestionCard.jsx';
@@ -29,6 +30,7 @@ export default function NewQuestions({ onMiss }) {
   const [{ level, stats }, setSession] = useState(loadSession);
   const [question, setQuestion] = useState(() => questionFromSeed(level, randomSeed()));
   const [result, setResult] = useState(null);
+  const [praise, setPraise] = useState(null);
 
   const save = (next) => {
     setSession(next);
@@ -47,6 +49,7 @@ export default function NewQuestions({ onMiss }) {
 
   const handleAnswer = (checked) => {
     setResult(checked);
+    setPraise(checked.correct ? praiseFor(stats.streak + 1) : null);
     save({
       level,
       stats: {
@@ -118,6 +121,7 @@ export default function NewQuestions({ onMiss }) {
         <WorkedSolution
           question={question}
           result={result}
+          praise={praise}
           note={result.correct ? null : 'Saved to Review so you can try it again.'}
         />
       )}

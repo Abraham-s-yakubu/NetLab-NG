@@ -14,7 +14,7 @@ import {
 import CidrCalculator from './components/CidrCalculator.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
-const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
+const BinaryScreen = lazy(() => import('./components/BinaryScreen.jsx'));
 const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
 const AboutOffline = lazy(() => import('./components/AboutOffline.jsx'));
 const WebsiteWalkthrough = lazy(() => import('./components/WebsiteWalkthrough.jsx'));
@@ -27,7 +27,7 @@ const TABS = [
   { id: 'practice', label: 'Practice', icon: GraduationCap, Screen: PracticeTrainer },
   { id: 'web', label: 'Website', icon: Globe, Screen: WebsiteWalkthrough },
   { id: 'cards', label: 'Cards', icon: BookOpen, Screen: ReferenceCards },
-  { id: 'binary', label: 'Binary', icon: Binary, Screen: BinaryConverter },
+  { id: 'binary', label: 'Binary', icon: Binary, Screen: BinaryScreen },
   { id: 'about', label: 'Offline', icon: Info, Screen: AboutOffline }
 ];
 
@@ -175,7 +175,9 @@ export default function App({ initialLowData = false }) {
               </div>
             }
           >
-            <Screen isOnline={isOnline} lowData={lowData} />
+            <div className="screen-enter">
+              <Screen isOnline={isOnline} lowData={lowData} />
+            </div>
           </Suspense>
         </ScreenErrorBoundary>
       </main>
