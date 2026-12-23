@@ -45,7 +45,13 @@ A free, offline-capable interactive networking trainer built for students prepar
 - The **Learn** section opens first: what a network is, IP addresses, and subnet masks.
 - Each lesson has a few short pages with pictures, then three questions. A wrong choice can be tried again.
 - Underlined words explain themselves when tapped. Lessons and words live in `src/lib/lessons.js`.
-- Finished lessons are saved in `localStorage` on the device.
+- Any lesson can be opened in any order. Inside one, a menu jumps to another lesson and the progress bar jumps to a page or question.
+- A lesson left half way resumes there. A lesson counts as done once all its questions are answered.
+
+## Progress and backup
+
+- No accounts. Finished lessons, places in lessons and the review list are saved in `localStorage` on the device.
+- **About, backup and offline use** gives a backup code and restores from one. Restoring adds to what is there and removes nothing.
 
 ## Navigation
 

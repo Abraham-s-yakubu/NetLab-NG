@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
-import { addMiss, dueCards, parseDeck } from '../lib/leitner.js';
+import { DECK_KEY, addMiss, dueCards, parseDeck } from '../lib/leitner.js';
 import { questionFromSeed } from '../lib/practice.js';
 import { readJson, writeJson } from '../lib/storage.js';
 import NewQuestions from './practice/NewQuestions.jsx';
 import ReviewQueue from './practice/ReviewQueue.jsx';
 
-const DECK_KEY = 'netlab-review-v1';
 const local = () => localStorage;
 
 /** Drops cards whose question an app update has changed. */
