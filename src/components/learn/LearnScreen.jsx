@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { CheckCircle2, ChevronRight } from 'lucide-react';
 import LessonView from './LessonView.jsx';
+import { useHistoryItem } from '../useHistoryItem.js';
 import { LESSONS, cleanProgress, nextLesson } from '../../lib/lessons.js';
 import {
   DONE_KEY,
@@ -13,32 +14,9 @@ import { readJson, writeJson } from '../../lib/storage.js';
 
 const storage = () => localStorage;
 
-/** The open lesson is noted in history, so the phone's back button closes it. */
-function lessonInHistory() {
-  const id = window.history.state?.lesson;
-  return LESSONS.some((lesson) => lesson.id === id) ? id : null;
-}
-
 export default function LearnScreen({ onNavigate }) {
   const [done, setDone] = useState(() => cleanProgress(readJson(storage, DONE_KEY, [])));
-  const [openId, setOpenId] = useState(lessonInHistory);
-
-  useEffect(() => {
-    const onHistory = () => setOpenId(lessonInHistory());
-    window.addEventListener('popstate', onHistory);
-    return () => window.removeEventListener('popstate', onHistory);
-  }, []);
-
-  const openLesson = (id) => {
-    window.history.pushState({ lesson: id }, '', '#lessons');
-    setOpenId(id);
-  };
-
-  // Moving to the next lesson replaces this one, so back still leads to the list.
-  const openFollowing = (id) => {
-    window.history.replaceState({ lesson: id }, '', '#lessons');
-    setOpenId(id);
-  };
+  const { openId, open, replace, close } = useHistoryItem('lesson', LESSONS, 'lessons');
 
   const [places, setPlaces] = useState(() => cleanPlaces(readJson(storage, PLACE_KEY, {})));
 
@@ -70,8 +48,8 @@ export default function LearnScreen({ onNavigate }) {
         start={places[openId]}
         onPlace={savePlace}
         onFinish={finish}
-        onExit={() => window.history.back()}
-        onOpen={openFollowing}
+        onExit={close}
+        onOpen={replace}
         onNavigate={onNavigate}
       />
     );
@@ -99,7 +77,7 @@ export default function LearnScreen({ onNavigate }) {
             <li key={lesson.id}>
               <button
                 type="button"
-                onClick={() => openLesson(lesson.id)}
+                onClick={() => open(lesson.id)}
                 className="bento-card flex w-full items-center gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
               >
                 <span className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center font-bold text-white">

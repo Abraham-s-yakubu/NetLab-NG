@@ -7,7 +7,7 @@ const pages = SECTIONS.flatMap((section) => section.pages.map((page) => page.id)
 test('the bottom bar has four sections and no page is listed twice', () => {
   assert.equal(SECTIONS.length, 4);
   assert.equal(new Set(pages).size, pages.length);
-  assert.ok(SECTIONS.every((section) => section.pages.length >= 1 && section.pages.length <= 3));
+  assert.ok(SECTIONS.every((section) => section.pages.length >= 1 && section.pages.length <= 4));
 });
 
 test('every page can be reached from its address', () => {

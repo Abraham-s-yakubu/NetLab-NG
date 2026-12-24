@@ -14,7 +14,7 @@ const card = (level, seed, box = 1, due = 1000) => ({
   box,
   due
 });
-const empty = { done: [], places: {}, deck: [] };
+const empty = { done: [], places: {}, deck: [], stories: [] };
 
 test('a step is named as a page or a question', () => {
   assert.equal(describeStep(lesson, 1), 'page 2');
@@ -45,7 +45,8 @@ test('a backup code restores the same progress', () => {
   const progress = {
     done: ['networks'],
     places: { 'ip-addresses': { step: 3, solved: [0] } },
-    deck: [card('a', 12345, 2, 1700000000000), card('b', 42), card('c', 7, 5)]
+    deck: [card('a', 12345, 2, 1700000000000), card('b', 42), card('c', 7, 5)],
+    stories: ['one-site-fails']
   };
   const code = makeBackup(progress);
 
@@ -74,18 +75,21 @@ test('restoring adds to what is here and removes nothing', () => {
   const here = {
     done: ['subnet-masks'],
     places: { networks: { step: 4, solved: [0] } },
-    deck: [card('a', 1, 4), card('a', 2, 1)]
+    deck: [card('a', 1, 4), card('a', 2, 1)],
+    stories: ['names-fail']
   };
   const restored = {
     done: ['networks'],
     places: { networks: { step: 2, solved: [1] } },
-    deck: [card('a', 1, 2), card('a', 2, 3), card('a', 3, 1)]
+    deck: [card('a', 1, 2), card('a', 2, 3), card('a', 3, 1)],
+    stories: ['no-site-opens']
   };
   const merged = mergeProgress(here, restored);
 
   assert.deepEqual(merged.done, ['networks', 'subnet-masks']);
   assert.deepEqual(merged.places, { networks: { step: 4, solved: [0, 1] } });
   assert.deepEqual(merged.deck.map((item) => [item.seed, item.box]), [[1, 4], [2, 3], [3, 1]]);
+  assert.deepEqual(merged.stories, ['no-site-opens', 'names-fail']);
   assert.deepEqual(mergeProgress(here, empty), here);
 });
 
@@ -93,4 +97,9 @@ test('a merged review list stays within its limit', () => {
   const deck = (from) => Array.from({ length: 150 }, (_, i) => card('a', from + i));
   const merged = mergeProgress({ ...empty, deck: deck(0) }, { ...empty, deck: deck(1000) });
   assert.equal(merged.deck.length, MAX_CARDS);
+});
+
+test('a code made before the stories existed still restores', () => {
+  const old = `NETLAB1.${btoa('{"done":["networks"],"places":{},"cards":[]}')}`;
+  assert.deepEqual(readBackup(old), { ...empty, done: ['networks'] });
 });

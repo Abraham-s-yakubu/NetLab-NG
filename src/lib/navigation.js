@@ -17,9 +17,10 @@ export const SECTIONS = [
     id: 'practice',
     label: 'Practice',
     pages: [
-      { id: 'questions', label: 'Questions' },
+      { id: 'questions', label: 'Quiz' },
       { id: 'review', label: 'Review' },
-      { id: 'game', label: 'Number game' }
+      { id: 'fix', label: 'Fix it' },
+      { id: 'game', label: 'Game' }
     ]
   },
   {
