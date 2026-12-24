@@ -4,29 +4,36 @@
  */
 import { cleanProgress } from './lessons.js';
 import { cleanPlaces } from './lessonPlace.js';
+import { cleanSolved } from './stories.js';
 import { MAX_CARDS, parseDeck } from './leitner.js';
 import { questionFromSeed } from './practice.js';
 
 const PREFIX = 'NETLAB1.';
 const LEVELS = ['a', 'b', 'c'];
 
-export function makeBackup({ done, places, deck }) {
+export function makeBackup({ done, places, deck, stories }) {
   // A card's id can be rebuilt from its level and seed, so it is left out.
   const cards = deck.map(({ level, seed, box, due }) => [level, seed, box, due]);
-  return PREFIX + btoa(JSON.stringify({ done, places, cards }));
+  return PREFIX + btoa(JSON.stringify({ done, places, cards, stories }));
 }
 
-/** Returns { done, places, deck }, or null if the code is damaged or not ours. */
+/** Returns { done, places, deck, stories }, or null if the code is damaged or not ours. */
 export function readBackup(code) {
   const text = String(code).replace(/\s+/g, '');
   if (!text.startsWith(PREFIX)) return null;
   try {
-    const { done, places, cards } = JSON.parse(atob(text.slice(PREFIX.length)));
+    const { done, places, cards, stories } = JSON.parse(atob(text.slice(PREFIX.length)));
     const deck = cards.slice(-MAX_CARDS).flatMap(([level, seed, box, due]) => {
       if (!LEVELS.includes(level) || !Number.isInteger(seed)) return [];
       return [{ id: questionFromSeed(level, seed).id, level, seed, box, due }];
     });
-    return { done: cleanProgress(done), places: cleanPlaces(places), deck: parseDeck(deck) };
+    // Codes made before the stories existed have none.
+    return {
+      done: cleanProgress(done),
+      places: cleanPlaces(places),
+      deck: parseDeck(deck),
+      stories: cleanSolved(stories)
+    };
   } catch {
     return null;
   }
@@ -56,5 +63,10 @@ export function mergeProgress(here, restored) {
     if (!mine || card.box > mine.box) cards.set(card.id, card);
   }
 
-  return { done, places: cleanPlaces(places), deck: parseDeck([...cards.values()]) };
+  return {
+    done,
+    places: cleanPlaces(places),
+    deck: parseDeck([...cards.values()]),
+    stories: cleanSolved([...here.stories, ...restored.stories])
+  };
 }

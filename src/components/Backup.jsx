@@ -4,6 +4,7 @@ import { makeBackup, mergeProgress, readBackup } from '../lib/backup.js';
 import { cleanProgress } from '../lib/lessons.js';
 import { DONE_KEY, PLACE_KEY, cleanPlaces } from '../lib/lessonPlace.js';
 import { DECK_KEY, parseDeck } from '../lib/leitner.js';
+import { STORIES_KEY, cleanSolved } from '../lib/stories.js';
 import { readJson, writeJson } from '../lib/storage.js';
 
 const storage = () => localStorage;
@@ -11,7 +12,8 @@ const storage = () => localStorage;
 const loadProgress = () => ({
   done: cleanProgress(readJson(storage, DONE_KEY, [])),
   places: cleanPlaces(readJson(storage, PLACE_KEY, {})),
-  deck: parseDeck(readJson(storage, DECK_KEY, []))
+  deck: parseDeck(readJson(storage, DECK_KEY, [])),
+  stories: cleanSolved(readJson(storage, STORIES_KEY, []))
 });
 
 const count = (number, one) => `${number} ${one}${number === 1 ? '' : 's'}`;
@@ -55,10 +57,11 @@ export default function Backup() {
     writeJson(storage, DONE_KEY, merged.done);
     writeJson(storage, PLACE_KEY, merged.places);
     writeJson(storage, DECK_KEY, merged.deck);
+    writeJson(storage, STORIES_KEY, merged.stories);
     setPasted('');
     setCode('');
     setRestoreNote(
-      `Restored. You now have ${count(merged.done.length, 'finished lesson')} and ${count(merged.deck.length, 'review question')}.`
+      `Restored. You now have ${count(merged.done.length, 'finished lesson')}, ${count(merged.stories.length, 'solved problem')} and ${count(merged.deck.length, 'review question')}.`
     );
   };
 

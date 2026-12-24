@@ -7,6 +7,7 @@ import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
+const FixScreen = lazy(() => import('./components/fix/FixScreen.jsx'));
 const HomeNetwork = lazy(() => import('./components/HomeNetwork.jsx'));
 const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
 const BitGame = lazy(() => import('./components/BitGame.jsx'));
@@ -23,6 +24,7 @@ const SCREENS = {
   web: WebsiteWalkthrough,
   questions: PracticeTrainer,
   review: PracticeTrainer,
+  fix: FixScreen,
   game: BitGame,
   cidr: CidrCalculator,
   binary: BinaryConverter,

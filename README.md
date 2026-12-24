@@ -53,6 +53,12 @@ A free, offline-capable interactive networking trainer built for students prepar
 - Tap the phone, router, provider or web server to see what it does and how it can fail.
 - Watch a request and reply hop by hop, with the from and to addresses changing at the router (NAT).
 
+## Fix the network
+
+- Four troubleshooting stories under **Practice → Fix it**: no sites over Wi-Fi, one site down, DNS failing, and no address from DHCP.
+- Every check the learner can choose says why it helps or not, and a picture shows which parts are cleared.
+- Stories live in `src/lib/stories.js`. Solved ones are saved on the device and included in the backup code.
+
 ## Progress and backup
 
 - No accounts. Finished lessons, places in lessons and the review list are saved in `localStorage` on the device.
@@ -60,7 +66,7 @@ A free, offline-capable interactive networking trainer built for students prepar
 
 ## Navigation
 
-A bottom bar with four sections: **Learn** (lessons, home network, websites), **Practice** (questions, review, number game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
+A bottom bar with four sections: **Learn** (lessons, home network, websites), **Practice** (quiz, review, fix it, game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
 
 ## Offline PWA & Low-Data Mode
 
