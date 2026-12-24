@@ -24,3 +24,14 @@ export function nextTarget(previous, random = Math.random) {
 export function bitsToValue(bits) {
   return bits.reduce((sum, on, index) => sum + (on ? BIT_WEIGHTS[index] : 0), 0);
 }
+
+/**
+ * The line under the number game. Two numbers are never split only by a full
+ * stop, which reads as one decimal ("128. 85").
+ */
+export function bitStatus(value, target) {
+  if (value === target) return `Got it! ${target} is ${target.toString(2).padStart(8, '0')}.`;
+  return value < target
+    ? `You have ${value}, so you need ${target - value} more`
+    : `You have ${value}, which is ${value - target} too many`;
+}
