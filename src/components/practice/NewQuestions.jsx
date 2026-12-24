@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { praiseFor } from '../../lib/fun.js';
 import { questionFromSeed, randomSeed } from '../../lib/practice.js';
 import { readJson, writeJson } from '../../lib/storage.js';
+import { recordResult } from '../../lib/results.js';
 import QuestionCard from './QuestionCard.jsx';
 import ScorePanel from './ScorePanel.jsx';
 import WorkedSolution from './WorkedSolution.jsx';
@@ -19,7 +20,11 @@ const session = () => sessionStorage;
 
 function loadSession() {
   const saved = readJson(session, SESSION_KEY, null);
-  const level = LEVELS.some((item) => item.id === saved?.level) ? saved.level : 'a';
+  const known = (id) => LEVELS.some((item) => item.id === id);
+  // Arriving from the progress page asks for a level.
+  const asked = window.history.state?.level;
+  let level = known(saved?.level) ? saved.level : 'a';
+  if (known(asked)) level = asked;
   const stats = ['answered', 'correct', 'streak'].every((k) => Number.isInteger(saved?.stats?.[k]))
     ? saved.stats
     : EMPTY_SCORE;
@@ -31,6 +36,11 @@ export default function NewQuestions({ onMiss }) {
   const [question, setQuestion] = useState(() => questionFromSeed(level, randomSeed()));
   const [result, setResult] = useState(null);
   const [praise, setPraise] = useState(null);
+
+  // The request is used once, so a reload keeps whatever level is picked later.
+  useEffect(() => {
+    if (window.history.state?.level) window.history.replaceState(null, '');
+  }, []);
 
   const save = (next) => {
     setSession(next);
@@ -49,6 +59,7 @@ export default function NewQuestions({ onMiss }) {
 
   const handleAnswer = (checked) => {
     setResult(checked);
+    recordResult(() => localStorage, `level-${question.level}`, checked.correct);
     setPraise(checked.correct ? praiseFor(stats.streak + 1) : null);
     save({
       level,

@@ -4,6 +4,7 @@ import Explain from './Explain.jsx';
 import Picture from './Picture.jsx';
 import Quiz from './Quiz.jsx';
 import { LESSONS } from '../../lib/lessons.js';
+import { recordResult } from '../../lib/results.js';
 import { describeStep, lessonLength, stepAfterQuestion } from '../../lib/lessonPlace.js';
 import { celebrate } from '../../lib/motion.js';
 
@@ -149,6 +150,7 @@ export default function LessonView({
             <Quiz
               question={question}
               nextLabel={afterQuestion === total ? 'Finish lesson' : 'Next question'}
+              onFirstTry={(right) => recordResult(() => localStorage, lesson.id, right)}
               onSolve={() =>
                 setSolved((previous) => [...new Set([...previous, questionIndex])])
               }

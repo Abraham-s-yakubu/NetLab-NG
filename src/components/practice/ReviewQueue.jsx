@@ -10,6 +10,7 @@ import {
   nextDue,
   postponeCard
 } from '../../lib/leitner.js';
+import { recordResult } from '../../lib/results.js';
 import QuestionCard from './QuestionCard.jsx';
 import WorkedSolution from './WorkedSolution.jsx';
 
@@ -45,6 +46,7 @@ export default function ReviewQueue({ deck, onDeckChange }) {
 
   const handleAnswer = (checked) => {
     setResult(checked);
+    recordResult(() => localStorage, `level-${current.card.level}`, checked.correct);
     const learned = checked.correct && current.card.box === LAST_BOX;
     setPraise(learned ? { text: 'Learned it!', big: true } : praiseFor(0));
     onDeckChange(gradeCard(deck, current.card.id, checked.correct, Date.now()));

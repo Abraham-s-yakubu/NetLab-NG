@@ -6,12 +6,13 @@ import { buzz } from '../../lib/motion.js';
  * One multiple-choice question. A wrong choice can be followed by another try.
  * Give it a new `key` for each question.
  */
-export default function Quiz({ question, nextLabel, onSolve, onNext }) {
+export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext }) {
   const [tried, setTried] = useState([]);
   const solved = tried.includes(question.answer);
 
   const choose = (index) => {
     if (solved || tried.includes(index)) return;
+    if (!tried.length) onFirstTry(index === question.answer);
     setTried([...tried, index]);
     if (index === question.answer) onSolve();
     buzz(index === question.answer ? 30 : [40, 60, 40]);
