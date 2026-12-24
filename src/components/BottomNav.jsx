@@ -1,18 +1,19 @@
-import { BookOpen, Calculator, GraduationCap, Target } from 'lucide-react';
+import { BookOpen, Calculator, ChartNoAxesColumn, GraduationCap, Target } from 'lucide-react';
 import { SECTIONS } from '../lib/navigation.js';
 
 const ICONS = {
   learn: GraduationCap,
   practice: Target,
   tools: Calculator,
-  reference: BookOpen
+  reference: BookOpen,
+  progress: ChartNoAxesColumn
 };
 
-/** The four sections, fixed within thumb reach at the bottom of the screen. */
+/** The five sections, fixed within thumb reach at the bottom of the screen. */
 export default function BottomNav({ active, onSelect }) {
   return (
     <nav aria-label="Primary sections" className="bottom-nav fixed inset-x-0 bottom-0 z-30 px-3">
-      <ul className="bento-card mx-auto grid max-w-md grid-cols-4 gap-1 p-1.5">
+      <ul className="bento-card mx-auto grid max-w-md grid-cols-5 gap-0.5 p-1.5">
         {SECTIONS.map((section) => {
           const Icon = ICONS[section.id];
           const current = section.id === active;

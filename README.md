@@ -62,11 +62,13 @@ A free, offline-capable interactive networking trainer built for students prepar
 ## Progress and backup
 
 - No accounts. Finished lessons, places in lessons and the review list are saved in `localStorage` on the device.
-- **About, backup and offline use** gives a backup code and restores from one. Restoring adds to what is there and removes nothing.
+- **Progress** suggests one next step: finish a half-done lesson, then due reviews, the next lesson, the weakest topic, an unsolved problem.
+- Topics are scored on the first try of up to 10 recent questions. Under 70% of at least 3 is marked "Needs practice".
+- **Back up or move your progress** on that page gives a code and restores from one. Restoring adds to what is there and removes nothing.
 
 ## Navigation
 
-A bottom bar with four sections: **Learn** (lessons, home network, websites), **Practice** (quiz, review, fix it, game), **Tools** (subnet calculator, binary converter) and **Reference**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
+A bottom bar with five sections: **Learn** (lessons, home network, websites), **Practice** (quiz, review, fix it, game), **Tools** (subnet calculator, binary converter), **Cards** and **Progress**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
 
 ## Offline PWA & Low-Data Mode
 

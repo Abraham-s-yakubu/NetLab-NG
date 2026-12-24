@@ -9,7 +9,6 @@ import {
   cleanPlaces,
   describeStep
 } from '../../lib/lessonPlace.js';
-import { ABOUT_PAGE } from '../../lib/navigation.js';
 import { readJson, writeJson } from '../../lib/storage.js';
 
 const storage = () => localStorage;
@@ -111,7 +110,7 @@ export default function LearnScreen({ onNavigate }) {
         Progress saves on this phone.{' '}
         <button
           type="button"
-          onClick={() => onNavigate(ABOUT_PAGE)}
+          onClick={() => onNavigate('progress', { backup: true })}
           className="min-h-11 rounded font-semibold text-teal-800 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           Back it up

@@ -7,6 +7,7 @@ import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
+const ProgressScreen = lazy(() => import('./components/ProgressScreen.jsx'));
 const FixScreen = lazy(() => import('./components/fix/FixScreen.jsx'));
 const HomeNetwork = lazy(() => import('./components/HomeNetwork.jsx'));
 const BinaryConverter = lazy(() => import('./components/BinaryConverter.jsx'));
@@ -29,6 +30,7 @@ const SCREENS = {
   cidr: CidrCalculator,
   binary: BinaryConverter,
   cards: ReferenceCards,
+  progress: ProgressScreen,
   about: AboutOffline
 };
 
@@ -74,9 +76,13 @@ export default function App({ initialLowData = false }) {
     if (section) lastPages.current[section.id] = page;
   }, [section, page]);
 
-  const navigate = (next) => {
+  // `item` asks the page to open something: a lesson, a story or a quiz level.
+  const navigate = (next, item) => {
     if (next === page) return;
-    window.history.pushState(null, '', `#${next}`);
+    // A lesson or story goes on top of its list, so closing it shows the list.
+    const overList = Boolean(item?.lesson || item?.story);
+    window.history.pushState(overList ? null : (item ?? null), '', `#${next}`);
+    if (overList) window.history.pushState(item, '', `#${next}`);
     setPage(next);
     window.scrollTo(0, 0);
   };
@@ -209,7 +215,7 @@ export default function App({ initialLowData = false }) {
           className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-slate-600 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           <Info className="h-3.5 w-3.5" aria-hidden="true" />
-          About, backup and offline use
+          About and offline use
         </button>
       </footer>
 

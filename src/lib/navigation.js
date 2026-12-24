@@ -1,5 +1,5 @@
 /**
- * The app's map: four sections in the bottom bar, each with one or more pages.
+ * The app's map: five sections in the bottom bar, each with one or more pages.
  * The page is kept in the address after '#', so the phone's back button works.
  */
 
@@ -33,8 +33,13 @@ export const SECTIONS = [
   },
   {
     id: 'reference',
-    label: 'Reference',
+    label: 'Cards',
     pages: [{ id: 'cards', label: 'Cards' }]
+  },
+  {
+    id: 'progress',
+    label: 'Progress',
+    pages: [{ id: 'progress', label: 'Progress' }]
   }
 ];
 

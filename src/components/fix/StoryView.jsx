@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
 import PartStrip from './PartStrip.jsx';
 import { buzz, celebrate } from '../../lib/motion.js';
+import { recordResult } from '../../lib/results.js';
 import { marksAfter } from '../../lib/stories.js';
 
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
@@ -70,6 +71,9 @@ export default function StoryView({ story, following, onSolve, onExit, onOpen })
 
   const tryChoice = (index) => {
     if (tried.includes(index)) return;
+    if (!tried.length) {
+      recordResult(() => localStorage, 'troubleshooting', Boolean(stage.choices[index].good));
+    }
     setTried([...tried, index]);
     if (!solvedStage) buzz(stage.choices[index].good ? 30 : [40, 60, 40]);
   };

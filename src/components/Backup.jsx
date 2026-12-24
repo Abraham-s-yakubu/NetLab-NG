@@ -1,20 +1,9 @@
 import { useState } from 'react';
 import { Copy, Share2 } from 'lucide-react';
 import { makeBackup, mergeProgress, readBackup } from '../lib/backup.js';
-import { cleanProgress } from '../lib/lessons.js';
-import { DONE_KEY, PLACE_KEY, cleanPlaces } from '../lib/lessonPlace.js';
-import { DECK_KEY, parseDeck } from '../lib/leitner.js';
-import { STORIES_KEY, cleanSolved } from '../lib/stories.js';
-import { readJson, writeJson } from '../lib/storage.js';
+import { loadProgress, saveProgress } from '../lib/savedProgress.js';
 
 const storage = () => localStorage;
-
-const loadProgress = () => ({
-  done: cleanProgress(readJson(storage, DONE_KEY, [])),
-  places: cleanPlaces(readJson(storage, PLACE_KEY, {})),
-  deck: parseDeck(readJson(storage, DECK_KEY, [])),
-  stories: cleanSolved(readJson(storage, STORIES_KEY, []))
-});
 
 const count = (number, one) => `${number} ${one}${number === 1 ? '' : 's'}`;
 
@@ -23,14 +12,14 @@ const BUTTON =
 const BOX =
   'clay-input w-full break-all px-3 py-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30';
 
-export default function Backup() {
+export default function Backup({ onRestore }) {
   const [code, setCode] = useState('');
   const [copyNote, setCopyNote] = useState('');
   const [pasted, setPasted] = useState('');
   const [restoreNote, setRestoreNote] = useState('');
 
   const show = () => {
-    setCode(makeBackup(loadProgress()));
+    setCode(makeBackup(loadProgress(storage)));
     setCopyNote('');
   };
 
@@ -53,11 +42,9 @@ export default function Backup() {
       setRestoreNote('That is not a complete NetLab backup code. Copy all of it and try again.');
       return;
     }
-    const merged = mergeProgress(loadProgress(), restored);
-    writeJson(storage, DONE_KEY, merged.done);
-    writeJson(storage, PLACE_KEY, merged.places);
-    writeJson(storage, DECK_KEY, merged.deck);
-    writeJson(storage, STORIES_KEY, merged.stories);
+    const merged = mergeProgress(loadProgress(storage), restored);
+    saveProgress(storage, merged);
+    onRestore();
     setPasted('');
     setCode('');
     setRestoreNote(
@@ -66,14 +53,11 @@ export default function Backup() {
   };
 
   return (
-    <section aria-label="Your progress" className="bento-card p-4 sm:p-5 space-y-4">
-      <div className="space-y-1">
-        <h2 className="text-sm font-bold text-slate-900">Your progress</h2>
-        <p className="text-xs leading-relaxed text-slate-600">
-          It is saved on this phone automatically, with no account. Clearing your browser data
-          erases it, so keep a backup code. The same code moves it to another phone.
-        </p>
-      </div>
+    <div className="space-y-4 pb-3">
+      <p className="text-xs leading-relaxed text-slate-600">
+        Progress is saved on this phone automatically, with no account. Clearing your browser data
+        erases it, so keep a backup code. The same code moves it to another phone.
+      </p>
 
       <div className="space-y-2">
         <button type="button" onClick={show} className={`clay-pill-active text-white ${BUTTON}`}>
@@ -136,6 +120,6 @@ export default function Backup() {
           {restoreNote}
         </p>
       </form>
-    </section>
+    </div>
   );
 }
