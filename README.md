@@ -58,6 +58,10 @@ The **Learn** section opens first, with 19 lessons in five units that build on e
 - A lesson left half way resumes there. A lesson counts as done once all its questions are answered.
 - Lessons live in `src/lib/course/`, one file per unit; `units.js` sets the order and `glossary.js` holds the word meanings. Lesson ids are used in saved progress, so do not rename them.
 
+## Free resources
+
+**Learn → Resources** links to free courses, practice sites, books and the official CCNA topic lists. They live in `src/lib/resources.js`, the one file allowed to hold web addresses; the app itself never requests them. Check the links now and then.
+
 ## Home network explorer
 
 - Tap the phone, router, provider or web server to see what it does and how it can fail.
@@ -78,7 +82,7 @@ The **Learn** section opens first, with 19 lessons in five units that build on e
 
 ## Navigation
 
-A bottom bar with five sections: **Learn** (lessons, home network, websites), **Practice** (quiz, review, fix it, game), **Tools** (subnet calculator, binary converter), **Cards** and **Progress**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
+A bottom bar with five sections: **Learn** (lessons, home network, websites, resources), **Practice** (quiz, review, fix it, game), **Tools** (subnet calculator, binary converter), **Cards** and **Progress**. The page is kept in the address, so the back button works (it also closes an open lesson) and a reload stays put.
 
 ## Offline PWA & Low-Data Mode
 
