@@ -15,7 +15,7 @@ import { STORIES } from '../src/lib/stories.js';
 import { sectionOf } from '../src/lib/navigation.js';
 import { calculateSubnet, classifyIpv4, maskToPrefix, parseIpv4 } from '../src/lib/subnetting.js';
 
-const texts = LESSONS.flatMap((lesson) => lesson.cards.map((card) => card.text));
+const texts = LESSONS.flatMap((lesson) => lesson.cards.flatMap((card) => (card.activity ? [] : [card.text])));
 const terms = texts.flatMap((text) => splitTerms(text).filter((piece) => typeof piece !== 'string'));
 const lesson = (id) => LESSONS.find((item) => item.id === id);
 const answerOf = (question) => question.options[question.answer];
@@ -155,6 +155,6 @@ test('saved progress survives bad data and keeps lesson order', () => {
 
 test('the next lesson is the first one not finished', () => {
   assert.equal(nextLesson([]).id, 'networks');
-  assert.equal(nextLesson(['networks', 'subnet-masks']).id, 'devices');
+  assert.equal(nextLesson(['networks', 'subnet-masks']).id, 'network-types');
   assert.equal(nextLesson(LESSONS.map((item) => item.id)), undefined);
 });

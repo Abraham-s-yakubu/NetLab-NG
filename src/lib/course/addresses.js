@@ -4,6 +4,7 @@ export const macAddresses = {
   id: 'mac-addresses',
   title: 'MAC addresses and switches',
   summary: 'How data finds a device on the same network.',
+  hook: 'Twenty phones share one Wi-Fi. How does the right one get your message?',
   cards: [
     {
       heading: 'A second address',
@@ -41,6 +42,20 @@ export const macAddresses = {
           { icon: 'switch', label: 'Sent to all' },
           { icon: 'router', label: 'I have .1' }
         ]
+      }
+    },
+    {
+      heading: 'Your turn: find the neighbour',
+      activity: {
+        type: 'order',
+        prompt: 'A laptop wants to reach its router. Put the steps in order.',
+        items: [
+          'Laptop knows the router’s IP, not its MAC',
+          'Laptop asks everyone: “Who has this IP?”',
+          'The router replies with its MAC address',
+          'Laptop sends the data to that MAC'
+        ],
+        done: 'That question and reply is ARP.'
       }
     }
   ],
@@ -82,6 +97,7 @@ export const ipAddresses = {
   id: 'ip-addresses',
   title: 'IP addresses',
   summary: 'How data finds the right device.',
+  hook: 'A letter needs a house address. What does data need?',
   cards: [
     {
       heading: 'An address for every device',
@@ -121,6 +137,23 @@ export const ipAddresses = {
           { icon: 'globe', label: 'Public' }
         ]
       }
+    },
+    {
+      heading: 'Your turn: private or public?',
+      activity: {
+        type: 'sort',
+        prompt: 'Where does each address belong?',
+        groups: ['Private', 'Public'],
+        items: [
+          ['192.168.0.5', 0],
+          ['8.8.8.8', 1],
+          ['10.44.1.9', 0],
+          ['172.20.3.3', 0],
+          ['1.1.1.1', 1],
+          ['172.32.0.1', 1]
+        ],
+        done: 'Private ranges: 10, 172.16 to 172.31, and 192.168.'
+      }
     }
   ],
   quiz: [
@@ -155,6 +188,7 @@ export const subnetMasks = {
   id: 'subnet-masks',
   title: 'Subnet masks',
   summary: 'Which part of an address names the network.',
+  hook: 'Your phone must decide: is the printer next door, or across the world?',
   cards: [
     {
       heading: 'Street and house number',
@@ -200,6 +234,23 @@ export const subnetMasks = {
           { value: '.255', note: 'broadcast', tone: 'net' }
         ]
       }
+    },
+    {
+      heading: 'Your turn: near or far?',
+      activity: {
+        type: 'sort',
+        prompt: 'You are 192.168.1.20 with mask 255.255.255.0. Is each address on your network?',
+        groups: ['Same network', 'Different'],
+        items: [
+          ['192.168.1.200', 0],
+          ['192.168.2.20', 1],
+          ['192.168.1.1', 0],
+          ['10.168.1.20', 1],
+          ['192.168.1.99', 0],
+          ['192.169.1.20', 1]
+        ],
+        done: 'With /24, the first three numbers must all match.'
+      }
     }
   ],
   quiz: [
@@ -234,6 +285,7 @@ export const subnetting = {
   id: 'subnetting',
   title: 'Splitting a network',
   summary: 'Subnetting, one step at a time.',
+  hook: 'A school wants students, staff and visitors kept apart, using one block of addresses. How?',
   cards: [
     {
       heading: 'Why split?',
@@ -283,6 +335,20 @@ export const subnetting = {
     {
       heading: 'The formula',
       text: 'With h device bits, a subnet holds 2 to the power h addresses. Two are taken, so subtract 2. A /30 has 2 usable addresses, enough for a link between two routers. /31 and /32 are special cases.'
+    },
+    {
+      heading: 'Your turn: find the block',
+      activity: {
+        type: 'match',
+        prompt: 'Each address is /26. Match it with its network address.',
+        pairs: [
+          ['192.168.1.10', '192.168.1.0'],
+          ['192.168.1.70', '192.168.1.64'],
+          ['192.168.1.130', '192.168.1.128'],
+          ['192.168.1.200', '192.168.1.192']
+        ],
+        done: 'Blocks of 64 start at 0, 64, 128 and 192.'
+      }
     }
   ],
   quiz: [
@@ -317,4 +383,138 @@ export const subnetting = {
     'Usable addresses are the block size minus 2.'
   ],
   tryIt: { page: 'questions', item: { level: 'c' }, label: 'Practise splitting subnets' }
+};
+
+export const ipv6 = {
+  id: 'ipv6',
+  title: 'IPv6 basics',
+  summary: 'The newer, much longer address.',
+  hook: 'There are about 4.3 billion IPv4 addresses, and far more devices than that will ever fit. Now what?',
+  cards: [
+    {
+      heading: 'Room to grow',
+      text: '[[ipv6|IPv6]] addresses are 128 bits long instead of 32. That is so many that every device can have its own public address. Many mobile networks already use it.'
+    },
+    {
+      heading: 'What it looks like',
+      text: 'An address is eight groups of four hexadecimal digits, separated by colons. Hexadecimal counts 0 to 9, then a to f.',
+      picture: {
+        type: 'parts',
+        label: 'A long IPv6 address written as 2001:0db8, then six groups of zeros or small numbers, ending 0001',
+        parts: [
+          {
+            value: '2001:0db8',
+            note: 'start',
+            tone: 'net'
+          },
+          {
+            value: '…',
+            note: 'six groups',
+            tone: 'net'
+          },
+          {
+            value: '0001',
+            note: 'end',
+            tone: 'host'
+          }
+        ]
+      }
+    },
+    {
+      heading: 'Making it shorter',
+      text: 'Drop the leading zeros in each group. Then one run of all-zero groups may become ::, but only once, or nobody could tell how many zeros each stood for.',
+      picture: {
+        type: 'steps',
+        label: 'Shortening an address',
+        steps: [
+          '2001:0db8:0000:0000:0000:0000:0000:0001',
+          'Drop leading zeros: 2001:db8:0:0:0:0:0:1',
+          'Swap the zero run for ::  to get 2001:db8::1'
+        ]
+      }
+    },
+    {
+      heading: 'Special addresses',
+      text: 'Every IPv6 interface gives itself a link-local address for talking on its own link. There is no broadcast: messages go to groups instead. A normal network is a /64.',
+      picture: {
+        type: 'rows',
+        label: 'Addresses to recognise',
+        rows: [
+          {
+            key: '::1',
+            value: 'This device itself'
+          },
+          {
+            key: 'fe80::/10',
+            value: 'Local link only'
+          },
+          {
+            key: '2000::/3',
+            value: 'Public internet'
+          },
+          {
+            key: 'ff00::/8',
+            value: 'Groups (multicast)'
+          }
+        ]
+      }
+    },
+    {
+      heading: 'Living together',
+      text: 'IPv4 and IPv6 cannot talk to each other directly. Most devices run both at once, called dual stack, and use whichever the other end offers.'
+    },
+    {
+      heading: 'Your turn: name the address',
+      activity: {
+        type: 'match',
+        prompt: 'Match each address with its meaning.',
+        pairs: [
+          ['::1', 'This device itself'],
+          ['fe80::1c2a', 'Local link only'],
+          ['2001:db8::5', 'Reserved for examples'],
+          ['ff02::1', 'A group of devices']
+        ],
+        done: 'The first characters tell you what kind of address it is.'
+      }
+    }
+  ],
+  quiz: [
+    {
+      prompt: 'How long is an IPv6 address?',
+      options: ['64 bits', '128 bits', '48 bits'],
+      answer: 1,
+      why: 'IPv4 is 32 bits, a MAC address is 48, IPv6 is 128.'
+    },
+    {
+      prompt: 'Which is a correct short form of 2001:0db8:0000:0000:0000:0000:0000:0001?',
+      options: ['2001:db8::1', '2001:db8:1', '21:db8::1'],
+      answer: 0,
+      why: 'Only leading zeros go, and :: stands for the zero groups.'
+    },
+    {
+      prompt: 'Why may :: be used only once in an address?',
+      options: [
+        'It takes too much processing',
+        'Routers only read one colon pair',
+        'The number of zero groups would be unclear'
+      ],
+      answer: 2,
+      why: 'With two, there is no way to know how to share out the zeros.'
+    },
+    {
+      prompt: 'An address starts fe80. Where can it be used?',
+      options: ['Anywhere on the internet', 'Only on the local link', 'Only inside one program'],
+      answer: 1,
+      why: 'fe80 addresses are link-local.'
+    }
+  ],
+  recap: [
+    'IPv6 addresses are 128 bits, written in hexadecimal.',
+    'Drop leading zeros, and use :: once.',
+    'fe80 is local link; dual stack runs both versions.'
+  ],
+  tryIt: {
+    page: 'binary',
+    label: 'Practise number bases'
+  }
 };

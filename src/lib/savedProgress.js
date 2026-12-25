@@ -3,6 +3,7 @@ import { cleanProgress } from './lessons.js';
 import { DONE_KEY, PLACE_KEY, cleanPlaces } from './lessonPlace.js';
 import { DECK_KEY, parseDeck } from './leitner.js';
 import { RESULTS_KEY, cleanResults } from './results.js';
+import { STARS_KEY, cleanStars } from './stars.js';
 import { STORIES_KEY, cleanSolved } from './stories.js';
 import { readJson, writeJson } from './storage.js';
 
@@ -11,7 +12,8 @@ const PARTS = {
   places: [PLACE_KEY, cleanPlaces],
   deck: [DECK_KEY, parseDeck],
   stories: [STORIES_KEY, cleanSolved],
-  results: [RESULTS_KEY, cleanResults]
+  results: [RESULTS_KEY, cleanResults],
+  stars: [STARS_KEY, cleanStars]
 };
 
 export function loadProgress(storage) {

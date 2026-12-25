@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight } from 'lucide-react';
+import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Trophy } from 'lucide-react';
 import LessonView from './LessonView.jsx';
+import Stars from './Stars.jsx';
 import { useHistoryItem } from '../useHistoryItem.js';
 import {
   LESSONS,
@@ -16,6 +17,7 @@ import {
   cleanPlaces,
   describeStep
 } from '../../lib/lessonPlace.js';
+import { STARS_KEY, cleanStars, mergeStars, totalStars } from '../../lib/stars.js';
 import { readJson, writeJson } from '../../lib/storage.js';
 
 const storage = () => localStorage;
@@ -23,6 +25,7 @@ const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-t
 
 export default function LearnScreen({ onNavigate }) {
   const [done, setDone] = useState(() => cleanProgress(readJson(storage, DONE_KEY, [])));
+  const [stars, setStars] = useState(() => cleanStars(readJson(storage, STARS_KEY, {})));
   const { openId, open, replace, close } = useHistoryItem('lesson', LESSONS, 'lessons');
 
   const [places, setPlaces] = useState(() => cleanPlaces(readJson(storage, PLACE_KEY, {})));
@@ -44,7 +47,12 @@ export default function LearnScreen({ onNavigate }) {
     });
   }, []);
 
-  const finish = useCallback((id) => {
+  const finish = useCallback((id, earned) => {
+    setStars((previous) => {
+      const next = mergeStars(previous, { [id]: earned });
+      writeJson(storage, STARS_KEY, next);
+      return next;
+    });
     setDone((previous) => {
       const next = cleanProgress([...previous, id]);
       writeJson(storage, DONE_KEY, next);
@@ -95,7 +103,9 @@ export default function LearnScreen({ onNavigate }) {
               {place ? `Continue at ${describeStep(lesson, place.step)}` : lesson.summary}
             </span>
           </span>
-          {finished ? (
+          {finished && stars[lesson.id] ? (
+            <Stars count={stars[lesson.id]} />
+          ) : finished ? (
             <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-teal-800">
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               Done
@@ -117,10 +127,11 @@ export default function LearnScreen({ onNavigate }) {
       <section className="bento-hero p-4 sm:p-5 text-white">
         <h2 className="text-lg font-bold">New to networking? Start here.</h2>
         <p className="mt-1 text-xs leading-relaxed text-teal-50">
-          A course in {UNITS.length} units, in plain English. Each lesson builds on the ones before.
+          Short lessons with games, in plain English. Earn up to 3 stars in each.
         </p>
         <p className="mt-2 text-xs font-bold">
-          {done.length} of {LESSONS.length} lessons done
+          {done.length} of {LESSONS.length} lessons done · {totalStars(stars)} of {LESSONS.length * 3}{' '}
+          stars
         </p>
         {current && (
           <button
@@ -150,7 +161,11 @@ export default function LearnScreen({ onNavigate }) {
                   className={`flex min-h-16 w-full items-center gap-3 rounded-xl py-2 text-left ${FOCUS_RING}`}
                 >
                   <span className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center font-bold text-white">
-                    {index + 1}
+                    {count === unit.lessons.length ? (
+                      <Trophy className="h-5 w-5" aria-label={`Unit ${index + 1} complete`} />
+                    ) : (
+                      index + 1
+                    )}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm font-bold text-slate-900">{unit.title}</span>

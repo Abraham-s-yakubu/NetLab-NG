@@ -4,6 +4,7 @@ export const routing = {
   id: 'routing',
   title: 'Routers and routing',
   summary: 'How data finds its way between networks.',
+  hook: 'No single device knows the whole internet. So how does anything arrive?',
   cards: [
     {
       heading: 'The way out',
@@ -43,6 +44,23 @@ export const routing = {
     {
       heading: 'Filling the table',
       text: 'A person can type routes in, called static routing. Routers can also tell each other about networks using routing protocols, such as OSPF inside organisations and BGP between providers.'
+    },
+    {
+      heading: 'Your turn: you are the router',
+      activity: {
+        type: 'sort',
+        prompt: 'Home is 192.168.1.0/24 and Office is 192.168.2.0/24. Everything else takes the default route. Where does each packet go?',
+        groups: ['Home', 'Office', 'Default'],
+        items: [
+          ['192.168.1.9', 0],
+          ['192.168.2.40', 1],
+          ['8.8.8.8', 2],
+          ['192.168.1.250', 0],
+          ['192.168.3.1', 2],
+          ['192.168.2.1', 1]
+        ],
+        done: 'Use the exact match if there is one, else the default.'
+      }
     }
   ],
   quiz: [
@@ -83,6 +101,7 @@ export const ports = {
   id: 'ports',
   title: 'Ports, TCP and UDP',
   summary: 'How data reaches the right program.',
+  hook: 'One phone runs chat, music and a browser at once. How do the replies not get mixed up?',
   cards: [
     {
       heading: 'Which program?',
@@ -128,6 +147,31 @@ export const ports = {
     {
       heading: 'Many conversations at once',
       text: 'Your device picks its own temporary port for each connection, so two browser tabs do not mix. A home router also uses port numbers to remember which device each [[nat]] reply belongs to.'
+    },
+    {
+      heading: 'Your turn: knock on the right door',
+      activity: {
+        type: 'match',
+        prompt: 'Match each service with its port.',
+        pairs: [['SSH', '22'], ['DNS', '53'], ['HTTP', '80'], ['HTTPS', '443']],
+        done: 'These four come up again and again.'
+      }
+    },
+    {
+      heading: 'Your turn: careful or quick?',
+      activity: {
+        type: 'sort',
+        prompt: 'Which suits each job better?',
+        groups: ['TCP', 'UDP'],
+        items: [
+          ['Downloading a PDF', 0],
+          ['A live voice call', 1],
+          ['Sending an email', 0],
+          ['Player positions in an online game', 1],
+          ['Loading a bank statement', 0]
+        ],
+        done: 'TCP when every byte matters; UDP when late is useless.'
+      }
     }
   ],
   quiz: [

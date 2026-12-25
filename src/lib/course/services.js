@@ -4,6 +4,7 @@ export const dhcp = {
   id: 'dhcp',
   title: 'DHCP: getting an address',
   summary: 'How a device is set up when it joins.',
+  hook: 'You join a friend’s Wi-Fi and it just works. Who filled in the settings?',
   cards: [
     {
       heading: 'Four things to know',
@@ -35,6 +36,15 @@ export const dhcp = {
     {
       heading: 'When it fails',
       text: 'With no answer, many computers give themselves an address starting 169.254. That reaches nothing beyond the local link. On Windows, ipconfig /all shows your address, its DHCP server and the lease.'
+    },
+    {
+      heading: 'Your turn: join the network',
+      activity: {
+        type: 'order',
+        prompt: 'Put the four DHCP messages in order.',
+        items: ['Discover', 'Offer', 'Request', 'Acknowledge'],
+        done: 'Many people remember it as DORA.'
+      }
     }
   ],
   quiz: [
@@ -75,6 +85,7 @@ export const dns = {
   id: 'dns',
   title: 'DNS: names to addresses',
   summary: 'How a name like example.com is found.',
+  hook: 'You type a name, not a number. Who knows the number?',
   cards: [
     {
       heading: 'Names for people',
@@ -114,6 +125,21 @@ export const dns = {
           { key: 'CNAME', value: 'One name points to another' },
           { key: 'MX', value: 'Where to deliver email' }
         ]
+      }
+    },
+    {
+      heading: 'Your turn: chase the name',
+      activity: {
+        type: 'order',
+        prompt: 'Your resolver does not know example.com. Put the steps in order.',
+        items: [
+          'Your device asks the resolver',
+          'The resolver asks a root server',
+          'It asks a .com server',
+          'It asks the server for example.com',
+          'The answer reaches your device'
+        ],
+        done: 'Each step gets closer to the server that really knows.'
       }
     }
   ],
@@ -155,6 +181,7 @@ export const web = {
   id: 'web',
   title: 'The web: HTTP and HTTPS',
   summary: 'Requests, replies and the padlock.',
+  hook: 'You see “404 not found”. Who is talking to you, and what do they mean?',
   cards: [
     {
       heading: 'Ask and answer',
@@ -198,6 +225,21 @@ export const web = {
           { value: 'example.com', note: 'which server', tone: 'net' },
           { value: '/results', note: 'which page', tone: 'host' }
         ]
+      }
+    },
+    {
+      heading: 'Your turn: read the reply',
+      activity: {
+        type: 'match',
+        prompt: 'Match each status code with its meaning.',
+        pairs: [
+          ['200', 'Here it is'],
+          ['301', 'It has moved'],
+          ['403', 'You are not allowed'],
+          ['404', 'No such page'],
+          ['500', 'The server broke']
+        ],
+        done: 'Codes starting 4 mean a problem with the request; 5 means the server.'
       }
     }
   ],
