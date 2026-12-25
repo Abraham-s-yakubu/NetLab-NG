@@ -12,9 +12,8 @@ const storage = () => localStorage;
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
 
 const STATUS = {
-  new: { label: 'Not tried', look: 'bg-slate-100 text-slate-600' },
-  started: { label: 'Just started', look: 'bg-sky-100 text-sky-900' },
   weak: { label: 'Needs practice', look: 'bg-amber-100 text-amber-900' },
+  started: { label: 'Just started', look: 'bg-sky-100 text-sky-900' },
   good: { label: 'Going well', look: 'bg-teal-100 text-teal-900' }
 };
 
@@ -25,6 +24,14 @@ export default function ProgressScreen({ onNavigate }) {
   const [backupOpen] = useState(() => Boolean(window.history.state?.backup));
   const now = Date.now();
   const next = nextStep(progress, now);
+  // Only what has been tried, with the topics needing work first.
+  const order = Object.keys(STATUS);
+  const tried = summarise(progress.results)
+    .filter((topic) => topic.total > 0)
+    .sort(
+      (a, b) =>
+        order.indexOf(a.status) - order.indexOf(b.status) || a.right / a.total - b.right / b.total
+    );
   const counts = [
     ['Lessons', `${progress.done.length}/${LESSONS.length}`],
     ['Problems', `${progress.stories.length}/${STORIES.length}`],
@@ -58,13 +65,15 @@ export default function ProgressScreen({ onNavigate }) {
 
       <section aria-label="Topics" className="bento-card p-3 space-y-1">
         <div className="px-1 pb-1">
-          <h2 className="text-sm font-bold text-slate-900">Topics</h2>
+          <h2 className="text-sm font-bold text-slate-900">Your topics</h2>
           <p className="text-[11px] leading-relaxed text-slate-600">
-            Based on your first try in up to 10 recent questions. Tap one to practise.
+            {tried.length
+              ? 'Based on your first try in up to 10 recent questions. Tap one to practise.'
+              : 'Answer questions in a lesson, quiz or problem and your scores show here.'}
           </p>
         </div>
         <ul className="divide-y divide-slate-100">
-          {summarise(progress.results).map((topic) => (
+          {tried.map((topic) => (
             <li key={topic.id}>
               <button
                 type="button"
@@ -73,11 +82,9 @@ export default function ProgressScreen({ onNavigate }) {
               >
                 <span className="min-w-0 flex-1">
                   <span className="block text-[13px] font-semibold text-slate-900">{topic.label}</span>
-                  {topic.total > 0 && (
-                    <span className="block text-[11px] text-slate-600">
-                      {topic.right} of {topic.total} right
-                    </span>
-                  )}
+                  <span className="block text-[11px] text-slate-600">
+                    {topic.right} of {topic.total} right
+                  </span>
                 </span>
                 <span
                   className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold ${STATUS[topic.status].look}`}

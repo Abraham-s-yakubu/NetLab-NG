@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import Explain from './Explain.jsx';
 import Picture from './Picture.jsx';
 import Quiz from './Quiz.jsx';
-import { LESSONS } from '../../lib/lessons.js';
+import { UNITS, lessonNumber, unitOf } from '../../lib/lessons.js';
 import { recordResult } from '../../lib/results.js';
 import { describeStep, lessonLength, stepAfterQuestion } from '../../lib/lessonPlace.js';
 import { celebrate } from '../../lib/motion.js';
@@ -36,6 +36,9 @@ export default function LessonView({
   const question = quiz[questionIndex];
   const afterQuestion = question ? stepAfterQuestion(lesson, questionIndex, solved) : null;
   const finished = step === total;
+  const unit = unitOf(lesson.id);
+  const unitNumber = UNITS.indexOf(unit) + 1;
+  const endsUnit = unit.lessons.at(-1) === lesson;
 
   // Each step starts at its heading, for screen readers and short screens.
   useEffect(() => {
@@ -59,7 +62,7 @@ export default function LessonView({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between gap-2">
-        <button type="button" onClick={onExit} className={SECONDARY}>
+        <button type="button" onClick={onExit} className={`${SECONDARY} shrink-0 whitespace-nowrap`}>
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           All lessons
         </button>
@@ -67,12 +70,16 @@ export default function LessonView({
           aria-label="Jump to lesson"
           value={lesson.id}
           onChange={(event) => onOpen(event.target.value)}
-          className={`clay-pill min-h-11 min-w-0 px-3 text-xs font-semibold text-slate-700 ${FOCUS_RING}`}
+          className={`clay-pill min-h-11 min-w-0 flex-1 truncate px-3 text-xs font-semibold text-slate-700 sm:max-w-72 ${FOCUS_RING}`}
         >
-          {LESSONS.map((item, index) => (
-            <option key={item.id} value={item.id}>
-              {index + 1}. {item.title}
-            </option>
+          {UNITS.map((group, index) => (
+            <optgroup key={group.id} label={`Unit ${index + 1}: ${group.title}`}>
+              {group.lessons.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {lessonNumber(item.id)} {item.title}
+                </option>
+              ))}
+            </optgroup>
           ))}
         </select>
       </div>
@@ -80,7 +87,7 @@ export default function LessonView({
       <section className="bento-card p-4 sm:p-5 space-y-4">
         <div className="space-y-2">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-            {lesson.title}
+            {lessonNumber(lesson.id)} {lesson.title}
             {!finished &&
               (question
                 ? ` · Question ${questionIndex + 1} of ${quiz.length}`
@@ -160,9 +167,19 @@ export default function LessonView({
 
           {finished && (
             <>
-              <p className="text-sm leading-relaxed text-slate-800">
-                You finished “{lesson.title}”. Now see it working in one of the tools.
-              </p>
+              <div className="bento-card-mint px-3.5 py-3">
+                <p className="text-xs font-bold text-teal-900">Remember</p>
+                <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-slate-800">
+                  {lesson.recap.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </div>
+              {endsUnit && (
+                <p className="text-xs font-semibold text-slate-700">
+                  That is the last lesson of Unit {unitNumber}: {unit.title}.
+                </p>
+              )}
               <div className="flex flex-wrap gap-2">
                 {following && (
                   <button type="button" onClick={() => onOpen(following.id)} className={PRIMARY}>
@@ -172,7 +189,7 @@ export default function LessonView({
                 )}
                 <button
                   type="button"
-                  onClick={() => onNavigate(lesson.tryIt.page)}
+                  onClick={() => onNavigate(lesson.tryIt.page, lesson.tryIt.item)}
                   className={following ? SECONDARY : PRIMARY}
                 >
                   {lesson.tryIt.label}
