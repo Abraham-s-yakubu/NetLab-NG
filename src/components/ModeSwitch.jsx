@@ -11,7 +11,7 @@ export default function ModeSwitch({ label, modes, value, onChange }) {
           type="button"
           onClick={() => onChange(item.id)}
           aria-pressed={value === item.id}
-          className={`min-h-11 px-2 text-xs font-bold leading-tight focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+          className={`min-h-11 min-w-0 px-0.5 text-[11px] font-bold leading-tight min-[360px]:px-2 min-[360px]:text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
             value === item.id ? 'clay-pill-active text-white' : 'clay-pill text-slate-700'
           }`}
         >

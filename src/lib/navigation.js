@@ -10,7 +10,8 @@ export const SECTIONS = [
     pages: [
       { id: 'lessons', label: 'Lessons' },
       { id: 'home', label: 'Home network' },
-      { id: 'web', label: 'Websites' }
+      { id: 'web', label: 'Websites' },
+      { id: 'resources', label: 'Resources' }
     ]
   },
   {

@@ -16,6 +16,7 @@ const PracticeTrainer = lazy(() => import('./components/PracticeTrainer.jsx'));
 const AboutOffline = lazy(() => import('./components/AboutOffline.jsx'));
 const WebsiteWalkthrough = lazy(() => import('./components/WebsiteWalkthrough.jsx'));
 const ReferenceCards = lazy(() => import('./components/ReferenceCards.jsx'));
+const Resources = lazy(() => import('./components/Resources.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
 
@@ -23,6 +24,7 @@ const SCREENS = {
   lessons: LearnScreen,
   home: HomeNetwork,
   web: WebsiteWalkthrough,
+  resources: Resources,
   questions: PracticeTrainer,
   review: PracticeTrainer,
   fix: FixScreen,
