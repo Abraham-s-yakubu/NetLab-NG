@@ -124,7 +124,7 @@ export default function LearnScreen({ onNavigate }) {
 
   return (
     <div className="space-y-3">
-      <section className="bento-hero p-4 sm:p-5 text-white">
+      <section className="panel-brand p-4 sm:p-5 text-white">
         <h2 className="text-lg font-bold">New to networking? Start here.</h2>
         <p className="mt-1 text-xs leading-relaxed text-teal-50">
           Short lessons with games, in plain English. Earn up to 3 stars in each.
@@ -137,7 +137,7 @@ export default function LearnScreen({ onNavigate }) {
           <button
             type="button"
             onClick={() => open(current.id)}
-            className="clay-pill mt-3 inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="btn-outline mt-3 inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {halfway ? 'Continue' : 'Start'} lesson {lessonNumber(current.id)}
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -151,7 +151,7 @@ export default function LearnScreen({ onNavigate }) {
           const expanded = toggled[unit.id] ?? unit === unitOf((current ?? LESSONS[0]).id);
           const listId = `unit-${unit.id}`;
           return (
-            <li key={unit.id} className="bento-card px-3 py-1">
+            <li key={unit.id} className="panel px-3 py-1">
               <h3>
                 <button
                   type="button"
@@ -160,7 +160,7 @@ export default function LearnScreen({ onNavigate }) {
                   aria-controls={listId}
                   className={`flex min-h-16 w-full items-center gap-3 rounded-xl py-2 text-left ${FOCUS_RING}`}
                 >
-                  <span className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center font-bold text-white">
+                  <span className="mark flex h-10 w-10 shrink-0 items-center justify-center font-bold text-white">
                     {count === unit.lessons.length ? (
                       <Trophy className="h-5 w-5" aria-label={`Unit ${index + 1} complete`} />
                     ) : (
@@ -191,7 +191,7 @@ export default function LearnScreen({ onNavigate }) {
       <button
         type="button"
         onClick={() => onNavigate('resources')}
-        className={`bento-card flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left ${FOCUS_RING}`}
+        className={`panel flex min-h-14 w-full items-center gap-3 px-4 py-2 text-left ${FOCUS_RING}`}
       >
         <span className="min-w-0 flex-1">
           <span className="block text-sm font-bold text-slate-900">Want to go further?</span>

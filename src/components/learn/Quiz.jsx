@@ -35,7 +35,7 @@ export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext 
                   ? 'pop-in rounded-2xl border-2 border-teal-600 bg-teal-50 text-teal-900'
                   : chosen
                     ? 'shake rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-900'
-                    : 'clay-control text-slate-800'
+                    : 'choice text-slate-800'
               }`}
             >
               {option}
@@ -52,7 +52,7 @@ export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext 
 
       <div role="status">
         {solved ? (
-          <p className="bento-card-mint px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
+          <p className="panel-tint px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
             <strong className="text-teal-900">Correct. </strong>
             {question.why}
           </p>
@@ -67,7 +67,7 @@ export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext 
         <button
           type="button"
           onClick={onNext}
-          className="clay-pill-active inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+          className="btn-solid inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
         >
           {nextLabel}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

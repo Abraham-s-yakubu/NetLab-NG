@@ -6,8 +6,8 @@ import { recordResult } from '../../lib/results.js';
 import { marksAfter } from '../../lib/stories.js';
 
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const PRIMARY = `clay-pill-active inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus-visible:ring-offset-2 ${FOCUS_RING}`;
-const SECONDARY = `clay-pill inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 ${FOCUS_RING}`;
+const PRIMARY = `btn-solid inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus-visible:ring-offset-2 ${FOCUS_RING}`;
+const SECONDARY = `btn-outline inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 ${FOCUS_RING}`;
 
 /**
  * The checks on offer at one stage. Each tried one says why it helps or not.
@@ -26,7 +26,7 @@ function Checks({ choices, tried, onTry }) {
               aria-expanded={chosen}
               className={`flex min-h-12 w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-semibold ${FOCUS_RING} ${
                 !chosen
-                  ? 'clay-control text-slate-800'
+                  ? 'choice text-slate-800'
                   : choice.good
                     ? 'pop-in rounded-2xl border-2 border-teal-600 bg-teal-50 text-teal-900'
                     : 'rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-900'
@@ -90,8 +90,8 @@ export default function StoryView({ story, following, onSolve, onExit, onOpen })
         All problems
       </button>
 
-      <section className="bento-card p-4 space-y-4">
-        <p className="bento-card-amber px-3 py-2 text-[13px] font-semibold leading-relaxed text-slate-900">
+      <section className="panel p-4 space-y-4">
+        <p className="panel-warn px-3 py-2 text-[13px] font-semibold leading-relaxed text-slate-900">
           {story.problem}
         </p>
         <PartStrip device={story.device} marks={marks} />
@@ -117,7 +117,7 @@ export default function StoryView({ story, following, onSolve, onExit, onOpen })
                   <dd>{story.fix}</dd>
                 </div>
               </dl>
-              <p className="bento-card-mint px-3 py-2 text-xs leading-relaxed text-slate-800">
+              <p className="panel-tint px-3 py-2 text-xs leading-relaxed text-slate-800">
                 <strong className="text-teal-900">Remember: </strong>
                 {story.takeaway}
               </p>

@@ -40,14 +40,14 @@ export default function ProgressScreen({ onNavigate }) {
 
   return (
     <div className="mx-auto max-w-xl space-y-3">
-      <section aria-label="Suggested next step" className="bento-hero p-4 text-white">
+      <section aria-label="Suggested next step" className="panel-brand p-4 text-white">
         <p className="text-[11px] font-bold uppercase tracking-wider text-teal-100">Next step</p>
         <h2 className="mt-1 text-base font-bold leading-snug">{next.title}</h2>
         <p className="mt-1 text-xs leading-relaxed text-teal-50">{next.why}</p>
         <button
           type="button"
           onClick={() => onNavigate(next.page, next.item)}
-          className="clay-pill mt-3 inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="btn-outline mt-3 inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {next.button}
           <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -56,14 +56,14 @@ export default function ProgressScreen({ onNavigate }) {
 
       <dl className="grid grid-cols-3 gap-2">
         {counts.map(([label, value]) => (
-          <div key={label} className="bento-card px-2 py-2.5 text-center">
+          <div key={label} className="panel px-2 py-2.5 text-center">
             <dt className="text-[11px] font-semibold text-slate-600">{label}</dt>
             <dd className="font-mono text-lg font-bold tabular-nums text-teal-900">{value}</dd>
           </div>
         ))}
       </dl>
 
-      <section aria-label="Topics" className="bento-card p-3 space-y-1">
+      <section aria-label="Topics" className="panel p-3 space-y-1">
         <div className="px-1 pb-1">
           <h2 className="text-sm font-bold text-slate-900">Your topics</h2>
           <p className="text-[11px] leading-relaxed text-slate-600">
@@ -98,7 +98,7 @@ export default function ProgressScreen({ onNavigate }) {
         </ul>
       </section>
 
-      <details open={backupOpen} className="bento-card px-4 py-1">
+      <details open={backupOpen} className="panel px-4 py-1">
         <summary className={`min-h-11 cursor-pointer rounded-xl py-3 text-sm font-bold text-slate-900 ${FOCUS_RING}`}>
           Back up or move your progress
         </summary>

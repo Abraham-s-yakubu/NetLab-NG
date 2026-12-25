@@ -126,7 +126,7 @@ export default function App({ initialLowData = false }) {
         <div className="mx-auto max-w-5xl">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center text-white">
+              <div className="mark flex h-10 w-10 shrink-0 items-center justify-center text-white">
                 <Network className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">
@@ -151,7 +151,7 @@ export default function App({ initialLowData = false }) {
                 <button
                   type="button"
                   onClick={handleInstall}
-                  className="clay-pill-active inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+                  className="btn-solid inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
                 >
                   <Download className="h-3.5 w-3.5" aria-hidden="true" />
                   Install
@@ -165,8 +165,8 @@ export default function App({ initialLowData = false }) {
                 title="Toggle Low-data mode (disables animations, shadows, and web fonts)"
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 ${
                   lowData
-                    ? 'clay-pill-active text-white'
-                    : 'clay-pill text-slate-700 hover:text-teal-900'
+                    ? 'btn-solid text-white'
+                    : 'btn-outline text-slate-700 hover:text-teal-900'
                 }`}
               >
                 <ZapOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -191,7 +191,7 @@ export default function App({ initialLowData = false }) {
         <ScreenErrorBoundary key={screenKey}>
           <Suspense
             fallback={
-              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
+              <div className="panel p-6 text-center text-xs font-medium text-slate-500">
                 Loading…
               </div>
             }

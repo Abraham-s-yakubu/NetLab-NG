@@ -4,7 +4,7 @@ import { shuffle } from '../../lib/activities.js';
 import { buzz, celebrate } from '../../lib/motion.js';
 
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const CHOICE = `clay-control min-h-12 w-full px-3 py-2 text-[13px] font-semibold text-slate-800 ${FOCUS_RING}`;
+const CHOICE = `choice min-h-12 w-full px-3 py-2 text-[13px] font-semibold text-slate-800 ${FOCUS_RING}`;
 const RIGHT = 'rounded-2xl border-2 border-teal-600 bg-teal-50 text-teal-900';
 const WRONG = 'shake rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-900';
 
@@ -83,7 +83,7 @@ function Match({ pairs, onRight, onWrong, onComplete }) {
     const base = `min-h-12 w-full break-words px-2.5 py-2 text-xs font-semibold ${FOCUS_RING}`;
     if (done) return `${base} ${RIGHT}`;
     if (active) return `${base} rounded-2xl border-2 border-sky-600 bg-sky-50 text-sky-900`;
-    return `${base} clay-control text-slate-800`;
+    return `${base} choice text-slate-800`;
   };
 
   return (
@@ -154,7 +154,7 @@ function Sort({ groups, items, onRight, onWrong, onComplete }) {
       </p>
       <p
         key={current[0]}
-        className="pop-in clay-well flex min-h-20 items-center justify-center px-4 py-3 text-center text-sm font-bold text-slate-900"
+        className="pop-in well flex min-h-20 items-center justify-center px-4 py-3 text-center text-sm font-bold text-slate-900"
       >
         {current[0]}
       </p>
@@ -210,7 +210,7 @@ export default function Activity({ activity, onSlip, onDone }) {
       <Game key={round} {...activity} onRight={right} onWrong={wrong} onComplete={finish} />
       <div role="status">
         {complete ? (
-          <div className="bento-card-mint flex gap-2 px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
+          <div className="panel-tint flex gap-2 px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
             <CheckCircle2 className="h-4 w-4 shrink-0 text-teal-700" aria-hidden="true" />
             <p>
               <strong className="text-teal-900">All done. </strong>

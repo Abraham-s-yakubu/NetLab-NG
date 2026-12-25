@@ -8,7 +8,7 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
   return (
     <section
       aria-label="32-bit IPv4 network and host bit strip"
-      className="bento-card p-4 sm:p-5"
+      className="panel p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <div>
@@ -21,11 +21,11 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
         </div>
         <div className="flex items-center gap-2 text-[11px] font-semibold">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200/80 px-2.5 py-1 text-teal-900">
-            <span className="h-2.5 w-2.5 rounded-full clay-bit-net" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bit-net" aria-hidden="true" />
             Network {prefix}b
           </span>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/90 px-2.5 py-1 text-amber-900">
-            <span className="h-2.5 w-2.5 rounded-full clay-bit-host" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bit-host" aria-hidden="true" />
             Host {32 - prefix}b
           </span>
         </div>
@@ -40,7 +40,7 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
           return (
             <div
               key={octetIdx}
-              className="clay-well p-2.5"
+              className="well p-2.5"
             >
               <div className="flex items-center justify-between text-[11px] mb-2">
                 <span className="font-semibold text-slate-500">Octet {octetIdx + 1}</span>
@@ -52,8 +52,8 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
                 {octetBits.map((b) => {
                   const isNet = b.isNetwork;
                   const bitClass = isNet
-                    ? 'clay-bit-net hover:brightness-105'
-                    : 'clay-bit-host hover:brightness-95';
+                    ? 'bit-net hover:brightness-105'
+                    : 'bit-host hover:brightness-95';
                   return (
                     <button
                       key={b.index}

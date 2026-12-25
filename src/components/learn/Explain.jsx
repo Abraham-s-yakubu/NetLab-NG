@@ -31,7 +31,7 @@ export default function Explain({ text }) {
       </p>
       <div id={meaningId} aria-live="polite">
         {entry && (
-          <p className="bento-card-sky pop-in px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
+          <p className="panel-tint pop-in px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
             <strong className="text-sky-900">{entry.term}: </strong>
             {entry.meaning}
           </p>

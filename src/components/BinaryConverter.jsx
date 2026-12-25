@@ -70,7 +70,7 @@ export default function BinaryConverter() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <section className="lg:col-span-7 bento-card p-4 sm:p-5 space-y-4">
+      <section className="lg:col-span-7 panel p-4 sm:p-5 space-y-4">
         <div className="flex items-start justify-between gap-2">
           <div>
             <h2 className="text-sm font-bold text-slate-900">
@@ -80,7 +80,7 @@ export default function BinaryConverter() {
               Tap bit weights to see how powers of 2 build an octet (0–255).
             </p>
           </div>
-          <div className="clay-pill-active px-3 py-1 font-mono text-sm font-bold tabular-nums text-white shrink-0">
+          <div className="btn-solid px-3 py-1 font-mono text-sm font-bold tabular-nums text-white shrink-0">
             {octet}
           </div>
         </div>
@@ -95,7 +95,7 @@ export default function BinaryConverter() {
                 onClick={() => toggleOctetBit(idx)}
                 aria-pressed={isOn}
                 className={`flex flex-col items-center rounded-2xl py-2.5 transition-all active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 ${
-                  isOn ? 'clay-bit-net' : 'clay-bit-off hover:bg-slate-50'
+                  isOn ? 'bit-net' : 'bit-off hover:bg-slate-50'
                 }`}
               >
                 <span className={`font-mono text-[10px] font-semibold ${isOn ? 'text-teal-100' : 'text-slate-400'}`}>
@@ -124,7 +124,7 @@ export default function BinaryConverter() {
               max={255}
               value={octet}
               onChange={(e) => handleDecimalChange(e.target.value)}
-              className="clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
           <div>
@@ -141,12 +141,12 @@ export default function BinaryConverter() {
               spellCheck="false"
               value={octetBinInput}
               onChange={(e) => handleOctetBinaryChange(e.target.value)}
-              className="clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
         </div>
 
-        <div className="bento-card-mint px-3.5 py-2.5 font-mono text-xs text-slate-800">
+        <div className="panel-tint px-3.5 py-2.5 font-mono text-xs text-slate-800">
           <span className="text-slate-500">Sum: </span>
           <span className="font-semibold">
             {activeWeights.length > 0 ? activeWeights.join(' + ') : '0'}
@@ -156,7 +156,7 @@ export default function BinaryConverter() {
         </div>
       </section>
 
-      <section className="lg:col-span-5 bento-card p-4 sm:p-5 flex flex-col justify-between gap-4">
+      <section className="lg:col-span-5 panel p-4 sm:p-5 flex flex-col justify-between gap-4">
         <div className="space-y-3.5">
           <div>
             <h2 className="text-sm font-bold text-slate-900">
@@ -181,7 +181,7 @@ export default function BinaryConverter() {
               spellCheck="false"
               value={ipText}
               onChange={(e) => handleIpChange(e.target.value)}
-              className="clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
 
@@ -198,14 +198,14 @@ export default function BinaryConverter() {
               spellCheck="false"
               value={ipBinText}
               onChange={(e) => handleIpBinaryChange(e.target.value)}
-              className="clay-input w-full px-3.5 py-2.5 font-mono text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className="field w-full px-3.5 py-2.5 font-mono text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
             />
           </div>
 
           {ipError && <p className="text-xs font-medium text-rose-700">{ipError}</p>}
         </div>
 
-        <div className="bento-card-amber p-3 text-[11px] text-amber-950 leading-relaxed">
+        <div className="panel-warn p-3 text-[11px] text-amber-950 leading-relaxed">
           <strong>Study tip:</strong> Every octet has a max value of{' '}
           <span className="font-mono font-bold">255</span> (all 8 bits ={' '}
           <span className="font-mono font-bold">11111111</span>). Notice how{' '}

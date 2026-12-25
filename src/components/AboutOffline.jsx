@@ -3,7 +3,7 @@ import { ShieldCheck, Wifi, WifiOff, ZapOff } from 'lucide-react';
 export default function AboutOffline({ isOnline, lowData }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-      <section className="md:col-span-7 bento-card p-5 space-y-3">
+      <section className="md:col-span-7 panel p-5 space-y-3">
         <h2 className="text-sm font-bold text-slate-900">
           Offline &amp; Low-Data Design
         </h2>
@@ -13,7 +13,7 @@ export default function AboutOffline({ isOnline, lowData }) {
           caches the app so you can keep studying even with mobile data turned off.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-          <div className="bento-card-mint p-3.5 flex items-center gap-3">
+          <div className="panel-tint p-3.5 flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 border border-teal-200 text-teal-700">
               {isOnline ? (
                 <Wifi className="h-4 w-4" aria-hidden="true" />
@@ -31,7 +31,7 @@ export default function AboutOffline({ isOnline, lowData }) {
             </div>
           </div>
 
-          <div className="bento-card-amber p-3.5 flex items-center gap-3">
+          <div className="panel-warn p-3.5 flex items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/80 border border-amber-200 text-amber-800">
               <ZapOff className="h-4 w-4" aria-hidden="true" />
             </div>
@@ -47,7 +47,7 @@ export default function AboutOffline({ isOnline, lowData }) {
         </div>
       </section>
 
-      <section className="md:col-span-5 bento-card-sky p-5 flex flex-col justify-between gap-3">
+      <section className="md:col-span-5 panel-tint p-5 flex flex-col justify-between gap-3">
         <div className="space-y-2">
           <div className="flex items-center gap-2 text-sky-800">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />

@@ -12,8 +12,8 @@ import { describeStep, lessonLength, stepAfterQuestion } from '../../lib/lessonP
 import { celebrate } from '../../lib/motion.js';
 
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const PRIMARY = `clay-pill-active inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus-visible:ring-offset-2 ${FOCUS_RING}`;
-const SECONDARY = `clay-pill inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 ${FOCUS_RING}`;
+const PRIMARY = `btn-solid inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus-visible:ring-offset-2 ${FOCUS_RING}`;
+const SECONDARY = `btn-outline inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 ${FOCUS_RING}`;
 
 /**
  * One lesson: its pages and games, then its questions, then a finish screen with
@@ -87,7 +87,7 @@ export default function LessonView({
           aria-label="Jump to lesson"
           value={lesson.id}
           onChange={(event) => onOpen(event.target.value)}
-          className={`clay-pill min-h-11 min-w-0 flex-1 truncate px-3 text-xs font-semibold text-slate-700 sm:max-w-72 ${FOCUS_RING}`}
+          className={`btn-outline min-h-11 min-w-0 flex-1 truncate px-3 text-xs font-semibold text-slate-700 sm:max-w-72 ${FOCUS_RING}`}
         >
           {UNITS.map((group, index) => (
             <optgroup key={group.id} label={`Unit ${index + 1}: ${group.title}`}>
@@ -101,7 +101,7 @@ export default function LessonView({
         </select>
       </div>
 
-      <section className="bento-card p-4 sm:p-5 space-y-4">
+      <section className="panel p-4 sm:p-5 space-y-4">
         <div className="space-y-2">
           <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
             {lessonNumber(lesson.id)} {lesson.title}
@@ -146,7 +146,7 @@ export default function LessonView({
           {card && (
             <>
               {step === 0 && lesson.hook && (
-                <p className="bento-card-sky px-3.5 py-2.5 text-[13px] font-semibold leading-relaxed text-sky-900">
+                <p className="panel-tint px-3.5 py-2.5 text-[13px] font-semibold leading-relaxed text-sky-900">
                   {lesson.hook}
                 </p>
               )}
@@ -220,7 +220,7 @@ export default function LessonView({
                       : 'Play again and get everything first time for 3 stars.'}
                 </p>
               </div>
-              <div className="bento-card-mint px-3.5 py-3">
+              <div className="panel-tint px-3.5 py-3">
                 <p className="text-xs font-bold text-teal-900">Remember</p>
                 <ul className="mt-1.5 list-disc space-y-1 pl-4 text-[13px] leading-relaxed text-slate-800">
                   {lesson.recap.map((point) => (

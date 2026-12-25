@@ -74,7 +74,7 @@ export default function NewQuestions({ onMiss }) {
 
   return (
     <div className="space-y-4">
-      <section aria-label="Level and score" className="bento-card p-3 space-y-2">
+      <section aria-label="Level and score" className="panel p-3 space-y-2">
         <div className="grid grid-cols-3 gap-2">
           {LEVELS.map((item) => {
             const active = level === item.id;
@@ -86,8 +86,8 @@ export default function NewQuestions({ onMiss }) {
                 aria-pressed={active}
                 className={`flex flex-col items-center justify-center rounded-2xl px-2 py-2.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                   active
-                    ? 'clay-pill-active text-white'
-                    : 'clay-control text-slate-700 hover:text-teal-900'
+                    ? 'btn-solid text-white'
+                    : 'choice text-slate-700 hover:text-teal-900'
                 }`}
               >
                 <span className="text-xs font-bold leading-tight">{item.label}</span>

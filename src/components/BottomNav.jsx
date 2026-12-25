@@ -13,7 +13,7 @@ const ICONS = {
 export default function BottomNav({ active, onSelect }) {
   return (
     <nav aria-label="Primary sections" className="bottom-nav fixed inset-x-0 bottom-0 z-30 px-3">
-      <ul className="bento-card mx-auto grid max-w-md grid-cols-5 gap-0.5 p-1.5">
+      <ul className="panel mx-auto grid max-w-md grid-cols-5 gap-0.5 p-1.5">
         {SECTIONS.map((section) => {
           const Icon = ICONS[section.id];
           const current = section.id === active;
@@ -29,7 +29,7 @@ export default function BottomNav({ active, onSelect }) {
               >
                 <span
                   className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${
-                    current ? 'clay-pill-active text-white' : ''
+                    current ? 'btn-solid text-white' : ''
                   }`}
                 >
                   <Icon className="h-4 w-4" aria-hidden="true" />

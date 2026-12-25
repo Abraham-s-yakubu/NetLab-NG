@@ -84,35 +84,35 @@ pre,
 
 @layer components {
   /* Minimalist Bento Card with subtle Claymorphism depth */
-  .bento-card {
+  .panel {
     background-color: var(--surface-card);
     border-radius: 1.375rem;
     border: 1px solid rgba(255, 255, 255, 0.88);
     box-shadow: var(--clay-shadow-card);
   }
 
-  .bento-card-mint {
+  .panel-tint {
     background: linear-gradient(155deg, #f0fdfa 0%, #e6faf5 100%);
     border-radius: 1.375rem;
     border: 1px solid rgba(153, 246, 228, 0.65);
     box-shadow: var(--clay-shadow-card);
   }
 
-  .bento-card-amber {
+  .panel-warn {
     background: linear-gradient(155deg, #fffdf5 0%, #fef3c7 100%);
     border-radius: 1.375rem;
     border: 1px solid rgba(253, 230, 138, 0.72);
     box-shadow: var(--clay-shadow-card);
   }
 
-  .bento-card-sky {
+  .panel-tint {
     background: linear-gradient(155deg, #f5f9ff 0%, #e8f1fe 100%);
     border-radius: 1.375rem;
     border: 1px solid rgba(191, 219, 254, 0.7);
     box-shadow: var(--clay-shadow-card);
   }
 
-  .bento-hero {
+  .panel-brand {
     background: linear-gradient(145deg, #14b8a6 0%, #0f766e 48%, #115e59 100%);
     border-radius: 1.5rem;
     border: 1px solid rgba(153, 246, 228, 0.35);
@@ -120,57 +120,57 @@ pre,
   }
 
   /* Claymorphism tactile accents */
-  .clay-badge {
+  .mark {
     border-radius: 1rem;
     background: linear-gradient(145deg, #14b8a6 0%, #0f766e 100%);
     box-shadow: var(--clay-shadow-pill-active);
   }
 
-  .clay-pill {
+  .btn-outline {
     border-radius: 9999px;
     background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     border: 1px solid rgba(226, 232, 240, 0.8);
     box-shadow: var(--clay-shadow-pill);
   }
 
-  .clay-pill-active {
+  .btn-solid {
     border-radius: 9999px;
     background: linear-gradient(150deg, #14b8a6 0%, #0f766e 100%);
     border: 1px solid rgba(20, 184, 166, 0.5);
     box-shadow: var(--clay-shadow-pill-active);
   }
 
-  .clay-control {
+  .choice {
     border-radius: 0.9rem;
     background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     border: 1px solid rgba(226, 232, 240, 0.9);
     box-shadow: var(--clay-shadow-pill);
   }
 
-  .clay-control:active {
+  .choice:active {
     box-shadow: var(--clay-shadow-inset);
     transform: translateY(1px);
   }
 
-  .clay-input {
+  .field {
     border-radius: 0.95rem;
     background-color: #f4f7fb;
     border: 1px solid rgba(203, 213, 225, 0.75);
     box-shadow: var(--clay-shadow-inset);
   }
 
-  .clay-input:focus {
+  .field:focus {
     background-color: #ffffff;
   }
 
-  .clay-well {
+  .well {
     border-radius: 1rem;
     background-color: #f3f6fa;
     border: 1px solid rgba(226, 232, 240, 0.9);
     box-shadow: var(--clay-shadow-inset);
   }
 
-  .clay-bit-net {
+  .bit-net {
     background: linear-gradient(160deg, #14b8a6 0%, #0f766e 100%);
     color: #ffffff;
     border: 1px solid rgba(13, 148, 136, 0.85);
@@ -179,14 +179,14 @@ pre,
       inset 0 -2px 3px rgba(6, 78, 59, 0.3);
   }
 
-  .clay-bit-host {
+  .bit-host {
     background: linear-gradient(160deg, #fffbeb 0%, #fde68a 100%);
     color: #78350f;
     border: 1px solid rgba(251, 191, 36, 0.55);
     box-shadow: var(--clay-shadow-amber);
   }
 
-  .clay-bit-off {
+  .bit-off {
     background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
     color: #334155;
     border: 1px solid rgba(203, 213, 225, 0.75);
@@ -197,7 +197,7 @@ pre,
 }
 
 /* Tactile Claymorphism Range Slider */
-.clay-slider {
+.slider {
   -webkit-appearance: none;
   appearance: none;
   height: 0.625rem;
@@ -207,7 +207,7 @@ pre,
   cursor: pointer;
 }
 
-.clay-slider::-webkit-slider-thumb {
+.slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
   width: 1.5rem;
@@ -220,7 +220,7 @@ pre,
   transition: transform 150ms ease;
 }
 
-.clay-slider::-moz-range-thumb {
+.slider::-moz-range-thumb {
   width: 1.5rem;
   height: 1.5rem;
   border-radius: 9999px;
@@ -230,7 +230,7 @@ pre,
     inset 0 2px 2px rgba(255, 255, 255, 0.95);
 }
 
-.clay-slider:focus-visible {
+.slider:focus-visible {
   outline: 2px solid #0f766e;
   outline-offset: 4px;
 }
@@ -356,35 +356,35 @@ html.low-data .motion-only {
 }
 
 /* Low-data mode: flatten heavy shadows & gradients for battery/GPU efficiency */
-html.low-data .bento-card,
-html.low-data .bento-card-mint,
-html.low-data .bento-card-amber,
-html.low-data .bento-card-sky,
-html.low-data .clay-pill,
-html.low-data .clay-control,
-html.low-data .clay-input,
-html.low-data .clay-well,
-html.low-data .clay-bit-off {
+html.low-data .panel,
+html.low-data .panel-tint,
+html.low-data .panel-warn,
+html.low-data .panel-tint,
+html.low-data .btn-outline,
+html.low-data .choice,
+html.low-data .field,
+html.low-data .well,
+html.low-data .bit-off {
   box-shadow: none;
   background-image: none;
   border-color: #cbd5e1;
 }
 
-html.low-data .bento-hero,
-html.low-data .clay-badge,
-html.low-data .clay-pill-active,
-html.low-data .clay-bit-net {
+html.low-data .panel-brand,
+html.low-data .mark,
+html.low-data .btn-solid,
+html.low-data .bit-net {
   box-shadow: none;
   background: #0f766e;
 }
 
-html.low-data .clay-bit-host {
+html.low-data .bit-host {
   box-shadow: none;
   background: #fef3c7;
 }
 
-html.low-data .clay-slider::-webkit-slider-thumb,
-html.low-data .clay-slider::-moz-range-thumb {
+html.low-data .slider::-webkit-slider-thumb,
+html.low-data .slider::-moz-range-thumb {
   box-shadow: none;
   background: #ffffff;
 }

@@ -37,7 +37,7 @@ export default function BitGame() {
   };
 
   return (
-    <section aria-label="Make the number" className="bento-card p-4 sm:p-5 space-y-4">
+    <section aria-label="Make the number" className="panel p-4 sm:p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <h2 className="text-sm font-bold text-slate-900">Make the number</h2>
@@ -48,7 +48,7 @@ export default function BitGame() {
         </p>
       </div>
 
-      <div className="bento-hero p-4 text-center text-white">
+      <div className="panel-brand p-4 text-center text-white">
         <p className="text-[11px] font-bold uppercase tracking-wider text-teal-100">Target</p>
         <p key={target} className="pop font-mono text-5xl font-bold tabular-nums">
           {target}
@@ -65,7 +65,7 @@ export default function BitGame() {
             aria-pressed={bits[index]}
             aria-label={`Bit worth ${weight}`}
             className={`flex h-16 flex-col items-center justify-center rounded-2xl ${FOCUS_RING} ${
-              bits[index] ? 'clay-bit-net' : 'clay-bit-off'
+              bits[index] ? 'bit-net' : 'bit-off'
             }`}
           >
             {/* A new key when the bit changes replays the pop. */}
@@ -85,7 +85,7 @@ export default function BitGame() {
         type="button"
         onClick={newNumber}
         className={`w-full min-h-11 inline-flex items-center justify-center gap-1.5 text-xs font-bold ${FOCUS_RING} ${
-          solved ? 'clay-pill-active text-white' : 'clay-pill text-slate-700'
+          solved ? 'btn-solid text-white' : 'btn-outline text-slate-700'
         }`}
       >
         {solved ? 'Next number' : 'Skip this number (ends your streak)'}

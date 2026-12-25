@@ -73,7 +73,7 @@ function Parts({ parts, legend }) {
           >
             <span
               className={`rounded-xl px-1 py-2.5 font-mono font-bold ${long ? 'text-xs sm:text-sm' : 'text-sm'} ${
-                part.tone === 'net' ? 'clay-bit-net' : 'clay-bit-host'
+                part.tone === 'net' ? 'bit-net' : 'bit-host'
               }`}
             >
               {part.value}
@@ -126,14 +126,14 @@ export default function Picture({ picture }) {
   // Lists are read item by item; drawings are summed up by their label.
   if (picture.type === 'steps' || picture.type === 'rows') {
     return (
-      <div className="clay-well p-3">
+      <div className="well p-3">
         {picture.type === 'steps' ? <Steps {...picture} /> : <Rows {...picture} />}
       </div>
     );
   }
 
   return (
-    <div className="clay-well p-3" role="img" aria-label={picture.label}>
+    <div className="well p-3" role="img" aria-label={picture.label}>
       {picture.type === 'chain' ? <Chain nodes={picture.nodes} /> : <Parts {...picture} />}
     </div>
   );

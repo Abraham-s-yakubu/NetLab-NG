@@ -5,7 +5,7 @@ import { STORY_PARTS } from '../../lib/stories.js';
 const ICONS = { phone: Smartphone, laptop: Laptop, router: Router, provider: RadioTower, website: Server };
 
 const LOOK = {
-  ok: { box: 'clay-bit-net', said: 'working', Badge: Check, badge: 'bg-teal-700' },
+  ok: { box: 'bit-net', said: 'working', Badge: Check, badge: 'bg-teal-700' },
   fault: {
     box: 'border-2 border-amber-500 bg-amber-100 text-amber-900',
     said: 'the problem is here',

@@ -11,7 +11,7 @@ const FILTERS = [
 
 function Card({ title, children }) {
   return (
-    <section className="bento-card p-4 sm:p-5 space-y-3">
+    <section className="panel p-4 sm:p-5 space-y-3">
       <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">{title}</h2>
       {children}
     </section>
@@ -20,7 +20,7 @@ function Card({ title, children }) {
 
 function NumberedRow({ number, name, tag, use }) {
   return (
-    <li className="clay-well flex items-start gap-3 px-3 py-2">
+    <li className="well flex items-start gap-3 px-3 py-2">
       <span className="w-11 shrink-0 font-mono text-sm font-bold text-teal-800">{number}</span>
       <span className="min-w-0">
         <span className="block text-[13px] font-bold text-slate-900">
@@ -36,7 +36,7 @@ function NumberedRow({ number, name, tag, use }) {
 function AddressAnswer({ address }) {
   const { input, range } = address;
   return (
-    <p className="bento-card-mint p-4 text-[13px] text-slate-800">
+    <p className="panel-tint p-4 text-[13px] text-slate-800">
       <strong className="font-mono">{input}</strong>{' '}
       {range ? (
         <>
@@ -66,7 +66,7 @@ export default function ReferenceCards() {
 
   return (
     <div className="space-y-4">
-      <div className="bento-card p-3 sm:p-4 space-y-2.5">
+      <div className="panel p-3 sm:p-4 space-y-2.5">
         <label className="relative block">
           <span className="sr-only">Search the reference cards</span>
           <Search
@@ -81,7 +81,7 @@ export default function ReferenceCards() {
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck="false"
-            className="clay-input w-full min-h-11 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className="field w-full min-h-11 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
           />
         </label>
         <div role="group" aria-label="Show" className="grid grid-cols-4 gap-1.5">
@@ -92,7 +92,7 @@ export default function ReferenceCards() {
               onClick={() => setFilter(item.id)}
               aria-pressed={filter === item.id}
               className={`min-h-11 text-[11px] sm:text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                filter === item.id ? 'clay-pill-active text-white' : 'clay-pill text-slate-700'
+                filter === item.id ? 'btn-solid text-white' : 'btn-outline text-slate-700'
               }`}
             >
               {item.label}
@@ -104,7 +104,7 @@ export default function ReferenceCards() {
       {results.address && <AddressAnswer address={results.address} />}
 
       {nothing && (
-        <p role="status" className="bento-card p-6 text-center text-sm text-slate-600">
+        <p role="status" className="panel p-6 text-center text-sm text-slate-600">
           No matches. Try a shorter word or choose All.
         </p>
       )}
@@ -146,7 +146,7 @@ export default function ReferenceCards() {
             <Card title="Private and special addresses">
               <ul className="space-y-1.5">
                 {results.ranges.map((r) => (
-                  <li key={r.cidr} className="clay-well px-3 py-2">
+                  <li key={r.cidr} className="well px-3 py-2">
                     <span className="flex flex-wrap items-baseline justify-between gap-x-2">
                       <span className="font-mono text-sm font-bold text-teal-800">{r.cidr}</span>
                       <span className="text-[11px] font-semibold text-slate-600">{r.name}</span>
@@ -175,7 +175,7 @@ export default function ReferenceCards() {
             <Card title="Port number ranges">
               <ul className="space-y-1.5">
                 {results.portRanges.map((r) => (
-                  <li key={r.name} className="clay-well px-3 py-2">
+                  <li key={r.name} className="well px-3 py-2">
                     <span className="block text-[13px] font-bold text-slate-900">{r.name}</span>
                     <span className="block font-mono text-xs text-teal-800">{r.range}</span>
                     <span className="block text-xs text-slate-600">{r.use}</span>
