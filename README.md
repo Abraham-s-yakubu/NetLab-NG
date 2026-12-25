@@ -40,13 +40,21 @@ A free, offline-capable interactive networking trainer built for students prepar
 - **Make the number**, a binary game under Practice.
 - All motion and buzzing is off in Low-data mode and under `prefers-reduced-motion`. No animation library, and no inline styles.
 
-## Beginner lessons
+## The course
 
-- The **Learn** section opens first: what a network is, IP addresses, and subnet masks.
-- Each lesson has a few short pages with pictures, then three questions. A wrong choice can be tried again.
-- Underlined words explain themselves when tapped. Lessons and words live in `src/lib/lessons.js`.
+The **Learn** section opens first, with 15 lessons in five units that build on each other:
+
+1. **Network basics**: what a network is, its devices, how data travels.
+2. **Addresses**: MAC addresses, IP addresses, subnet masks, subnetting.
+3. **Moving data**: routing; ports, TCP and UDP.
+4. **Everyday services**: DHCP, DNS, HTTP and HTTPS.
+5. **Safety and fault finding**: Wi-Fi, firewalls and common attacks, a troubleshooting method.
+
+- Each lesson has a few short pages with pictures, some questions and a short recap. A wrong choice can be tried again.
+- Underlined words explain themselves when tapped.
 - Any lesson can be opened in any order. Inside one, a menu jumps to another lesson and the progress bar jumps to a page or question.
 - A lesson left half way resumes there. A lesson counts as done once all its questions are answered.
+- Lessons live in `src/lib/course/`, one file per unit; `units.js` sets the order and `glossary.js` holds the word meanings. Lesson ids are used in saved progress, so do not rename them.
 
 ## Home network explorer
 

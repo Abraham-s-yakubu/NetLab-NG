@@ -1,7 +1,7 @@
 /**
  * The one thing to suggest next, from what is saved. Pure: pass the time in.
  */
-import { LESSONS, nextLesson } from './lessons.js';
+import { LESSONS, lessonNumber, nextLesson } from './lessons.js';
 import { describeStep } from './lessonPlace.js';
 import { dueCards } from './leitner.js';
 import { summarise } from './results.js';
@@ -32,7 +32,7 @@ export function nextStep({ done, places, deck, stories, results }, now) {
   const lesson = nextLesson(done);
   if (lesson) {
     return {
-      title: `Lesson ${LESSONS.indexOf(lesson) + 1}: ${lesson.title}`,
+      title: `Lesson ${lessonNumber(lesson.id)}: ${lesson.title}`,
       why: done.length ? 'The next one on the path.' : 'Start at the beginning.',
       button: 'Start lesson',
       page: 'lessons',
