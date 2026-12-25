@@ -188,5 +188,49 @@ export const GLOSSARY = {
   vpn: {
     term: 'VPN',
     meaning: 'Virtual Private Network: an encrypted tunnel across another network.'
+  },
+  pan: {
+    term: 'PAN',
+    meaning: 'Personal Area Network: the devices around one person.'
+  },
+  wan: {
+    term: 'WAN',
+    meaning: 'Wide Area Network: joins places that are far apart.'
+  },
+  server: {
+    term: 'server',
+    meaning: 'A computer or program that holds things and answers requests.'
+  },
+  topology: {
+    term: 'topology',
+    meaning: 'The pattern in which devices are joined.'
+  },
+  ethernet: {
+    term: 'Ethernet',
+    meaning: 'The common standard for wired local networks.'
+  },
+  fibre: {
+    term: 'Fibre',
+    meaning: 'A thin glass thread that carries data as light.'
+  },
+  hub: {
+    term: 'hub',
+    meaning: 'An old device that repeats everything to every port.'
+  },
+  osi: {
+    term: 'OSI model',
+    meaning: 'Open Systems Interconnection: a seven-layer description of networking.'
+  },
+  tcpip: {
+    term: 'TCP/IP model',
+    meaning: 'The four-layer description that matches how the internet works.'
+  },
+  frame: {
+    term: 'frame',
+    meaning: 'Data as sent across one link, with MAC addresses.'
+  },
+  ipv6: {
+    term: 'IPv6',
+    meaning: 'Internet Protocol version 6, with 128-bit addresses.'
   }
 };

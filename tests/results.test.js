@@ -9,7 +9,7 @@ import { STORIES } from '../src/lib/stories.js';
 
 const topic = (results, id) => summarise(results).find((item) => item.id === id);
 const allLessons = LESSONS.map((lesson) => lesson.id);
-const fresh = { done: [], places: {}, deck: [], stories: [], results: {} };
+const fresh = { done: [], places: {}, deck: [], stories: [], results: {}, stars: {} };
 const finished = { ...fresh, done: allLessons };
 
 function memory() {
@@ -65,7 +65,7 @@ test('the next step follows the learning path', () => {
 
   assert.deepEqual(nextStep(fresh, 1000).item, { lesson: allLessons[0] });
 
-  const halfway = { ...fresh, places: { 'ip-addresses': { step: 1, solved: [] } }, deck: [card] };
+  const halfway = { ...fresh, places: { 'ip-addresses': { step: 1, solved: [], played: [], slipped: [] } }, deck: [card] };
   assert.deepEqual(nextStep(halfway, 1000).item, { lesson: 'ip-addresses' });
   assert.match(nextStep(halfway, 1000).why, /page 2/);
 

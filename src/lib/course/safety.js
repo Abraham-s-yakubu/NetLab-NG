@@ -4,6 +4,7 @@ export const wifi = {
   id: 'wifi',
   title: 'Wi-Fi and keeping it safe',
   summary: 'Signal, speed and locking the door.',
+  hook: 'Full signal in the parlour, nothing in the bedroom. Why?',
   cards: [
     {
       heading: 'A network in the air',
@@ -28,6 +29,23 @@ export const wifi = {
     {
       heading: 'Public Wi-Fi',
       text: 'On shared Wi-Fi, others may see traffic that is not encrypted, and someone can set up a fake network with a familiar name. Check you are on the right network and that sites use HTTPS.'
+    },
+    {
+      heading: 'Your turn: safe or risky?',
+      activity: {
+        type: 'sort',
+        prompt: 'Judge each choice.',
+        groups: ['Safe', 'Risky'],
+        items: [
+          ['Using WPA3', 0],
+          ['Leaving the network open', 1],
+          ['Changing the router’s admin password', 0],
+          ['Using WEP', 1],
+          ['Leaving WPS on', 1],
+          ['Installing router updates', 0]
+        ],
+        done: 'Small settings make a big difference.'
+      }
     }
   ],
   quiz: [
@@ -68,6 +86,7 @@ export const security = {
   id: 'security',
   title: 'Firewalls and common attacks',
   summary: 'Protecting devices and yourself.',
+  hook: 'A text says your account will close today. Is it real?',
   cards: [
     {
       heading: 'The gatekeeper',
@@ -93,6 +112,23 @@ export const security = {
     {
       heading: 'What a VPN does',
       text: 'A [[vpn|VPN]] builds an encrypted tunnel to a VPN server, so people nearby cannot read your traffic. It does not make you anonymous, and it cannot stop you typing a password into a fake page.'
+    },
+    {
+      heading: 'Your turn: spot the trick',
+      activity: {
+        type: 'sort',
+        prompt: 'Is each one a likely scam, or normal?',
+        groups: ['Scam', 'Normal'],
+        items: [
+          ['“Account closes in 1 hour! Tap this link”', 0],
+          ['A friend beside you sends the photo you asked for', 1],
+          ['“You won ₦500,000. Send your PIN to claim”', 0],
+          ['A caller asks for the code just texted to you', 0],
+          ['Your bank app shows the transfer you just made', 1],
+          ['A login page whose address is misspelt', 0]
+        ],
+        done: 'Hurry, prizes and requests for codes are warning signs.'
+      }
     }
   ],
   quiz: [
@@ -133,6 +169,7 @@ export const faultFinding = {
   id: 'fault-finding',
   title: 'Finding faults step by step',
   summary: 'A method that works on most problems.',
+  hook: '“The internet is down!” Before touching anything, what do you ask?',
   cards: [
     {
       heading: 'Ask first',
@@ -164,6 +201,35 @@ export const faultFinding = {
     {
       heading: 'Change one thing',
       text: 'Make one change, then test again. If you change several at once you will not know what fixed it, or what broke something else. Write down what you did.'
+    },
+    {
+      heading: 'Your turn: check in order',
+      activity: {
+        type: 'order',
+        prompt: 'Work outwards from your own device.',
+        items: [
+          'Check the cable or Wi-Fi is on',
+          'Check the device has a good IP address',
+          'Ping the gateway',
+          'Ping an internet address',
+          'Look up a name'
+        ],
+        done: 'The first step that fails points to the fault.'
+      }
+    },
+    {
+      heading: 'Your turn: pick the tool',
+      activity: {
+        type: 'match',
+        prompt: 'Match each command with its use.',
+        pairs: [
+          ['ipconfig', 'Show my address'],
+          ['ping', 'Is it answering?'],
+          ['tracert', 'Which routers on the way?'],
+          ['nslookup', 'What address has this name?']
+        ],
+        done: 'Four commands solve a surprising amount.'
+      }
     }
   ],
   quiz: [

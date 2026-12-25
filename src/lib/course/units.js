@@ -1,6 +1,6 @@
 /** The course in teaching order. Each unit builds on the ones before it. */
-import { devices, networks, packets } from './basics.js';
-import { ipAddresses, macAddresses, subnetMasks, subnetting } from './addresses.js';
+import { cables, devices, layers, networkTypes, networks, packets } from './basics.js';
+import { ipAddresses, ipv6, macAddresses, subnetMasks, subnetting } from './addresses.js';
 import { ports, routing } from './moving.js';
 import { dhcp, dns, web } from './services.js';
 import { faultFinding, security, wifi } from './safety.js';
@@ -10,13 +10,13 @@ export const UNITS = [
     id: 'basics',
     title: 'Network basics',
     goal: 'What a network is, what it is built from, and how data moves.',
-    lessons: [networks, devices, packets]
+    lessons: [networks, networkTypes, devices, cables, packets, layers]
   },
   {
     id: 'addresses',
     title: 'Addresses',
     goal: 'How data finds the right device, and how networks are divided.',
-    lessons: [macAddresses, ipAddresses, subnetMasks, subnetting]
+    lessons: [macAddresses, ipAddresses, subnetMasks, subnetting, ipv6]
   },
   {
     id: 'moving',

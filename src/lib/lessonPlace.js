@@ -1,6 +1,8 @@
 /**
- * Where a learner is in each lesson. A place is { step, solved }: the page or
- * question on screen, and the questions already answered. All functions are pure.
+ * Where a learner is in each lesson. A place is { step, solved, played,
+ * slipped }: the page or question on screen, the questions already answered, the
+ * activity pages completed, and the steps not got right first time. All
+ * functions are pure.
  */
 import { LESSONS } from './lessons.js';
 
@@ -31,6 +33,12 @@ export function stepAfterQuestion(lesson, index, solved) {
   return lessonLength(lesson);
 }
 
+/** The numbers from 0 to count - 1 that are in the saved list, in order. */
+function picked(saved, count) {
+  if (!Array.isArray(saved)) return [];
+  return Array.from({ length: count }, (_, index) => index).filter((index) => saved.includes(index));
+}
+
 /** Keeps only places that fit the lessons as they are now. */
 export function cleanPlaces(saved) {
   const places = {};
@@ -38,11 +46,13 @@ export function cleanPlaces(saved) {
     const place = saved?.[lesson.id];
     const step = place?.step;
     if (!Number.isInteger(step) || step < 0 || step >= lessonLength(lesson)) continue;
-    const solved = lesson.quiz
-      .map((_, index) => index)
-      .filter((index) => Array.isArray(place.solved) && place.solved.includes(index));
-    // The first page with nothing answered is the same as not having started.
-    if (step > 0 || solved.length) places[lesson.id] = { step, solved };
+    const solved = picked(place.solved, lesson.quiz.length);
+    const played = picked(place.played, lesson.cards.length);
+    const slipped = picked(place.slipped, lessonLength(lesson));
+    // The first page with nothing done is the same as not having started.
+    if (step > 0 || solved.length || played.length || slipped.length) {
+      places[lesson.id] = { step, solved, played, slipped };
+    }
   }
   return places;
 }
