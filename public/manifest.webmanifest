@@ -1,7 +1,7 @@
 {
-  "name": "NetLab NG — Networking Trainer",
+  "name": "NetLab NG",
   "short_name": "NetLab NG",
-  "description": "Free, offline-capable interactive networking trainer for CCNA / Network+ style exams and beginners.",
+  "description": "Short networking lessons, subnetting practice and fault-finding stories. Free, works offline.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
