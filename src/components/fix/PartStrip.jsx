@@ -5,14 +5,14 @@ import { STORY_PARTS } from '../../lib/stories.js';
 const ICONS = { phone: Smartphone, laptop: Laptop, router: Router, provider: RadioTower, website: Server };
 
 const LOOK = {
-  ok: { box: 'bit-net', said: 'working', Badge: Check, badge: 'bg-teal-700' },
+  ok: { box: 'bit-net', said: 'working', Badge: Check, badge: 'bg-brand-dark' },
   fault: {
     box: 'border-2 border-amber-500 bg-amber-100 text-amber-900',
     said: 'the problem is here',
     Badge: TriangleAlert,
     badge: 'bg-amber-600'
   },
-  unknown: { box: 'border border-slate-200 bg-white text-slate-500', said: 'not checked yet' }
+  unknown: { box: 'border border-edge bg-white text-muted', said: 'not checked yet' }
 };
 
 /** The four parts of the network, filling in as the learner narrows it down. */
@@ -25,13 +25,13 @@ export default function PartStrip({ device, marks }) {
         return (
           <Fragment key={part.id}>
             {index > 0 && (
-              <li aria-hidden="true" className="mt-[22px] min-w-0 flex-1 border-t-2 border-dashed border-slate-300" />
+              <li aria-hidden="true" className="mt-[22px] min-w-0 flex-1 border-t-2 border-dashed border-edge" />
             )}
             <li className="flex w-14 shrink-0 flex-col items-center gap-1">
               {/* A new key when the mark changes replays the pop. */}
               <span
                 key={said}
-                className={`pop-in relative flex h-11 w-11 items-center justify-center rounded-2xl ${box}`}
+                className={`pop-in relative flex h-11 w-11 items-center justify-center rounded-control ${box}`}
               >
                 <Icon className="h-5 w-5" aria-hidden="true" />
                 {Badge && (
@@ -42,7 +42,7 @@ export default function PartStrip({ device, marks }) {
                   </span>
                 )}
               </span>
-              <span className="text-[11px] font-bold text-slate-800">{part.label}</span>
+              <span className="text-xs font-bold">{part.label}</span>
               <span className="sr-only">: {said}</span>
             </li>
           </Fragment>

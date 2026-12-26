@@ -6,6 +6,7 @@ import {
   octetToBinary
 } from '../lib/subnetting.js';
 import { BIT_WEIGHTS } from '../lib/constants.js';
+import { FIELD, FOCUS_RING, HEADING, LABEL, META } from './ui.js';
 
 export default function BinaryConverter() {
   const [octet, setOctet] = useState(192);
@@ -69,23 +70,17 @@ export default function BinaryConverter() {
   const activeWeights = BIT_WEIGHTS.filter((_, idx) => binString[idx] === '1');
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-      <section className="lg:col-span-7 panel p-4 sm:p-5 space-y-4">
-        <div className="flex items-start justify-between gap-2">
+    <div className="mx-auto max-w-xl space-y-6">
+      <section aria-label="One octet" className="space-y-4">
+        <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-sm font-bold text-slate-900">
-              8-Bit Octet Trainer
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Tap bit weights to see how powers of 2 build an octet (0–255).
-            </p>
+            <h2 className={HEADING}>One octet: 8 bits</h2>
+            <p className={META}>Tap the bit values to see how they add up (0 to 255).</p>
           </div>
-          <div className="btn-solid px-3 py-1 font-mono text-sm font-bold tabular-nums text-white shrink-0">
-            {octet}
-          </div>
+          <p className="shrink-0 font-mono text-2xl font-bold tabular-nums text-brand">{octet}</p>
         </div>
 
-        <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
           {BIT_WEIGHTS.map((weight, idx) => {
             const isOn = binString[idx] === '1';
             return (
@@ -94,27 +89,25 @@ export default function BinaryConverter() {
                 type="button"
                 onClick={() => toggleOctetBit(idx)}
                 aria-pressed={isOn}
-                className={`flex flex-col items-center rounded-2xl py-2.5 transition-all active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 ${
-                  isOn ? 'bit-net' : 'bit-off hover:bg-slate-50'
+                className={`flex h-16 flex-col items-center justify-center rounded-control ${FOCUS_RING} focus-visible:ring-offset-1 ${
+                  isOn ? 'bit-net' : 'bit-off'
                 }`}
               >
-                <span className={`font-mono text-[10px] font-semibold ${isOn ? 'text-teal-100' : 'text-slate-400'}`}>
-                  {weight}
-                </span>
-                <span className="font-mono text-base font-bold mt-0.5 tabular-nums">
-                  {binString[idx]}
-                </span>
+                <span className="font-mono text-xs font-semibold">{weight}</span>
+                <span className="font-mono text-lg font-bold tabular-nums">{binString[idx]}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
+        <p className="panel-tint px-4 py-3 font-mono text-[13px]">
+          Sum: {activeWeights.length > 0 ? activeWeights.join(' + ') : '0'} ={' '}
+          <strong className="text-brand-dark">{octet}</strong>
+        </p>
+
+        <div className="grid grid-cols-2 gap-2">
           <div>
-            <label
-              htmlFor="octet-decimal"
-              className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
-            >
+            <label htmlFor="octet-decimal" className={LABEL}>
               Decimal (0–255)
             </label>
             <input
@@ -124,14 +117,11 @@ export default function BinaryConverter() {
               max={255}
               value={octet}
               onChange={(e) => handleDecimalChange(e.target.value)}
-              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className={FIELD}
             />
           </div>
           <div>
-            <label
-              htmlFor="octet-binary"
-              className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
-            >
+            <label htmlFor="octet-binary" className={LABEL}>
               Binary (8 bits)
             </label>
             <input
@@ -141,78 +131,57 @@ export default function BinaryConverter() {
               spellCheck="false"
               value={octetBinInput}
               onChange={(e) => handleOctetBinaryChange(e.target.value)}
-              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
+              className={FIELD}
             />
           </div>
-        </div>
-
-        <div className="panel-tint px-3.5 py-2.5 font-mono text-xs text-slate-800">
-          <span className="text-slate-500">Sum: </span>
-          <span className="font-semibold">
-            {activeWeights.length > 0 ? activeWeights.join(' + ') : '0'}
-          </span>
-          <span className="text-slate-500"> = </span>
-          <strong className="text-teal-800 text-sm tabular-nums">{octet}</strong>
         </div>
       </section>
 
-      <section className="lg:col-span-5 panel p-4 sm:p-5 flex flex-col justify-between gap-4">
-        <div className="space-y-3.5">
-          <div>
-            <h2 className="text-sm font-bold text-slate-900">
-              Full 32-Bit IPv4 Converter
-            </h2>
-            <p className="text-xs text-slate-500 mt-0.5">
-              Convert between dotted-decimal IPv4 and 32-bit binary notation.
-            </p>
-          </div>
-
-          <div>
-            <label
-              htmlFor="full-ip-decimal"
-              className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
-            >
-              Dotted-Decimal IPv4
-            </label>
-            <input
-              id="full-ip-decimal"
-              type="text"
-              inputMode="decimal"
-              spellCheck="false"
-              value={ipText}
-              onChange={(e) => handleIpChange(e.target.value)}
-              className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
-            />
-          </div>
-
-          <div>
-            <label
-              htmlFor="full-ip-binary"
-              className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5"
-            >
-              32-Bit Binary
-            </label>
-            <input
-              id="full-ip-binary"
-              type="text"
-              spellCheck="false"
-              value={ipBinText}
-              onChange={(e) => handleIpBinaryChange(e.target.value)}
-              className="field w-full px-3.5 py-2.5 font-mono text-xs font-semibold tabular-nums text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20"
-            />
-          </div>
-
-          {ipError && <p className="text-xs font-medium text-rose-700">{ipError}</p>}
+      <section aria-label="Whole address" className="space-y-3 border-t border-line pt-5">
+        <div>
+          <h2 className={HEADING}>A whole IPv4 address</h2>
+          <p className={META}>Change either box and the other follows.</p>
         </div>
 
-        <div className="panel-warn p-3 text-[11px] text-amber-950 leading-relaxed">
-          <strong>Study tip:</strong> Every octet has a max value of{' '}
-          <span className="font-mono font-bold">255</span> (all 8 bits ={' '}
-          <span className="font-mono font-bold">11111111</span>). Notice how{' '}
-          <span className="font-mono font-bold">128, 192, 224, 240, 248, 252, 254, 255</span>{' '}
-          are the only valid mask octet values!
+        <div>
+          <label htmlFor="full-ip-decimal" className={LABEL}>
+            Dotted decimal
+          </label>
+          <input
+            id="full-ip-decimal"
+            type="text"
+            inputMode="decimal"
+            spellCheck="false"
+            value={ipText}
+            onChange={(e) => handleIpChange(e.target.value)}
+            className={FIELD}
+          />
         </div>
+
+        <div>
+          <label htmlFor="full-ip-binary" className={LABEL}>
+            32-bit binary
+          </label>
+          {/* Two lines on a phone, so all 32 bits stay in view. */}
+          <textarea
+            id="full-ip-binary"
+            rows={2}
+            spellCheck="false"
+            value={ipBinText}
+            onChange={(e) => handleIpBinaryChange(e.target.value.replace(/\n/g, ''))}
+            className={`${FIELD} resize-none break-all !text-[15px]`}
+          />
+        </div>
+
+        {ipError && <p className="text-[13px] font-medium text-rose-700">{ipError}</p>}
       </section>
+
+      <p className="border-t border-line pt-4 text-[13px] leading-relaxed">
+        <strong>Study tip:</strong> an octet is at most{' '}
+        <span className="font-mono font-bold">255</span> (all 8 bits on,{' '}
+        <span className="font-mono font-bold">11111111</span>). The only values a mask octet can take
+        are <span className="font-mono font-bold">0, 128, 192, 224, 240, 248, 252, 254, 255</span>.
+      </p>
     </div>
   );
 }

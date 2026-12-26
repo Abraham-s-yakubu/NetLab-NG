@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Check, CheckCircle2 } from 'lucide-react';
 import { shuffle } from '../../lib/activities.js';
 import { buzz, celebrate } from '../../lib/motion.js';
+import { FOCUS_RING } from '../ui.js';
 
-const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 const CHOICE = `choice min-h-12 w-full px-3 py-2 text-[15px] font-semibold ${FOCUS_RING}`;
 const RIGHT = 'rounded-control border-2 border-brand bg-brand-tint text-brand-dark';
 const WRONG = 'shake rounded-control border-2 border-amber-500 bg-amber-50 text-amber-900';

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Search } from 'lucide-react';
 import { searchReference } from '../lib/reference.js';
+import { BODY, FIELD, HEADING, segment } from './ui.js';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -9,10 +10,12 @@ const FILTERS = [
   { id: 'addresses', label: 'Addresses' }
 ];
 
-function Card({ title, children }) {
+const LIST = 'divide-y divide-line border-y border-line';
+
+function Group({ title, children }) {
   return (
-    <section className="panel p-4 sm:p-5 space-y-3">
-      <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">{title}</h2>
+    <section className="space-y-2">
+      <h2 className={HEADING}>{title}</h2>
       {children}
     </section>
   );
@@ -20,14 +23,14 @@ function Card({ title, children }) {
 
 function NumberedRow({ number, name, tag, use }) {
   return (
-    <li className="well flex items-start gap-3 px-3 py-2">
-      <span className="w-11 shrink-0 font-mono text-sm font-bold text-teal-800">{number}</span>
+    <li className="flex items-start gap-3 py-2">
+      <span className="w-11 shrink-0 font-mono text-[15px] font-bold text-brand">{number}</span>
       <span className="min-w-0">
-        <span className="block text-[13px] font-bold text-slate-900">
+        <span className="block text-[15px] font-bold leading-snug">
           {name}
-          {tag && <span className="ml-2 text-[11px] font-semibold text-slate-500">{tag}</span>}
+          {tag && <span className="ml-2 text-xs font-medium text-muted">{tag}</span>}
         </span>
-        <span className="block text-xs text-slate-600">{use}</span>
+        <span className="block text-[13px] text-muted">{use}</span>
       </span>
     </li>
   );
@@ -36,7 +39,7 @@ function NumberedRow({ number, name, tag, use }) {
 function AddressAnswer({ address }) {
   const { input, range } = address;
   return (
-    <p className="panel-tint p-4 text-[13px] text-slate-800">
+    <p className={`panel-tint p-4 ${BODY}`}>
       <strong className="font-mono">{input}</strong>{' '}
       {range ? (
         <>
@@ -65,23 +68,23 @@ export default function ReferenceCards() {
     !(show('addresses') && results.ranges.length);
 
   return (
-    <div className="space-y-4">
-      <div className="panel p-3 sm:p-4 space-y-2.5">
+    <div className="mx-auto max-w-xl space-y-5">
+      <div className="space-y-2">
         <label className="relative block">
           <span className="sr-only">Search the reference cards</span>
           <Search
-            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+            className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted"
             aria-hidden="true"
           />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Try 443, ssh, layer 3 or 172.20.1.5"
+            placeholder="Try 443, ssh or layer 3"
             autoCapitalize="none"
             autoCorrect="off"
             spellCheck="false"
-            className="field w-full min-h-11 pl-9 pr-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-teal-600"
+            className={`${FIELD} !pl-9 !font-sans !font-medium`}
           />
         </label>
         <div role="group" aria-label="Show" className="grid grid-cols-4 gap-1.5">
@@ -91,9 +94,7 @@ export default function ReferenceCards() {
               type="button"
               onClick={() => setFilter(item.id)}
               aria-pressed={filter === item.id}
-              className={`min-h-11 text-[11px] sm:text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                filter === item.id ? 'btn-solid text-white' : 'btn-outline text-slate-700'
-              }`}
+              className={segment(filter === item.id)}
             >
               {item.label}
             </button>
@@ -104,88 +105,86 @@ export default function ReferenceCards() {
       {results.address && <AddressAnswer address={results.address} />}
 
       {nothing && (
-        <p role="status" className="panel p-6 text-center text-sm text-slate-600">
+        <p role="status" className={`py-4 text-center ${BODY}`}>
           No matches. Try a shorter word or choose All.
         </p>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">
-        {show('ports') && results.ports.length > 0 && (
-          <Card title="Common ports">
-            <ul className="space-y-1.5">
-              {results.ports.map((p) => (
-                <NumberedRow key={p.number} number={p.number} name={p.name} tag={p.transport} use={p.use} />
-              ))}
-            </ul>
-          </Card>
-        )}
+      {show('ports') && results.ports.length > 0 && (
+        <Group title="Common ports">
+          <ul className={LIST}>
+            {results.ports.map((p) => (
+              <NumberedRow key={p.number} number={p.number} name={p.name} tag={p.transport} use={p.use} />
+            ))}
+          </ul>
+        </Group>
+      )}
 
-        <div className="space-y-4">
-          {show('layers') && results.layers.length > 0 && (
-            <Card title="OSI and TCP/IP layers">
-              {results.layers.map((group) => (
-                <div key={group.tcpIp} className="space-y-1.5">
-                  <h3 className="text-[13px] font-bold text-teal-800">TCP/IP: {group.tcpIp}</h3>
-                  <ul className="space-y-1.5">
-                    {group.osi.map((layer) => (
-                      <NumberedRow
-                        key={layer.number}
-                        number={`L${layer.number}`}
-                        name={layer.name}
-                        tag={layer.pdu}
-                        use={layer.examples}
-                      />
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </Card>
-          )}
-
-          {show('addresses') && results.ranges.length > 0 && (
-            <Card title="Private and special addresses">
-              <ul className="space-y-1.5">
-                {results.ranges.map((r) => (
-                  <li key={r.cidr} className="well px-3 py-2">
-                    <span className="flex flex-wrap items-baseline justify-between gap-x-2">
-                      <span className="font-mono text-sm font-bold text-teal-800">{r.cidr}</span>
-                      <span className="text-[11px] font-semibold text-slate-600">{r.name}</span>
-                    </span>
-                    <span className="block font-mono text-[11px] text-slate-500">
-                      {r.first} to {r.last}
-                    </span>
-                    <span className="block text-xs text-slate-600">{r.use}</span>
-                  </li>
+      {show('layers') && results.layers.length > 0 && (
+        <Group title="OSI and TCP/IP layers">
+          {results.layers.map((group) => (
+            <div key={group.tcpIp}>
+              <h3 className="pb-1 pt-2 text-[13px] font-bold text-brand-dark">
+                TCP/IP: {group.tcpIp}
+              </h3>
+              <ul className={LIST}>
+                {group.osi.map((layer) => (
+                  <NumberedRow
+                    key={layer.number}
+                    number={`L${layer.number}`}
+                    name={layer.name}
+                    tag={layer.pdu}
+                    use={layer.examples}
+                  />
                 ))}
               </ul>
-            </Card>
-          )}
+            </div>
+          ))}
+        </Group>
+      )}
 
-          {show('ports') && results.protocols.length > 0 && (
-            <Card title="IP protocol numbers (not ports)">
-              <ul className="space-y-1.5">
-                {results.protocols.map((p) => (
-                  <NumberedRow key={p.number} number={p.number} name={p.name} use={p.use} />
-                ))}
-              </ul>
-            </Card>
-          )}
+      {show('addresses') && results.ranges.length > 0 && (
+        <Group title="Private and special addresses">
+          <ul className={LIST}>
+            {results.ranges.map((r) => (
+              <li key={r.cidr} className="py-2">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <span className="font-mono text-[15px] font-bold text-brand">{r.cidr}</span>
+                  <span className="text-[13px] font-semibold">{r.name}</span>
+                </span>
+                <span className="block font-mono text-xs text-muted">
+                  {r.first} to {r.last}
+                </span>
+                <span className="block text-[13px] text-muted">{r.use}</span>
+              </li>
+            ))}
+          </ul>
+        </Group>
+      )}
 
-          {show('ports') && results.portRanges.length > 0 && (
-            <Card title="Port number ranges">
-              <ul className="space-y-1.5">
-                {results.portRanges.map((r) => (
-                  <li key={r.name} className="well px-3 py-2">
-                    <span className="block text-[13px] font-bold text-slate-900">{r.name}</span>
-                    <span className="block font-mono text-xs text-teal-800">{r.range}</span>
-                    <span className="block text-xs text-slate-600">{r.use}</span>
-                  </li>
-                ))}
-              </ul>
-            </Card>
-          )}
-        </div>
-      </div>
+      {show('ports') && results.protocols.length > 0 && (
+        <Group title="IP protocol numbers (not ports)">
+          <ul className={LIST}>
+            {results.protocols.map((p) => (
+              <NumberedRow key={p.number} number={p.number} name={p.name} use={p.use} />
+            ))}
+          </ul>
+        </Group>
+      )}
+
+      {show('ports') && results.portRanges.length > 0 && (
+        <Group title="Port number ranges">
+          <ul className={LIST}>
+            {results.portRanges.map((r) => (
+              <li key={r.name} className="py-2">
+                <span className="block text-[15px] font-bold">{r.name}</span>
+                <span className="block font-mono text-[13px] text-brand">{r.range}</span>
+                <span className="block text-[13px] text-muted">{r.use}</span>
+              </li>
+            ))}
+          </ul>
+        </Group>
+      )}
     </div>
   );
 }

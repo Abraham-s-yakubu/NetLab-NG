@@ -18,7 +18,7 @@ export default function ModeSwitch({ label, modes, value, onChange }) {
           type="button"
           onClick={() => onChange(item.id)}
           aria-pressed={value === item.id}
-          className={`min-h-11 whitespace-nowrap border-b-[3px] pt-[3px] text-[13px] font-semibold min-[360px]:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand ${
+          className={`min-h-11 min-w-11 whitespace-nowrap border-b-[3px] pt-[3px] text-[13px] font-semibold min-[360px]:text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand ${
             value === item.id ? 'border-brand text-brand' : 'border-transparent text-muted'
           }`}
         >
