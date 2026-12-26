@@ -2,15 +2,13 @@ import { useState } from 'react';
 import { Copy, Share2 } from 'lucide-react';
 import { makeBackup, mergeProgress, readBackup } from '../lib/backup.js';
 import { loadProgress, saveProgress } from '../lib/savedProgress.js';
+import { FIELD, META, OUTLINE, PRIMARY } from './ui.js';
 
 const storage = () => localStorage;
 
 const count = (number, one) => `${number} ${one}${number === 1 ? '' : 's'}`;
 
-const BUTTON =
-  'inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const BOX =
-  'field w-full break-all px-3 py-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30';
+const BOX = `${FIELD} break-all !text-[13px]`;
 
 export default function Backup({ onRestore }) {
   const [code, setCode] = useState('');
@@ -54,13 +52,13 @@ export default function Backup({ onRestore }) {
 
   return (
     <div className="space-y-4 pb-3">
-      <p className="text-xs leading-relaxed text-slate-600">
+      <p className={META}>
         Progress is saved on this phone automatically, with no account. Clearing your browser data
         erases it, so keep a backup code. The same code moves it to another phone.
       </p>
 
       <div className="space-y-2">
-        <button type="button" onClick={show} className={`btn-solid text-white ${BUTTON}`}>
+        <button type="button" onClick={show} className={PRIMARY}>
           Get my backup code
         </button>
         {code && (
@@ -74,26 +72,26 @@ export default function Backup({ onRestore }) {
               className={BOX}
             />
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={copy} className={`btn-outline text-slate-700 ${BUTTON}`}>
-                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+              <button type="button" onClick={copy} className={OUTLINE}>
+                <Copy className="h-4 w-4" aria-hidden="true" />
                 Copy
               </button>
               {typeof navigator.share === 'function' && (
-                <button type="button" onClick={share} className={`btn-outline text-slate-700 ${BUTTON}`}>
-                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <button type="button" onClick={share} className={OUTLINE}>
+                  <Share2 className="h-4 w-4" aria-hidden="true" />
                   Share
                 </button>
               )}
             </div>
           </>
         )}
-        <p role="status" className="text-xs font-semibold text-teal-900">
+        <p role="status" className="text-[13px] font-semibold text-brand-dark">
           {copyNote}
         </p>
       </div>
 
-      <form onSubmit={restore} className="space-y-2 border-t border-slate-200 pt-3">
-        <label htmlFor="restore-code" className="block text-xs font-bold text-slate-900">
+      <form onSubmit={restore} className="space-y-2 border-t border-line pt-3">
+        <label htmlFor="restore-code" className="block text-[13px] font-bold">
           Restore from a code
         </label>
         <textarea
@@ -112,11 +110,11 @@ export default function Backup({ onRestore }) {
         <button
           type="submit"
           disabled={!pasted.trim()}
-          className={`btn-outline text-slate-700 disabled:opacity-60 ${BUTTON}`}
+          className={OUTLINE}
         >
           Restore
         </button>
-        <p role="status" className="text-xs font-semibold text-teal-900">
+        <p role="status" className="text-[13px] font-semibold text-brand-dark">
           {restoreNote}
         </p>
       </form>

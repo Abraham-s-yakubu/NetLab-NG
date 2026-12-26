@@ -5,6 +5,7 @@ import { ABOUT_PAGE, pageFromHash, sectionOf } from './lib/navigation.js';
 import BottomNav from './components/BottomNav.jsx';
 import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
+import { FOCUS_RING } from './components/ui.js';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
 const ProgressScreen = lazy(() => import('./components/ProgressScreen.jsx'));
@@ -19,7 +20,6 @@ const ReferenceCards = lazy(() => import('./components/ReferenceCards.jsx'));
 const Resources = lazy(() => import('./components/Resources.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
-const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 
 const SCREENS = {
   lessons: LearnScreen,

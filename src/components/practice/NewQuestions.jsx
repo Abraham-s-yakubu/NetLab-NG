@@ -3,6 +3,7 @@ import { praiseFor } from '../../lib/fun.js';
 import { questionFromSeed, randomSeed } from '../../lib/practice.js';
 import { readJson, writeJson } from '../../lib/storage.js';
 import { recordResult } from '../../lib/results.js';
+import { segment } from '../ui.js';
 import QuestionCard from './QuestionCard.jsx';
 import ScorePanel from './ScorePanel.jsx';
 import WorkedSolution from './WorkedSolution.jsx';
@@ -10,7 +11,7 @@ import WorkedSolution from './WorkedSolution.jsx';
 const LEVELS = [
   { id: 'a', label: 'Level A', sub: 'Net / Bcast' },
   { id: 'b', label: 'Level B', sub: 'Hosts / Mask' },
-  { id: 'c', label: 'Level C', sub: 'Subnets & VLSM' }
+  { id: 'c', label: 'Level C', sub: 'Subnets' }
 ];
 
 // Kept for the browser session, so switching tabs does not wipe the score.
@@ -73,37 +74,26 @@ export default function NewQuestions({ onMiss }) {
   };
 
   return (
-    <div className="space-y-4">
-      <section aria-label="Level and score" className="panel p-3 space-y-2">
-        <div className="grid grid-cols-3 gap-2">
-          {LEVELS.map((item) => {
-            const active = level === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => handleSelectLevel(item.id)}
-                aria-pressed={active}
-                className={`flex flex-col items-center justify-center rounded-2xl px-2 py-2.5 text-center transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
-                  active
-                    ? 'btn-solid text-white'
-                    : 'choice text-slate-700 hover:text-teal-900'
-                }`}
-              >
-                <span className="text-xs font-bold leading-tight">{item.label}</span>
-                <span
-                  className={`text-[10px] mt-0.5 leading-tight ${
-                    active ? 'text-teal-100' : 'text-slate-500'
-                  }`}
-                >
-                  {item.sub}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-        <ScorePanel stats={stats} onReset={() => save({ level, stats: EMPTY_SCORE })} />
-      </section>
+    <div className="mx-auto max-w-xl space-y-4">
+      <div role="group" aria-label="Level" className="grid grid-cols-3 gap-2">
+        {LEVELS.map((item) => {
+          const active = level === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => handleSelectLevel(item.id)}
+              aria-pressed={active}
+              className={segment(active)}
+            >
+              {item.label}
+              <span className={`text-xs font-medium ${active ? 'text-white' : 'text-muted'}`}>
+                {item.sub}
+              </span>
+            </button>
+          );
+        })}
+      </div>
 
       <QuestionCard
         key={question.seed}
@@ -122,6 +112,8 @@ export default function NewQuestions({ onMiss }) {
           note={result.correct ? null : 'Saved to Review so you can try it again.'}
         />
       )}
+
+      <ScorePanel stats={stats} onReset={() => save({ level, stats: EMPTY_SCORE })} />
     </div>
   );
 }

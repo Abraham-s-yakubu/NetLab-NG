@@ -1,4 +1,5 @@
 import { BIT_WEIGHTS } from '../lib/constants.js';
+import { FOCUS_RING, HEADING, META } from './ui.js';
 
 export default function BitStrip({ bits, prefix, onToggleBit }) {
   const octets = [0, 1, 2, 3].map((octetIdx) =>
@@ -6,54 +7,38 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
   );
 
   return (
-    <section
-      aria-label="32-bit IPv4 network and host bit strip"
-      className="panel p-4 sm:p-5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700">
-            32-Bit Visual Strip
-          </h2>
-          <p className="text-[11px] text-slate-500 mt-0.5">
-            Tap any bit to flip 0 / 1 and recalculate live.
-          </p>
-        </div>
-        <div className="flex items-center gap-2 text-[11px] font-semibold">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-teal-50 border border-teal-200/80 px-2.5 py-1 text-teal-900">
-            <span className="h-2.5 w-2.5 rounded-full bit-net" aria-hidden="true" />
-            Network {prefix}b
+    <section aria-label="32-bit IPv4 network and host bit strip" className="space-y-3">
+      <div>
+        <h2 className={HEADING}>All 32 bits</h2>
+        <p className={META}>Tap any bit to flip it between 0 and 1.</p>
+        <p className="mt-1.5 flex flex-wrap gap-x-4 text-[13px] font-semibold">
+          <span className="inline-flex items-center gap-1.5">
+            <span className="bit-net h-3 w-3 rounded-sm" aria-hidden="true" />
+            Network: {prefix} bits
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 border border-amber-200/90 px-2.5 py-1 text-amber-900">
-            <span className="h-2.5 w-2.5 rounded-full bit-host" aria-hidden="true" />
-            Host {32 - prefix}b
+          <span className="inline-flex items-center gap-1.5">
+            <span className="bit-host h-3 w-3 rounded-sm" aria-hidden="true" />
+            Host: {32 - prefix} bits
           </span>
-        </div>
+        </p>
       </div>
 
-      <div className="grid grid-cols-1 min-[400px]:grid-cols-2 lg:grid-cols-4 gap-2.5">
+      {/* One octet to a row on phones, so each bit is wide enough to tap. */}
+      <div className="space-y-2">
         {octets.map((octetBits, octetIdx) => {
           const octetDecimal = octetBits.reduce(
             (acc, b, i) => acc + (b.bit === '1' ? BIT_WEIGHTS[i] : 0),
             0
           );
           return (
-            <div
-              key={octetIdx}
-              className="well p-2.5"
-            >
-              <div className="flex items-center justify-between text-[11px] mb-2">
-                <span className="font-semibold text-slate-500">Octet {octetIdx + 1}</span>
-                <span className="font-mono font-bold tabular-nums text-slate-900 bg-white/80 rounded-full px-2 py-0.5 border border-slate-200/70">
-                  {octetDecimal}
-                </span>
+            <div key={octetIdx}>
+              <div className="mb-1 flex items-center justify-between text-xs">
+                <span className="text-muted">Octet {octetIdx + 1}</span>
+                <span className="font-mono font-bold tabular-nums">{octetDecimal}</span>
               </div>
-              <div className="grid grid-cols-8 gap-[3px]">
+              <div className="grid grid-cols-8 gap-1">
                 {octetBits.map((b) => {
                   const isNet = b.isNetwork;
-                  const bitClass = isNet
-                    ? 'bit-net hover:brightness-105'
-                    : 'bit-host hover:brightness-95';
                   return (
                     <button
                       key={b.index}
@@ -61,7 +46,9 @@ export default function BitStrip({ bits, prefix, onToggleBit }) {
                       onClick={() => onToggleBit(b.index)}
                       title={`Bit ${b.index + 1} (${isNet ? 'Network' : 'Host'}, weight ${BIT_WEIGHTS[b.bitInOctet]}) — tap to flip`}
                       aria-label={`Bit ${b.index + 1}, ${isNet ? 'network' : 'host'}, value ${b.bit}`}
-                      className={`h-8 min-w-0 rounded-[7px] font-mono text-[11px] font-bold transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 ${bitClass}`}
+                      className={`h-11 min-w-0 rounded-md font-mono text-sm font-bold ${FOCUS_RING} focus-visible:ring-offset-1 ${
+                        isNet ? 'bit-net' : 'bit-host'
+                      }`}
                     >
                       {b.bit}
                     </button>

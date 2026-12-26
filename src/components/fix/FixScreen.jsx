@@ -4,6 +4,7 @@ import StoryView from './StoryView.jsx';
 import { useHistoryItem } from '../useHistoryItem.js';
 import { STORIES, STORIES_KEY, cleanSolved } from '../../lib/stories.js';
 import { readJson, writeJson } from '../../lib/storage.js';
+import { BODY, FOCUS_RING, META, TITLE } from '../ui.js';
 
 const storage = () => localStorage;
 
@@ -34,39 +35,35 @@ export default function FixScreen() {
   }
 
   return (
-    <div className="space-y-3">
-      <section className="panel-brand p-4 text-white">
-        <h2 className="text-lg font-bold">Fix the network</h2>
-        <p className="mt-1 text-xs leading-relaxed text-teal-50">
-          Something is broken. Choose what to check, and narrow it down.
-        </p>
-        <p className="mt-2 text-xs font-bold">
+    <div className="mx-auto max-w-xl space-y-4">
+      <div className="space-y-1">
+        <h2 className={TITLE}>Fix the network</h2>
+        <p className={BODY}>Something is broken. Choose what to check, and narrow it down.</p>
+        <p className={META}>
           {solved.length} of {STORIES.length} solved
         </p>
-      </section>
+      </div>
 
-      <ul className="space-y-2.5">
+      <ul className="divide-y divide-line border-y border-line">
         {STORIES.map((story) => (
           <li key={story.id}>
             <button
               type="button"
               onClick={() => open(story.id)}
-              className="panel flex w-full items-center gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className={`flex min-h-16 w-full items-center gap-3 rounded-control py-3 text-left ${FOCUS_RING}`}
             >
-              <span className="mark flex h-10 w-10 shrink-0 items-center justify-center text-white">
-                <Wrench className="h-4 w-4" aria-hidden="true" />
-              </span>
+              <Wrench className="h-5 w-5 shrink-0 text-brand" aria-hidden="true" />
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-bold text-slate-900">{story.title}</span>
-                <span className="block text-xs text-slate-600">{story.problem}</span>
+                <span className="block text-[15px] font-bold leading-snug">{story.title}</span>
+                <span className={`block ${META}`}>{story.problem}</span>
               </span>
               {solved.includes(story.id) ? (
-                <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-teal-800">
+                <span className="inline-flex shrink-0 items-center gap-1 text-[13px] font-bold text-brand-dark">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
                   Solved
                 </span>
               ) : (
-                <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+                <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
               )}
             </button>
           </li>

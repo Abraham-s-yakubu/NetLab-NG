@@ -10,12 +10,11 @@ import { UNITS, lessonNumber, unitOf } from '../../lib/lessons.js';
 import { recordResult } from '../../lib/results.js';
 import { describeStep, lessonLength, stepAfterQuestion } from '../../lib/lessonPlace.js';
 import { celebrate } from '../../lib/motion.js';
+import { FOCUS_RING, LINK, OUTLINE, PRIMARY } from '../ui.js';
 
-const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand';
-const BUTTON = `inline-flex min-h-[3.25rem] items-center justify-center gap-2 text-[15px] font-bold ${FOCUS_RING}`;
-const PRIMARY = `btn-solid ${BUTTON} min-w-0 flex-1 px-4 text-white focus-visible:ring-offset-2`;
-const OUTLINE = `btn-outline ${BUTTON} px-5 text-brand-dark`;
-const LINK = `inline-flex min-h-11 items-center gap-1.5 rounded px-2 text-[13px] font-semibold text-muted underline underline-offset-4 ${FOCUS_RING}`;
+// The lesson's actions are a little taller, being the thing tapped most.
+const MAIN = `${PRIMARY} min-h-[3.25rem] min-w-0 flex-1`;
+const SIDE = `${OUTLINE} min-h-[3.25rem] px-5`;
 
 /**
  * One lesson: its pages and games, then its questions, then a finish screen with
@@ -87,7 +86,7 @@ export default function LessonView({
   if (question) heading = question.prompt;
 
   const back = step > 0 && (
-    <button type="button" onClick={() => goTo(step - 1)} className={OUTLINE}>
+    <button type="button" onClick={() => goTo(step - 1)} className={SIDE}>
       Back
     </button>
   );
@@ -108,7 +107,7 @@ export default function LessonView({
           <button
             type="button"
             onClick={() => goTo(step + 1)}
-            className={gameAhead ? `${OUTLINE} min-w-0 flex-1` : PRIMARY}
+            className={gameAhead ? `${SIDE} min-w-0 flex-1` : MAIN}
           >
             {gameAhead ? 'Skip this game' : step === cards.length - 1 ? 'Quick questions' : 'Next'}
             <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
@@ -121,7 +120,7 @@ export default function LessonView({
       <div className="flex gap-2">
         {back}
         {answered ? (
-          <button type="button" onClick={() => goTo(afterQuestion)} className={PRIMARY}>
+          <button type="button" onClick={() => goTo(afterQuestion)} className={MAIN}>
             {afterQuestion === total ? 'Finish lesson' : 'Next question'}
             <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
@@ -129,7 +128,7 @@ export default function LessonView({
           <button
             type="button"
             disabled
-            className={`${BUTTON} min-w-0 flex-1 rounded-control bg-line px-4 text-muted`}
+            className="min-h-[3.25rem] min-w-0 flex-1 rounded-control bg-line px-4 text-[15px] font-bold text-muted"
           >
             Choose an answer
           </button>
@@ -157,7 +156,7 @@ export default function LessonView({
           <button
             type="button"
             onClick={following ? () => onOpen(following.id) : tryIt}
-            className={PRIMARY}
+            className={MAIN}
           >
             {following ? 'Next lesson' : lesson.tryIt.label}
             <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />

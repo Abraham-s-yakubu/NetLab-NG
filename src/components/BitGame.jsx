@@ -3,9 +3,9 @@ import { ArrowRight, RefreshCw } from 'lucide-react';
 import { BIT_WEIGHTS } from '../lib/constants.js';
 import { bitStatus, bitsToValue, nextTarget, praiseFor } from '../lib/fun.js';
 import { buzz, celebrate } from '../lib/motion.js';
+import { FOCUS_RING, META, OUTLINE, PRIMARY, TITLE } from './ui.js';
 
 const ALL_OFF = BIT_WEIGHTS.map(() => false);
-const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
 
 export default function BitGame() {
   const [target, setTarget] = useState(() => nextTarget(0));
@@ -37,25 +37,23 @@ export default function BitGame() {
   };
 
   return (
-    <section aria-label="Make the number" className="panel p-4 sm:p-5 space-y-4">
+    <section aria-label="Make the number" className="mx-auto max-w-xl space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-bold text-slate-900">Make the number</h2>
-          <p className="mt-0.5 text-xs text-slate-600">Switch bits on until they add up to it.</p>
+          <h2 className={TITLE}>Make the number</h2>
+          <p className={`mt-1 ${META}`}>Switch bits on until they add up to it.</p>
         </div>
-        <p className="shrink-0 rounded-full bg-teal-50 border border-teal-200 px-3 py-1 text-xs font-bold text-teal-800">
-          Streak {streak}
-        </p>
+        <p className="shrink-0 text-[13px] font-bold text-brand-dark">Streak {streak}</p>
       </div>
 
-      <div className="panel-brand p-4 text-center text-white">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-teal-100">Target</p>
-        <p key={target} className="pop font-mono text-5xl font-bold tabular-nums">
+      <div className="py-2 text-center">
+        <p className={META}>Target</p>
+        <p key={target} className="pop font-mono text-6xl font-bold tabular-nums text-brand">
           {target}
         </p>
       </div>
 
-      <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
+      <div className="grid grid-cols-4 gap-2 sm:grid-cols-8">
         {BIT_WEIGHTS.map((weight, index) => (
           <button
             key={weight}
@@ -64,7 +62,7 @@ export default function BitGame() {
             disabled={solved}
             aria-pressed={bits[index]}
             aria-label={`Bit worth ${weight}`}
-            className={`flex h-16 flex-col items-center justify-center rounded-2xl ${FOCUS_RING} ${
+            className={`flex h-16 flex-col items-center justify-center rounded-control ${FOCUS_RING} ${
               bits[index] ? 'bit-net' : 'bit-off'
             }`}
           >
@@ -72,27 +70,21 @@ export default function BitGame() {
             <span key={String(bits[index])} className="pop font-mono text-2xl font-bold">
               {bits[index] ? 1 : 0}
             </span>
-            <span className="font-mono text-[11px] font-semibold opacity-80">{weight}</span>
+            <span className="font-mono text-xs font-semibold">{weight}</span>
           </button>
         ))}
       </div>
 
-      <p role="status" className="text-center text-sm font-bold text-slate-800">
+      <p role="status" className="text-center text-[15px] font-bold">
         {bitStatus(value, target)}
       </p>
 
-      <button
-        type="button"
-        onClick={newNumber}
-        className={`w-full min-h-11 inline-flex items-center justify-center gap-1.5 text-xs font-bold ${FOCUS_RING} ${
-          solved ? 'btn-solid text-white' : 'btn-outline text-slate-700'
-        }`}
-      >
-        {solved ? 'Next number' : 'Skip this number (ends your streak)'}
+      <button type="button" onClick={newNumber} className={`w-full ${solved ? PRIMARY : OUTLINE}`}>
+        {solved ? 'Next number' : 'Skip (ends streak)'}
         {solved ? (
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+          <ArrowRight className="h-[18px] w-[18px]" aria-hidden="true" />
         ) : (
-          <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+          <RefreshCw className="h-4 w-4" aria-hidden="true" />
         )}
       </button>
     </section>

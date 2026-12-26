@@ -11,6 +11,7 @@ import {
   postponeCard
 } from '../../lib/leitner.js';
 import { recordResult } from '../../lib/results.js';
+import { BODY, META } from '../ui.js';
 import QuestionCard from './QuestionCard.jsx';
 import WorkedSolution from './WorkedSolution.jsx';
 
@@ -59,18 +60,16 @@ export default function ReviewQueue({ deck, onDeckChange }) {
   };
 
   return (
-    <div className="space-y-4">
-      <section aria-label="Review boxes" className="panel p-4 sm:p-5 space-y-2.5">
-        <p className="text-xs text-slate-600">
+    <div className="mx-auto max-w-xl space-y-4">
+      <section aria-label="Review boxes" className="space-y-2.5">
+        <p className={META}>
           Missed questions come back here. Each right answer moves one up a box and waits longer.
         </p>
-        <ol className="grid grid-cols-5 gap-1.5">
+        <ol className="grid grid-cols-5 divide-x divide-line border-y border-line">
           {boxCounts(deck).map((count, index) => (
-            <li key={index} className="well py-2 text-center">
-              <span className="block text-[10px] font-bold uppercase text-slate-500">
-                Box {index + 1}
-              </span>
-              <span className="block font-mono text-base font-bold text-slate-900">{count}</span>
+            <li key={index} className="py-2 text-center">
+              <span className="block text-xs text-muted">Box {index + 1}</span>
+              <span className="block font-mono text-[17px] font-bold">{count}</span>
             </li>
           ))}
         </ol>
@@ -96,7 +95,7 @@ export default function ReviewQueue({ deck, onDeckChange }) {
           )}
         </>
       ) : (
-        <p role="status" className="panel p-6 text-center text-sm text-slate-700">
+        <p role="status" className={`py-4 text-center ${BODY}`}>
           {deck.length
             ? `Nothing is due now. Your next review is on ${formatDay(nextDue(deck))}.`
             : 'No missed questions yet. Any you get wrong in Practice will appear here.'}

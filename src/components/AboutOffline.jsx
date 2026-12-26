@@ -24,7 +24,7 @@ export default function AboutOffline({ isOnline, lowData, onToggleLowData }) {
           <span
             aria-hidden="true"
             className={`flex h-7 w-12 shrink-0 items-center rounded-full p-1 ${
-              lowData ? 'justify-end bg-brand' : 'justify-start bg-slate-400'
+              lowData ? 'justify-end bg-brand' : 'justify-start bg-muted'
             }`}
           >
             <span className="h-5 w-5 rounded-full bg-white" />

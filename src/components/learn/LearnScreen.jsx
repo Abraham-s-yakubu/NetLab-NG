@@ -19,9 +19,9 @@ import {
 } from '../../lib/lessonPlace.js';
 import { STARS_KEY, cleanStars, mergeStars, totalStars } from '../../lib/stars.js';
 import { readJson, writeJson } from '../../lib/storage.js';
+import { FOCUS_RING } from '../ui.js';
 
 const storage = () => localStorage;
-const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 
 export default function LearnScreen({ onNavigate, onFocusMode }) {
   const [done, setDone] = useState(() => cleanProgress(readJson(storage, DONE_KEY, [])));
