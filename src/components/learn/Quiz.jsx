@@ -1,12 +1,12 @@
 import { useState } from 'react';
-import { ArrowRight, CheckCircle2, XCircle } from 'lucide-react';
+import { CheckCircle2, XCircle } from 'lucide-react';
 import { buzz } from '../../lib/motion.js';
 
 /**
  * One multiple-choice question. A wrong choice can be followed by another try.
  * Give it a new `key` for each question.
  */
-export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext }) {
+export default function Quiz({ question, onFirstTry, onSolve }) {
   const [tried, setTried] = useState([]);
   const solved = tried.includes(question.answer);
 
@@ -30,18 +30,18 @@ export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext 
               type="button"
               onClick={() => choose(index)}
               aria-disabled={solved || chosen}
-              className={`flex min-h-12 w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
+              className={`flex min-h-12 w-full items-center justify-between gap-2 px-4 py-2.5 text-left text-[15px] font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                 right
-                  ? 'pop-in rounded-2xl border-2 border-teal-600 bg-teal-50 text-teal-900'
+                  ? 'pop-in rounded-control border-2 border-brand bg-brand-tint text-brand-dark'
                   : chosen
-                    ? 'shake rounded-2xl border-2 border-amber-500 bg-amber-50 text-amber-900'
-                    : 'choice text-slate-800'
+                    ? 'shake rounded-control border-2 border-amber-500 bg-amber-50 text-amber-900'
+                    : 'choice'
               }`}
             >
               {option}
               {chosen &&
                 (right ? (
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-teal-700" aria-label="Correct" />
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-brand" aria-label="Correct" />
                 ) : (
                   <XCircle className="h-5 w-5 shrink-0 text-amber-700" aria-label="Not this one" />
                 ))}
@@ -52,27 +52,16 @@ export default function Quiz({ question, nextLabel, onFirstTry, onSolve, onNext 
 
       <div role="status">
         {solved ? (
-          <p className="panel-tint px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
-            <strong className="text-teal-900">Correct. </strong>
+          <p className="panel-tint px-4 py-3 text-[15px] leading-relaxed">
+            <strong className="text-brand-dark">Correct. </strong>
             {question.why}
           </p>
         ) : (
           tried.length > 0 && (
-            <p className="text-xs font-semibold text-amber-800">Not quite. Try another one.</p>
+            <p className="text-[13px] font-semibold text-amber-800">Not quite. Try another one.</p>
           )
         )}
       </div>
-
-      {solved && (
-        <button
-          type="button"
-          onClick={onNext}
-          className="btn-solid inline-flex min-h-11 items-center gap-1.5 px-5 text-xs font-bold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
-        >
-          {nextLabel}
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-        </button>
-      )}
     </div>
   );
 }

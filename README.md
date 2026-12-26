@@ -86,7 +86,7 @@ A bottom bar with five sections: **Learn** (lessons, home network, websites, res
 
 ## Offline PWA & Low-Data Mode
 
-Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that disables animations, clay shadows, and web fonts.
+Installable PWA with a hand-written service worker (`public/sw.js`) that saves every screen on the first visit (the build adds the file list), self-hosted `@fontsource` fonts, zero third-party runtime requests, and a **Low-data** toggle that turns off animations and web fonts.
 
 ## Tech Stack
 

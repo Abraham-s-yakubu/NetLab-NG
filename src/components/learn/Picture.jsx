@@ -39,16 +39,14 @@ function Chain({ nodes }) {
           <Fragment key={node.label}>
             {index > 0 && (
               <span
-                className={`shrink-0 border-t-2 border-dashed border-slate-400 sm:w-16 ${tight ? 'mt-5 w-2.5' : 'mt-6 w-6'}`}
+                className={`shrink-0 border-t-2 border-dashed border-edge sm:w-16 ${tight ? 'mt-5 w-2.5' : 'mt-5 w-10'}`}
               />
             )}
             <span className="flex w-24 min-w-0 flex-col items-center gap-1.5 text-center">
-              <span
-                className={`flex shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-teal-800 ${tight ? 'h-10 w-10' : 'h-12 w-12'}`}
-              >
-                <Icon className="h-6 w-6" />
+              <span className="flex h-10 shrink-0 items-center justify-center text-brand">
+                <Icon className={tight ? 'h-7 w-7' : 'h-9 w-9'} />
               </span>
-              <span className="text-[11px] font-semibold leading-tight text-slate-700">
+              <span className="text-[13px] font-semibold leading-tight [overflow-wrap:normal]">
                 {node.label}
               </span>
             </span>
@@ -78,11 +76,11 @@ function Parts({ parts, legend }) {
             >
               {part.value}
             </span>
-            <span className="text-[10px] font-semibold text-slate-600">{part.note}</span>
+            <span className="text-xs font-semibold text-muted">{part.note}</span>
           </span>
         ))}
       </div>
-      {legend && <p className="text-center text-[11px] text-slate-600">{legend}</p>}
+      {legend && <p className="text-center text-[13px] text-muted">{legend}</p>}
     </div>
   );
 }
@@ -92,10 +90,10 @@ function Steps({ label, steps }) {
   return (
     <ol aria-label={label} className="space-y-1.5">
       {steps.map((step, index) => (
-        <li key={step} className="flex items-center gap-2.5 text-xs font-semibold text-slate-800">
+        <li key={step} className="flex items-center gap-2.5 text-[13px] font-semibold">
           <span
             aria-hidden="true"
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-teal-800 text-[11px] font-bold text-white"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white"
           >
             {index + 1}
           </span>
@@ -109,13 +107,13 @@ function Steps({ label, steps }) {
 /** A two-column list: a name or number, and what it means. */
 function Rows({ label, rows }) {
   return (
-    <dl aria-label={label} className="divide-y divide-slate-200">
+    <dl aria-label={label} className="divide-y divide-line">
       {rows.map((row) => (
         <div key={row.key} className="flex items-baseline gap-2.5 py-1.5 first:pt-0 last:pb-0">
-          <dt className="w-24 shrink-0 break-words font-mono text-[11px] font-bold text-teal-900 sm:w-32">
+          <dt className="w-24 shrink-0 break-words font-mono text-xs font-bold text-brand-dark sm:w-32">
             {row.key}
           </dt>
-          <dd className="min-w-0 flex-1 text-xs text-slate-800">{row.value}</dd>
+          <dd className="min-w-0 flex-1 text-[13px]">{row.value}</dd>
         </div>
       ))}
     </dl>
@@ -132,8 +130,9 @@ export default function Picture({ picture }) {
     );
   }
 
+  // A chain sits on the page itself; boxes of numbers keep a backing.
   return (
-    <div className="well p-3" role="img" aria-label={picture.label}>
+    <div className={picture.type === 'chain' ? 'py-3' : 'well p-3'} role="img" aria-label={picture.label}>
       {picture.type === 'chain' ? <Chain nodes={picture.nodes} /> : <Parts {...picture} />}
     </div>
   );
