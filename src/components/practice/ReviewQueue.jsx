@@ -60,13 +60,13 @@ export default function ReviewQueue({ deck, onDeckChange }) {
 
   return (
     <div className="space-y-4">
-      <section aria-label="Review boxes" className="bento-card p-4 sm:p-5 space-y-2.5">
+      <section aria-label="Review boxes" className="panel p-4 sm:p-5 space-y-2.5">
         <p className="text-xs text-slate-600">
           Missed questions come back here. Each right answer moves one up a box and waits longer.
         </p>
         <ol className="grid grid-cols-5 gap-1.5">
           {boxCounts(deck).map((count, index) => (
-            <li key={index} className="clay-well py-2 text-center">
+            <li key={index} className="well py-2 text-center">
               <span className="block text-[10px] font-bold uppercase text-slate-500">
                 Box {index + 1}
               </span>
@@ -96,7 +96,7 @@ export default function ReviewQueue({ deck, onDeckChange }) {
           )}
         </>
       ) : (
-        <p role="status" className="bento-card p-6 text-center text-sm text-slate-700">
+        <p role="status" className="panel p-6 text-center text-sm text-slate-700">
           {deck.length
             ? `Nothing is due now. Your next review is on ${formatDay(nextDue(deck))}.`
             : 'No missed questions yet. Any you get wrong in Practice will appear here.'}

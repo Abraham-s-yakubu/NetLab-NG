@@ -28,7 +28,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bento-card p-4 sm:p-5 space-y-4">
+    <form onSubmit={handleSubmit} className="panel p-4 sm:p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="inline-flex items-center rounded-full bg-teal-50 border border-teal-200 px-2.5 py-0.5 text-[11px] font-bold text-teal-800">
@@ -43,7 +43,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
           type="button"
           onClick={() => setShowHint((v) => !v)}
           aria-expanded={showHint}
-          className="clay-pill inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:text-amber-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="btn-outline inline-flex items-center gap-1.5 px-3 py-1 text-[11px] font-semibold text-slate-700 hover:text-amber-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           <Lightbulb className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
           {showHint ? 'Hide Hint' : 'Hint'}
@@ -55,7 +55,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
       </p>
 
       {showHint && (
-        <div className="bento-card-sky px-3.5 py-2.5 text-xs text-slate-800 leading-relaxed">
+        <div className="panel-tint px-3.5 py-2.5 text-xs text-slate-800 leading-relaxed">
           <strong className="text-sky-900">Hint: </strong>
           {question.hint}
         </div>
@@ -68,7 +68,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
             return (
               <div
                 key={req.name}
-                className={`clay-well p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:justify-between ${
+                className={`well p-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:justify-between ${
                   detail
                     ? detail.correct
                       ? 'border-teal-300 bg-teal-50/50'
@@ -100,7 +100,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
                       setNeedsAnswer(false);
                     }}
                     disabled={Boolean(result)}
-                    className="clay-input w-full px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 disabled:opacity-75"
+                    className="field w-full px-3 py-2 font-mono text-xs font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 disabled:opacity-75"
                   />
                   {detail &&
                     (detail.correct ? (
@@ -133,7 +133,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
               setNeedsAnswer(false);
             }}
             disabled={Boolean(result)}
-            className="clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 disabled:opacity-75"
+            className="field w-full px-3.5 py-2.5 font-mono text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/20 disabled:opacity-75"
           />
         </div>
       )}
@@ -148,7 +148,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
         {!result ? (
           <button
             type="submit"
-            className="clay-pill-active inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+            className="btn-solid inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
           >
             Check Answer
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -156,7 +156,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
         ) : (
           <button
             type="submit"
-            className="clay-pill-active inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+            className="btn-solid inline-flex items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-bold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
           >
             Next Question
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -167,7 +167,7 @@ export default function QuestionCard({ question, result, onAnswer, onNext, onSki
         <button
           type="button"
           onClick={onSkip}
-          className="clay-pill inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="btn-outline inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-700 hover:text-teal-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
         >
           <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
           {result ? 'Another One' : 'Skip'}

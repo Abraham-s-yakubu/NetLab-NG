@@ -8,8 +8,8 @@ const ICONS = { phone: Smartphone, router: Router, provider: RadioTower, website
 const PLAY_DELAY = 4500;
 
 const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
-const PRIMARY = `clay-pill-active inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-bold text-white ${FOCUS_RING}`;
-const SECONDARY = `clay-pill inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 disabled:opacity-50 ${FOCUS_RING}`;
+const PRIMARY = `btn-solid inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-bold text-white ${FOCUS_RING}`;
+const SECONDARY = `btn-outline inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-semibold text-slate-700 disabled:opacity-50 ${FOCUS_RING}`;
 
 /** The dashed line between two parts, with the data on it during a hop. */
 function Link({ label, outbound, hopKey }) {
@@ -72,7 +72,7 @@ export default function HomeNetwork() {
 
   return (
     <div className="mx-auto max-w-xl space-y-3">
-      <section aria-label="Network diagram" className="bento-card p-3 space-y-3">
+      <section aria-label="Network diagram" className="panel p-3 space-y-3">
         <div className="px-1">
           <h2 className="text-sm font-bold text-slate-900">A home network</h2>
           <p className="text-xs text-slate-600">Tap a part to see what it does.</p>
@@ -100,7 +100,7 @@ export default function HomeNetwork() {
                   <span
                     className={`flex h-11 w-11 items-center justify-center rounded-2xl border ${
                       involved
-                        ? 'clay-bit-net'
+                        ? 'bit-net'
                         : 'border-slate-200 bg-white text-teal-800'
                     }`}
                   >
@@ -115,14 +115,14 @@ export default function HomeNetwork() {
       </section>
 
       {hop ? (
-        <section aria-label="Data on its way" className="bento-card p-4 space-y-3">
+        <section aria-label="Data on its way" className="panel p-4 space-y-3">
           <div aria-live="polite" className="space-y-2">
             <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
               Step {hopIndex + 1} of {HOPS.length} · {route.outbound ? 'Request' : 'Reply'}
             </p>
             <h3 className="text-sm font-bold text-slate-900">{hop.title}</h3>
             <p className="text-[13px] leading-relaxed text-slate-800">{hop.text}</p>
-            <dl className="clay-well grid grid-cols-[auto,1fr] gap-x-3 gap-y-0.5 px-3 py-2 text-xs">
+            <dl className="well grid grid-cols-[auto,1fr] gap-x-3 gap-y-0.5 px-3 py-2 text-xs">
               <dt className="font-semibold text-slate-600">From</dt>
               <dd className="font-mono font-bold text-slate-900">{hop.source}</dd>
               <dt className="font-semibold text-slate-600">To</dt>
@@ -161,11 +161,11 @@ export default function HomeNetwork() {
         </section>
       ) : (
         <>
-          <section aria-label="About this part" aria-live="polite" className="bento-card p-4 space-y-2">
+          <section aria-label="About this part" aria-live="polite" className="panel p-4 space-y-2">
             <h3 className="text-sm font-bold text-slate-900">{part.name}</h3>
             <p className="font-mono text-[11px] font-semibold text-teal-800">{part.address}</p>
             <p className="text-[13px] leading-relaxed text-slate-800">{part.does}</p>
-            <p className="bento-card-amber px-3 py-2 text-xs leading-relaxed text-slate-800">
+            <p className="panel-warn px-3 py-2 text-xs leading-relaxed text-slate-800">
               <strong className="text-amber-900">If it goes wrong: </strong>
               {part.fails}
             </p>

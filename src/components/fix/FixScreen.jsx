@@ -35,7 +35,7 @@ export default function FixScreen() {
 
   return (
     <div className="space-y-3">
-      <section className="bento-hero p-4 text-white">
+      <section className="panel-brand p-4 text-white">
         <h2 className="text-lg font-bold">Fix the network</h2>
         <p className="mt-1 text-xs leading-relaxed text-teal-50">
           Something is broken. Choose what to check, and narrow it down.
@@ -51,9 +51,9 @@ export default function FixScreen() {
             <button
               type="button"
               onClick={() => open(story.id)}
-              className="bento-card flex w-full items-center gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+              className="panel flex w-full items-center gap-3 p-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
             >
-              <span className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center text-white">
+              <span className="mark flex h-10 w-10 shrink-0 items-center justify-center text-white">
                 <Wrench className="h-4 w-4" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1">

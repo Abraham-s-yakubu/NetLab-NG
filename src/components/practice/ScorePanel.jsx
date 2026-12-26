@@ -14,7 +14,7 @@ export default function ScorePanel({ stats, onReset }) {
     <div
       role="group"
       aria-label="Practice session progress"
-      className="clay-well flex items-center justify-between gap-2 py-0.5 pl-3 pr-0.5"
+      className="well flex items-center justify-between gap-2 py-0.5 pl-3 pr-0.5"
     >
       {figures.map(([label, value]) => (
         <span key={label} className="flex flex-wrap items-baseline gap-x-1">

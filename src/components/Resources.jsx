@@ -8,7 +8,7 @@ const CHIP = 'rounded-full px-2 py-0.5 text-[10px] font-bold';
 export default function Resources({ isOnline }) {
   return (
     <div className="mx-auto max-w-xl space-y-3">
-      <section className="bento-hero p-4 text-white">
+      <section className="panel-brand p-4 text-white">
         <h2 className="text-base font-bold">Free resources</h2>
         <p className="mt-1 text-xs leading-relaxed text-teal-50">
           Good places to go further. They open outside NetLab NG, and they are not part of it.
@@ -16,13 +16,13 @@ export default function Resources({ isOnline }) {
       </section>
 
       {!isOnline && (
-        <p role="status" className="bento-card-amber px-3.5 py-2.5 text-xs font-semibold text-amber-900">
+        <p role="status" className="panel-warn px-3.5 py-2.5 text-xs font-semibold text-amber-900">
           You are offline. These links need the internet; your lessons still work.
         </p>
       )}
 
       {GROUPS.map((group) => (
-        <section key={group.id} aria-label={group.title} className="bento-card p-3">
+        <section key={group.id} aria-label={group.title} className="panel p-3">
           <div className="px-1 pb-1">
             <h3 className="text-sm font-bold text-slate-900">{group.title}</h3>
             <p className="text-[11px] text-slate-600">{group.note}</p>

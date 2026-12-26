@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
-import { Download, Info, Network, WifiOff, ZapOff } from 'lucide-react';
+import { Download, Network, Settings, WifiOff } from 'lucide-react';
 import LearnScreen from './components/learn/LearnScreen.jsx';
 import { ABOUT_PAGE, pageFromHash, sectionOf } from './lib/navigation.js';
 import BottomNav from './components/BottomNav.jsx';
@@ -19,6 +19,7 @@ const ReferenceCards = lazy(() => import('./components/ReferenceCards.jsx'));
 const Resources = lazy(() => import('./components/Resources.jsx'));
 
 const LOW_DATA_KEY = 'netlab-low-data';
+const FOCUS_RING = 'focus:outline-none focus-visible:ring-2 focus-visible:ring-brand';
 
 const SCREENS = {
   lessons: LearnScreen,
@@ -46,6 +47,8 @@ export default function App({ initialLowData = false }) {
     typeof navigator !== 'undefined' ? navigator.onLine : true
   );
   const [installPrompt, setInstallPrompt] = useState(null);
+  // An open lesson takes the whole screen, without the header or bottom bar.
+  const [inLesson, setInLesson] = useState(false);
 
   useEffect(() => {
     const onOnline = () => setIsOnline(true);
@@ -121,107 +124,95 @@ export default function App({ initialLowData = false }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#eef2f7] text-slate-900">
-      <header className="page-top px-4 pb-1">
-        <div className="mx-auto max-w-5xl">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="clay-badge flex h-10 w-10 shrink-0 items-center justify-center text-white">
-                <Network className="h-5 w-5" aria-hidden="true" />
+    <div className={`flex min-h-screen min-h-svh flex-col text-ink ${inLesson ? 'bg-white' : 'bg-page'}`}>
+      {!inLesson && (
+        <header className="page-top border-b border-line bg-white">
+          <div className="mx-auto max-w-5xl">
+            <div className="flex items-center justify-between gap-2 pl-4 pr-2">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <Network
+                  className={`h-6 w-6 shrink-0 text-brand ${
+                    // Offline and Install together leave no room for it on the narrowest phones.
+                    !isOnline && installPrompt ? 'hidden min-[360px]:block' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+                <h1 className="truncate text-[17px] font-bold tracking-tight">NetLab NG</h1>
               </div>
-              <div className="min-w-0">
-                <h1 className="text-[15px] font-bold tracking-tight text-slate-900 leading-tight truncate">
-                  NetLab NG
-                </h1>
-                <p className="text-[11px] font-medium text-slate-500 leading-tight truncate">
-                  Networking trainer
-                </p>
-              </div>
-            </div>
 
-            <div className="flex items-center gap-1.5 shrink-0">
-              {!isOnline && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 border border-amber-300/70 px-2.5 py-1 text-[11px] font-semibold text-amber-900">
-                  <WifiOff className="h-3 w-3" aria-hidden="true" />
-                  Offline
-                </span>
-              )}
+              <div className="flex shrink-0 items-center gap-1.5">
+                {!isOnline && (
+                  <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-amber-800">
+                    <WifiOff className="h-4 w-4" aria-hidden="true" />
+                    Offline
+                  </span>
+                )}
 
-              {installPrompt && (
+                {installPrompt && (
+                  <button
+                    type="button"
+                    onClick={handleInstall}
+                    className={`btn-outline inline-flex min-h-11 items-center gap-1.5 px-2 text-[13px] font-semibold text-brand-dark min-[360px]:px-3 ${FOCUS_RING}`}
+                  >
+                    <Download className="hidden h-4 w-4 min-[400px]:block" aria-hidden="true" />
+                    Install
+                  </button>
+                )}
+
                 <button
                   type="button"
-                  onClick={handleInstall}
-                  className="clay-pill-active inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white transition-transform active:translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
+                  onClick={() => navigate(ABOUT_PAGE)}
+                  aria-label="Settings and about"
+                  aria-current={page === ABOUT_PAGE ? 'page' : undefined}
+                  className={`flex h-12 w-12 items-center justify-center rounded-control ${FOCUS_RING} ${
+                    page === ABOUT_PAGE ? 'text-brand' : 'text-muted'
+                  }`}
                 >
-                  <Download className="h-3.5 w-3.5" aria-hidden="true" />
-                  Install
+                  <Settings className="h-[22px] w-[22px]" aria-hidden="true" />
                 </button>
-              )}
-
-              <button
-                type="button"
-                onClick={toggleLowData}
-                aria-pressed={lowData}
-                title="Toggle Low-data mode (disables animations, shadows, and web fonts)"
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2 ${
-                  lowData
-                    ? 'clay-pill-active text-white'
-                    : 'clay-pill text-slate-700 hover:text-teal-900'
-                }`}
-              >
-                <ZapOff className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Low-data</span>
-              </button>
+              </div>
             </div>
+
+            {pageModes?.length > 1 && (
+              <ModeSwitch
+                label={`${section.label} pages`}
+                modes={pageModes}
+                value={page}
+                onChange={navigate}
+              />
+            )}
           </div>
-        </div>
-      </header>
+        </header>
+      )}
 
-      <main className="mx-auto w-full max-w-5xl flex-1 space-y-4 px-3 pt-3 pb-4 sm:px-5 sm:pt-4">
-        {pageModes?.length > 1 && (
-          <ModeSwitch
-            label={`${section.label} pages`}
-            modes={pageModes}
-            value={page}
-            onChange={navigate}
-          />
-        )}
-
+      <main
+        className={
+          inLesson
+            ? 'flex flex-1 flex-col'
+            : 'above-nav mx-auto w-full max-w-5xl flex-1 space-y-4 px-4 pt-4 sm:px-5'
+        }
+      >
         {/* Keyed by screen so moving to another one clears an earlier error. */}
         <ScreenErrorBoundary key={screenKey}>
           <Suspense
-            fallback={
-              <div className="bento-card p-6 text-center text-xs font-medium text-slate-500">
-                Loading…
-              </div>
-            }
+            fallback={<p className="p-6 text-center text-[13px] text-muted">Loading…</p>}
           >
-            <div className="screen-enter">
+            <div className={inLesson ? 'flex flex-1 flex-col' : 'screen-enter'}>
               <Screen
                 page={page}
                 isOnline={isOnline}
                 lowData={lowData}
+                onToggleLowData={toggleLowData}
                 onNavigate={navigate}
                 onDueChange={setDueCount}
+                onFocusMode={setInLesson}
               />
             </div>
           </Suspense>
         </ScreenErrorBoundary>
       </main>
 
-      <footer className="above-nav text-center">
-        <button
-          type="button"
-          onClick={() => navigate(ABOUT_PAGE)}
-          aria-current={page === ABOUT_PAGE ? 'page' : undefined}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 text-xs font-semibold text-slate-600 underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
-        >
-          <Info className="h-3.5 w-3.5" aria-hidden="true" />
-          About and offline use
-        </button>
-      </footer>
-
-      <BottomNav active={section?.id} onSelect={openSection} />
+      {!inLesson && <BottomNav active={section?.id} onSelect={openSection} />}
     </div>
   );
 }

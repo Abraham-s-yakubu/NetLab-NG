@@ -10,7 +10,7 @@ const count = (number, one) => `${number} ${one}${number === 1 ? '' : 's'}`;
 const BUTTON =
   'inline-flex min-h-11 items-center gap-1.5 px-4 text-xs font-bold focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
 const BOX =
-  'clay-input w-full break-all px-3 py-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30';
+  'field w-full break-all px-3 py-2 font-mono text-[11px] text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600/30';
 
 export default function Backup({ onRestore }) {
   const [code, setCode] = useState('');
@@ -60,7 +60,7 @@ export default function Backup({ onRestore }) {
       </p>
 
       <div className="space-y-2">
-        <button type="button" onClick={show} className={`clay-pill-active text-white ${BUTTON}`}>
+        <button type="button" onClick={show} className={`btn-solid text-white ${BUTTON}`}>
           Get my backup code
         </button>
         {code && (
@@ -74,12 +74,12 @@ export default function Backup({ onRestore }) {
               className={BOX}
             />
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={copy} className={`clay-pill text-slate-700 ${BUTTON}`}>
+              <button type="button" onClick={copy} className={`btn-outline text-slate-700 ${BUTTON}`}>
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                 Copy
               </button>
               {typeof navigator.share === 'function' && (
-                <button type="button" onClick={share} className={`clay-pill text-slate-700 ${BUTTON}`}>
+                <button type="button" onClick={share} className={`btn-outline text-slate-700 ${BUTTON}`}>
                   <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                   Share
                 </button>
@@ -112,7 +112,7 @@ export default function Backup({ onRestore }) {
         <button
           type="submit"
           disabled={!pasted.trim()}
-          className={`clay-pill text-slate-700 disabled:opacity-60 ${BUTTON}`}
+          className={`btn-outline text-slate-700 disabled:opacity-60 ${BUTTON}`}
         >
           Restore
         </button>

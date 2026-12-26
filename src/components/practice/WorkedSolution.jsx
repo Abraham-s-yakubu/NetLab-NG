@@ -17,7 +17,7 @@ export default function WorkedSolution({ question, result, note, praise }) {
   return (
       <section
         aria-live="polite"
-        className={`${result.correct ? 'bento-card-mint pop-in' : 'bento-card-amber shake'} p-4 sm:p-5 space-y-3.5`}
+        className={`${result.correct ? 'panel-tint pop-in' : 'panel-warn shake'} p-4 sm:p-5 space-y-3.5`}
       >
         <div className="flex items-start gap-2.5">
           {result.correct ? (
@@ -55,7 +55,7 @@ export default function WorkedSolution({ question, result, note, praise }) {
         </ol>
 
         {question.meta?.equalResult && (
-          <div className="clay-well p-2.5 overflow-x-auto">
+          <div className="well p-2.5 overflow-x-auto">
             <table className="w-full min-w-[24rem] text-left font-mono text-[11px]">
               <thead>
                 <tr className="text-slate-500 border-b border-slate-200">
@@ -87,7 +87,7 @@ export default function WorkedSolution({ question, result, note, praise }) {
         )}
 
         {question.kind === 'vlsm' && (
-          <div className="clay-well p-2.5 overflow-x-auto">
+          <div className="well p-2.5 overflow-x-auto">
             <table className="w-full min-w-[28rem] text-left font-mono text-[11px]">
               <thead>
                 <tr className="text-slate-500 border-b border-slate-200">

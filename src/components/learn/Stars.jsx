@@ -9,7 +9,7 @@ export default function Stars({ count, big = false }) {
           key={number}
           aria-hidden="true"
           className={`${big ? 'h-9 w-9' : 'h-3.5 w-3.5'} ${
-            number <= count ? 'fill-amber-400 text-amber-500' : 'text-slate-300'
+            number <= count ? 'fill-amber-400 text-amber-500' : 'text-edge'
           } ${big && number <= count ? 'pop' : ''}`}
         />
       ))}

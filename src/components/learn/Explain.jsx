@@ -9,7 +9,7 @@ export default function Explain({ text }) {
 
   return (
     <div className="space-y-2">
-      <p className="text-sm leading-7 text-slate-800">
+      <p className="text-[17px] leading-[1.65]">
         {joinPunctuation(splitTerms(text)).map((piece, index) =>
           typeof piece === 'string' ? (
             piece
@@ -20,7 +20,7 @@ export default function Explain({ text }) {
                 onClick={() => setOpen(open === piece.key ? null : piece.key)}
                 aria-expanded={open === piece.key}
                 aria-controls={meaningId}
-                className="rounded font-semibold text-teal-800 underline decoration-dotted decoration-2 underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                className="rounded font-semibold text-brand underline decoration-dotted decoration-2 underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               >
                 {piece.text}
               </button>
@@ -31,8 +31,8 @@ export default function Explain({ text }) {
       </p>
       <div id={meaningId} aria-live="polite">
         {entry && (
-          <p className="bento-card-sky pop-in px-3.5 py-2.5 text-xs leading-relaxed text-slate-800">
-            <strong className="text-sky-900">{entry.term}: </strong>
+          <p className="panel-tint pop-in px-4 py-3 text-[15px] leading-relaxed">
+            <strong className="text-brand-dark">{entry.term}: </strong>
             {entry.meaning}
           </p>
         )}

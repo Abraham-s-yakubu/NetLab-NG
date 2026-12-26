@@ -27,7 +27,7 @@ function CopyButton({ value, label, tone = 'light' }) {
   const classes =
     tone === 'hero'
       ? 'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white border border-white/25 hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white'
-      : 'clay-control inline-flex h-8 w-8 shrink-0 items-center justify-center text-slate-500 hover:text-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
+      : 'choice inline-flex h-8 w-8 shrink-0 items-center justify-center text-slate-500 hover:text-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
 
   return (
     <button
@@ -110,7 +110,7 @@ export default function CidrCalculator() {
       {/* Row 1: Asymmetric Bento Hero + Inputs */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
         {/* Controls Bento Card */}
-        <section className="lg:col-span-7 bento-card p-4 sm:p-5 flex flex-col justify-between gap-4">
+        <section className="lg:col-span-7 panel p-4 sm:p-5 flex flex-col justify-between gap-4">
           <div className="space-y-3.5">
             <div className="flex flex-wrap gap-1.5" aria-label="Quick example addresses">
               {CIDR_PRESETS.map((preset) => {
@@ -122,8 +122,8 @@ export default function CidrCalculator() {
                     onClick={() => applyPreset(preset)}
                     className={`px-2.5 py-1 font-mono text-[11px] font-semibold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 ${
                       active
-                        ? 'clay-pill-active text-white'
-                        : 'clay-pill text-slate-700 hover:text-teal-900'
+                        ? 'btn-solid text-white'
+                        : 'btn-outline text-slate-700 hover:text-teal-900'
                     }`}
                   >
                     {preset.label}
@@ -149,7 +149,7 @@ export default function CidrCalculator() {
                   value={ipInput}
                   onChange={(e) => handleIpChange(e.target.value)}
                   placeholder="e.g. 192.168.10.130"
-                  className={`clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold focus:outline-none focus:ring-2 ${
+                  className={`field w-full px-3.5 py-2.5 font-mono text-sm font-semibold focus:outline-none focus:ring-2 ${
                     parsedIp === null
                       ? 'border-rose-400 bg-rose-50 text-rose-900 focus:ring-rose-500'
                       : 'text-slate-900 focus:border-teal-600 focus:ring-teal-600/20'
@@ -178,7 +178,7 @@ export default function CidrCalculator() {
                   value={maskInput}
                   onChange={(e) => handleMaskChange(e.target.value)}
                   placeholder="255.255.255.0"
-                  className={`clay-input w-full px-3.5 py-2.5 font-mono text-sm font-semibold focus:outline-none focus:ring-2 ${
+                  className={`field w-full px-3.5 py-2.5 font-mono text-sm font-semibold focus:outline-none focus:ring-2 ${
                     maskError
                       ? 'border-rose-400 bg-rose-50 text-rose-900 focus:ring-rose-500'
                       : 'text-slate-900 focus:border-teal-600 focus:ring-teal-600/20'
@@ -205,11 +205,11 @@ export default function CidrCalculator() {
                   onClick={() => updatePrefix(prefix - 1)}
                   disabled={prefix <= 0}
                   aria-label="Decrease CIDR prefix"
-                  className="clay-control inline-flex h-8 w-8 items-center justify-center text-slate-700 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                  className="choice inline-flex h-8 w-8 items-center justify-center text-slate-700 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 >
                   <Minus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
-                <span className="clay-pill-active min-w-[3.5rem] text-center font-mono text-sm font-bold tabular-nums text-white px-2.5 py-1">
+                <span className="btn-solid min-w-[3.5rem] text-center font-mono text-sm font-bold tabular-nums text-white px-2.5 py-1">
                   /{prefix}
                 </span>
                 <button
@@ -217,7 +217,7 @@ export default function CidrCalculator() {
                   onClick={() => updatePrefix(prefix + 1)}
                   disabled={prefix >= 32}
                   aria-label="Increase CIDR prefix"
-                  className="clay-control inline-flex h-8 w-8 items-center justify-center text-slate-700 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                  className="choice inline-flex h-8 w-8 items-center justify-center text-slate-700 disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                 >
                   <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>
@@ -230,7 +230,7 @@ export default function CidrCalculator() {
               max={32}
               value={prefix}
               onChange={(e) => updatePrefix(Number(e.target.value))}
-              className="clay-slider w-full"
+              className="slider w-full"
             />
             <div className="mt-1.5 flex justify-between font-mono text-[10px] font-semibold text-slate-400">
               <span>/0</span>
@@ -246,7 +246,7 @@ export default function CidrCalculator() {
         {subnet ? (
           <section
             aria-label="Primary subnet summary"
-            className="lg:col-span-5 bento-hero p-5 text-white flex flex-col justify-between gap-4"
+            className="lg:col-span-5 panel-brand p-5 text-white flex flex-col justify-between gap-4"
           >
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
@@ -293,7 +293,7 @@ export default function CidrCalculator() {
             </div>
           </section>
         ) : (
-          <section className="lg:col-span-5 bento-card p-5 flex items-center justify-center text-center text-xs text-slate-500">
+          <section className="lg:col-span-5 panel p-5 flex items-center justify-center text-center text-xs text-slate-500">
             Enter a valid IPv4 address to compute its subnet summary.
           </section>
         )}
@@ -302,7 +302,7 @@ export default function CidrCalculator() {
       {subnet && (
         <>
           {(subnet.note || subnet.isNetworkAddress || subnet.isBroadcastAddress) && (
-            <div className="bento-card-sky px-4 py-3 text-xs text-slate-800 flex items-start gap-2.5">
+            <div className="panel-tint px-4 py-3 text-xs text-slate-800 flex items-start gap-2.5">
               <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-sky-600/10 text-sky-700 mt-0.5">
                 <Info className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
@@ -339,37 +339,37 @@ export default function CidrCalculator() {
                 label: 'Broadcast Address',
                 value: subnet.broadcast,
                 sub: prefix >= 31 ? 'No dedicated broadcast' : 'All host bits = 1',
-                cardClass: 'bento-card-amber'
+                cardClass: 'panel-warn'
               },
               {
                 label: 'First Usable Host',
                 value: subnet.firstHost,
                 sub: prefix >= 31 ? 'Direct endpoint' : 'Network + 1',
-                cardClass: 'bento-card-mint'
+                cardClass: 'panel-tint'
               },
               {
                 label: 'Last Usable Host',
                 value: subnet.lastHost,
                 sub: prefix >= 31 ? 'Direct endpoint' : 'Broadcast − 1',
-                cardClass: 'bento-card-mint'
+                cardClass: 'panel-tint'
               },
               {
                 label: 'Network Address',
                 value: subnet.network,
                 sub: `CIDR: ${subnet.cidr}`,
-                cardClass: 'bento-card'
+                cardClass: 'panel'
               },
               {
                 label: 'Subnet Mask',
                 value: subnet.mask,
                 sub: `/${subnet.prefix} (${subnet.networkBits} net bits)`,
-                cardClass: 'bento-card'
+                cardClass: 'panel'
               },
               {
                 label: 'Wildcard Mask',
                 value: subnet.wildcard,
                 sub: `${subnet.hostBits} host bits (inverse)`,
-                cardClass: 'bento-card'
+                cardClass: 'panel'
               }
             ].map((item) => (
               <div
@@ -393,11 +393,11 @@ export default function CidrCalculator() {
           </section>
 
           {/* Row 4: Aligned Binary Breakdown */}
-          <section className="bento-card p-4 sm:p-5">
+          <section className="panel p-4 sm:p-5">
             <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3">
               Aligned Binary Breakdown
             </h2>
-            <div className="clay-well p-3 space-y-2 overflow-x-auto font-mono text-xs">
+            <div className="well p-3 space-y-2 overflow-x-auto font-mono text-xs">
               {[
                 { name: 'Input IP', octets: subnet.binary.ip, tone: 'text-slate-800' },
                 { name: 'Net Mask', octets: subnet.binary.mask, tone: 'text-teal-700' },
