@@ -8,7 +8,7 @@ export const macAddresses = {
   cards: [
     {
       heading: 'A second address',
-      text: 'Every network connection has a [[mac|MAC address]], used to deliver data on the local network. It is 48 bits, written as six pairs like 3C:22:FB:4A:91:0E. Phones often use a random one for each Wi-Fi network, for privacy.'
+      text: 'Every Wi-Fi or cable connection has a [[mac|MAC address]], used to deliver data on the local network. It is 48 bits, written as six pairs like 3C:22:FB:4A:91:0E. Phones often use a random one for each Wi-Fi network, for privacy.'
     },
     {
       heading: 'Two addresses, two jobs',
@@ -389,7 +389,7 @@ export const ipv6 = {
   id: 'ipv6',
   title: 'IPv6 basics',
   summary: 'The newer, much longer address.',
-  hook: 'There are about 4.3 billion IPv4 addresses, and far more devices than that will ever fit. Now what?',
+  hook: 'There are about 4.3 billion IPv4 addresses, and far more devices than that now need one. Now what?',
   cards: [
     {
       heading: 'Room to grow',
@@ -515,6 +515,6 @@ export const ipv6 = {
   ],
   tryIt: {
     page: 'binary',
-    label: 'Practise number bases'
+    label: 'Practise binary'
   }
 };

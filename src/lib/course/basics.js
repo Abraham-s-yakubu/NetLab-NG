@@ -137,11 +137,11 @@ export const devices = {
     },
     {
       heading: 'The old way: the hub',
-      text: 'A [[hub]] looks like a switch but copies everything it hears to every port. Everyone shares the same capacity and can see each other’s data, so switches have replaced it.'
+      text: 'A [[hub]] looks like a switch but copies everything it hears to every other port. Everyone shares the same capacity and can see each other’s data, so switches have replaced it.'
     },
     {
       heading: 'Joining networks: router and modem',
-      text: 'A [[router]] passes data between different networks. A [[modem]] turns the signal on your provider’s line, whether cable, fibre or mobile, into network data.',
+      text: 'A [[router]] passes data between different networks. A [[modem]] turns the signal on your provider’s line, whether cable, fibre or mobile, into network data. On a fibre line this box is often called an ONT.',
       picture: {
         type: 'rows',
         label: 'What each device does',
@@ -163,7 +163,7 @@ export const devices = {
         type: 'match',
         prompt: 'Match each device with its job.',
         pairs: [
-          ['Hub', 'Repeats to every port'],
+          ['Hub', 'Repeats to every other port'],
           ['Switch', 'Sends only where needed'],
           ['Router', 'Joins networks'],
           ['Access point', 'Lets Wi-Fi devices in'],
@@ -201,7 +201,7 @@ export const devices = {
     {
       prompt: 'How is a hub different from a switch?',
       options: [
-        'A hub copies data to every port',
+        'A hub copies data to every other port',
         'A hub joins two different networks',
         'A hub only works over Wi-Fi'
       ],
@@ -225,7 +225,7 @@ export const packets = {
   cards: [
     {
       heading: 'Cut into pieces',
-      text: 'A photo is not sent in one lump. It is cut into many small [[packet|packets]]. Each one carries addresses and a piece of the data. A lost piece can be sent again without repeating the rest.',
+      text: 'A photo is not sent in one lump. It is cut into many small [[packet|packets]]. Each one carries addresses and a piece of the data. For a photo, a lost piece is sent again without repeating the rest. A live video call does not wait: it usually skips the piece and carries on.',
       picture: {
         type: 'steps',
         label: 'How a photo crosses a network',

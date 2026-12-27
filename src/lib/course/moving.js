@@ -117,7 +117,7 @@ export const ports = {
     },
     {
       heading: 'TCP: careful delivery',
-      text: '[[tcp|TCP]] sets up a connection first, numbers the data, and resends what is lost. It suits web pages, email and downloads, where every byte matters.',
+      text: '[[tcp|TCP]] sets up a connection first, numbers the data, and resends what is lost. It suits web pages, email and downloads, where every byte matters. Many websites now use HTTP/3, which runs over UDP and does its own resending.',
       picture: {
         type: 'steps',
         label: 'The TCP three-way handshake',
