@@ -10,6 +10,7 @@ import {
   ipv4ToBinary,
   binaryToIpv4,
   parseCidr,
+  parsePrefix,
   calculateSubnet
 } from '../src/lib/subnetting.js';
 
@@ -123,6 +124,13 @@ test('parseCidr parses valid CIDR strings and rejects invalid ones', () => {
   assert.equal(parseCidr('10.20.30.40/33'), null);
   assert.equal(parseCidr('10.20.30.40'), null);
   assert.equal(parseCidr('999.0.0.1/24'), null);
+});
+
+test('parsePrefix accepts 0 to 32 and nothing else', () => {
+  assert.equal(parsePrefix('0'), 0);
+  assert.equal(parsePrefix('24'), 24);
+  assert.equal(parsePrefix('32'), 32);
+  for (const text of ['', '33', '99', '-1', '2.5', '024']) assert.equal(parsePrefix(text), null, text);
 });
 
 test('calculateSubnet matches known worked examples including non-boundary hosts', () => {
