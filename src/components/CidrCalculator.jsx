@@ -1,11 +1,11 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { Check, Copy, Info, Minus, Plus } from 'lucide-react';
 import {
   calculateSubnet,
   formatIpv4,
   maskToPrefix,
-  parseCidr,
   parseIpv4,
+  parsePrefix,
   prefixToMaskInt
 } from '../lib/subnetting.js';
 import { CIDR_PRESETS } from '../lib/constants.js';
@@ -47,6 +47,10 @@ export default function CidrCalculator() {
   const [prefix, setPrefix] = useState(25);
   const [maskInput, setMaskInput] = useState('255.255.255.128');
   const [maskError, setMaskError] = useState('');
+  // What is in the prefix box while it is being typed, which may not be a prefix yet.
+  const [prefixDraft, setPrefixDraft] = useState(null);
+  const prefixRef = useRef(null);
+  const badPrefix = prefixDraft !== null && prefixDraft !== '' && parsePrefix(prefixDraft) === null;
 
   const parsedIp = useMemo(() => parseIpv4(ipInput), [ipInput]);
   const subnet = useMemo(() => {
@@ -54,16 +58,21 @@ export default function CidrCalculator() {
     return calculateSubnet(ipInput, prefix);
   }, [ipInput, parsedIp, prefix]);
 
+  // A keyboard with "/" (or a pasted 192.168.1.0/24) fills the prefix box too.
   const handleIpChange = (raw) => {
-    if (raw.includes('/')) {
-      const cidr = parseCidr(raw);
-      if (cidr) {
-        setIpInput(cidr.ip);
-        updatePrefix(cidr.prefix);
-        return;
-      }
-    }
-    setIpInput(raw);
+    const [ip, ...rest] = raw.split('/');
+    setIpInput(ip);
+    if (rest.length === 0) return;
+    const digits = rest.join('').replace(/\D/g, '').slice(0, 2);
+    if (digits) handlePrefixChange(digits);
+    else prefixRef.current.focus();
+  };
+
+  const handlePrefixChange = (raw) => {
+    const digits = raw.replace(/\D/g, '').slice(0, 2);
+    const typed = parsePrefix(digits);
+    if (typed !== null) updatePrefix(typed);
+    setPrefixDraft(digits);
   };
 
   const updatePrefix = (nextPrefix) => {
@@ -71,6 +80,7 @@ export default function CidrCalculator() {
     setPrefix(clamped);
     setMaskInput(formatIpv4(prefixToMaskInt(clamped)));
     setMaskError('');
+    setPrefixDraft(null);
   };
 
   const handleMaskChange = (raw) => {
@@ -81,6 +91,7 @@ export default function CidrCalculator() {
     } else {
       setPrefix(detected);
       setMaskError('');
+      setPrefixDraft(null);
     }
   };
 
@@ -157,6 +168,9 @@ export default function CidrCalculator() {
           </p>
         )}
         {maskError && <p className="text-[13px] font-medium text-rose-700">{maskError}</p>}
+        {badPrefix && (
+          <p className="text-[13px] font-medium text-rose-700">Enter a prefix from 0 to 32.</p>
+        )}
 
         <div className="flex items-center gap-2">
           <button
@@ -186,9 +200,27 @@ export default function CidrCalculator() {
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
           </button>
-          <span className="w-10 shrink-0 text-right font-mono text-[17px] font-bold tabular-nums">
-            /{prefix}
-          </span>
+          {/* The slash is printed, so a number keypad is enough. */}
+          <label className="flex shrink-0 items-center gap-1 font-mono text-[17px] font-bold">
+            /
+            <input
+              ref={prefixRef}
+              type="text"
+              inputMode="numeric"
+              enterKeyHint="done"
+              autoComplete="off"
+              aria-label="Type the prefix length"
+              aria-invalid={badPrefix}
+              value={prefixDraft ?? String(prefix)}
+              // Each tap selects the number, so typing replaces it.
+              onFocus={(e) => e.target.select()}
+              onClick={(e) => e.target.select()}
+              onChange={(e) => handlePrefixChange(e.target.value)}
+              onBlur={() => setPrefixDraft(null)}
+              onKeyDown={(e) => e.key === 'Enter' && e.target.blur()}
+              className={`${FIELD} !w-12 !px-1 text-center !text-[17px] tabular-nums ${badPrefix ? INVALID : ''}`}
+            />
+          </label>
         </div>
       </section>
 

@@ -113,6 +113,13 @@ export function parseCidr(cidrStr) {
   return { ipInt, ip: formatIpv4(ipInt), prefix };
 }
 
+/** The prefix length typed into a box, or null if it is not a number from 0 to 32. */
+export function parsePrefix(text) {
+  if (!/^\d{1,2}$/.test(text)) return null;
+  const prefix = Number(text);
+  return prefix <= 32 ? prefix : null;
+}
+
 export function classifyIpv4(ipInt) {
   const firstOctet = (ipInt >>> 24) & 0xff;
   const secondOctet = (ipInt >>> 16) & 0xff;
