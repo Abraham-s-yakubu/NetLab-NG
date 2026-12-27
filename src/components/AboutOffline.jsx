@@ -1,4 +1,5 @@
 import { Wifi, WifiOff } from 'lucide-react';
+import SwapIcon from './SwapIcon.jsx';
 
 /** The one setting, how offline use works, and who made the app. */
 export default function AboutOffline({ isOnline, lowData, onToggleLowData }) {
@@ -38,7 +39,7 @@ export default function AboutOffline({ isOnline, lowData, onToggleLowData }) {
           Open it once with data on. After that it works with data off. No account needed.
         </p>
         <p className="flex items-center gap-2 text-[13px] font-semibold text-muted">
-          <Connection className="h-4 w-4" aria-hidden="true" />
+          <SwapIcon icon={Connection} className="h-4 w-4" />
           {isOnline ? 'Online' : 'Offline'}
         </p>
       </section>

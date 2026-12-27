@@ -120,7 +120,7 @@ function Rows({ label, rows }) {
   );
 }
 
-export default function Picture({ picture }) {
+function Drawing({ picture }) {
   // Lists are read item by item; drawings are summed up by their label.
   if (picture.type === 'steps' || picture.type === 'rows') {
     return (
@@ -134,6 +134,14 @@ export default function Picture({ picture }) {
   return (
     <div className={picture.type === 'chain' ? 'py-3' : 'well p-3'} role="img" aria-label={picture.label}>
       {picture.type === 'chain' ? <Chain nodes={picture.nodes} /> : <Parts {...picture} />}
+    </div>
+  );
+}
+
+export default function Picture({ picture }) {
+  return (
+    <div className="wipe">
+      <Drawing picture={picture} />
     </div>
   );
 }

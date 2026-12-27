@@ -2,6 +2,7 @@ import { Fragment, useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, RadioTower, Router, Server, Smartphone } from 'lucide-react';
 import { HOPS, LINKS, PARTS, hopRoute } from '../lib/homeNetwork.js';
 import { BODY, FOCUS_RING, HEADING, META, OUTLINE, PRIMARY, TITLE } from './ui.js';
+import SwapIcon from './SwapIcon.jsx';
 
 const ICONS = { phone: Smartphone, router: Router, provider: RadioTower, website: Server };
 
@@ -143,11 +144,7 @@ export default function HomeNetwork() {
               </button>
             )}
             <button type="button" onClick={togglePlay} className={OUTLINE}>
-              {playing ? (
-                <Pause className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Play className="h-4 w-4" aria-hidden="true" />
-              )}
+              <SwapIcon icon={playing ? Pause : Play} className="h-4 w-4" />
               {playing ? 'Pause' : 'Play'}
             </button>
           </div>
