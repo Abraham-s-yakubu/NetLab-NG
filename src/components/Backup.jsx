@@ -1,10 +1,13 @@
 import { useState } from 'react';
-import { Copy, Share2 } from 'lucide-react';
+import { Check, Copy, Share2 } from 'lucide-react';
 import { makeBackup, mergeProgress, readBackup } from '../lib/backup.js';
 import { loadProgress, saveProgress } from '../lib/savedProgress.js';
+import SwapIcon from './SwapIcon.jsx';
 import { FIELD, META, OUTLINE, PRIMARY } from './ui.js';
 
 const storage = () => localStorage;
+
+const COPIED = 'Copied. Paste it somewhere safe, such as a message to yourself.';
 
 const count = (number, one) => `${number} ${one}${number === 1 ? '' : 's'}`;
 
@@ -24,7 +27,7 @@ export default function Backup({ onRestore }) {
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(code);
-      setCopyNote('Copied. Paste it somewhere safe, such as a message to yourself.');
+      setCopyNote(COPIED);
     } catch {
       setCopyNote('Could not copy. Press and hold the code to copy it.');
     }
@@ -73,7 +76,7 @@ export default function Backup({ onRestore }) {
             />
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={copy} className={OUTLINE}>
-                <Copy className="h-4 w-4" aria-hidden="true" />
+                <SwapIcon icon={copyNote === COPIED ? Check : Copy} className="h-4 w-4" />
                 Copy
               </button>
               {typeof navigator.share === 'function' && (

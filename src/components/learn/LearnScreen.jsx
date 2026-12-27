@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { ArrowRight, CheckCircle2, ChevronDown, ChevronRight, Trophy } from 'lucide-react';
 import LessonView from './LessonView.jsx';
 import Stars from './Stars.jsx';
@@ -19,6 +20,7 @@ import {
 } from '../../lib/lessonPlace.js';
 import { STARS_KEY, cleanStars, mergeStars, totalStars } from '../../lib/stars.js';
 import { readJson, writeJson } from '../../lib/storage.js';
+import { expandFrom } from '../../lib/motion.js';
 import { FOCUS_RING } from '../ui.js';
 
 const storage = () => localStorage;
@@ -90,6 +92,9 @@ export default function LearnScreen({ onNavigate, onFocusMode }) {
   // The one lesson to carry on with.
   const current = halfway ?? upNext;
 
+  const openFrom = (event, id) =>
+    expandFrom(event.currentTarget, () => flushSync(() => open(id)));
+
   const row = (lesson) => {
     const finished = done.includes(lesson.id);
     const place = places[lesson.id];
@@ -101,7 +106,7 @@ export default function LearnScreen({ onNavigate, onFocusMode }) {
       <li key={lesson.id}>
         <button
           type="button"
-          onClick={() => open(lesson.id)}
+          onClick={(event) => openFrom(event, lesson.id)}
           className={`flex min-h-16 w-full items-center gap-3.5 rounded-control py-2 text-left ${FOCUS_RING}`}
         >
           <span
@@ -150,7 +155,7 @@ export default function LearnScreen({ onNavigate, onFocusMode }) {
       {current && (
         <button
           type="button"
-          onClick={() => open(current.id)}
+          onClick={(event) => openFrom(event, current.id)}
           className={`btn-solid mt-4 flex min-h-[3.25rem] w-full items-center justify-center gap-2 text-[15px] font-bold text-white focus-visible:ring-offset-2 ${FOCUS_RING}`}
         >
           {halfway ? 'Continue' : 'Start'} lesson {lessonNumber(current.id)}

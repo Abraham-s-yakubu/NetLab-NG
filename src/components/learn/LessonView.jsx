@@ -167,7 +167,7 @@ export default function LessonView({
   }
 
   return (
-    <div className="flex flex-1 flex-col">
+    <div className="lesson-screen flex flex-1 flex-col bg-page">
       <div className="page-top sticky top-0 z-20 border-b border-line bg-white">
         <div className="mx-auto flex max-w-xl items-center gap-1 px-2 pb-1">
           <button

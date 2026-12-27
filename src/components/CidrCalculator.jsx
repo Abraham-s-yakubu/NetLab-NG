@@ -10,6 +10,7 @@ import {
 } from '../lib/subnetting.js';
 import { CIDR_PRESETS } from '../lib/constants.js';
 import BitStrip from './BitStrip.jsx';
+import SwapIcon from './SwapIcon.jsx';
 import { FIELD, FOCUS_RING, HEADING, LABEL, META } from './ui.js';
 
 const INVALID = 'border-rose-500 bg-rose-50 text-rose-900';
@@ -27,7 +28,6 @@ function CopyButton({ value, label, onBrand = false }) {
     }
   };
 
-  const Icon = copied ? Check : Copy;
   return (
     <button
       type="button"
@@ -37,7 +37,7 @@ function CopyButton({ value, label, onBrand = false }) {
         onBrand ? 'text-white focus-visible:ring-white' : 'text-brand focus-visible:ring-brand'
       }`}
     >
-      <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
+      <SwapIcon icon={copied ? Check : Copy} className="h-[18px] w-[18px]" />
     </button>
   );
 }

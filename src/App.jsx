@@ -5,6 +5,7 @@ import { ABOUT_PAGE, pageFromHash, sectionOf } from './lib/navigation.js';
 import BottomNav from './components/BottomNav.jsx';
 import ModeSwitch from './components/ModeSwitch.jsx';
 import ScreenErrorBoundary from './components/ScreenErrorBoundary.jsx';
+import Placeholder from './components/Placeholder.jsx';
 import { FOCUS_RING } from './components/ui.js';
 
 const CidrCalculator = lazy(() => import('./components/CidrCalculator.jsx'));
@@ -194,10 +195,9 @@ export default function App({ initialLowData = false }) {
       >
         {/* Keyed by screen so moving to another one clears an earlier error. */}
         <ScreenErrorBoundary key={screenKey}>
-          <Suspense
-            fallback={<p className="p-6 text-center text-[13px] text-muted">Loading…</p>}
-          >
-            <div className={inLesson ? 'flex flex-1 flex-col' : 'screen-enter'}>
+          <Suspense fallback={<Placeholder />}>
+            {/* Tabs are switched often, so screens change at once. */}
+            <div className={inLesson ? 'flex flex-1 flex-col' : undefined}>
               <Screen
                 page={page}
                 isOnline={isOnline}

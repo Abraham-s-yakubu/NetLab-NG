@@ -15,6 +15,26 @@ export function buzz(pattern) {
   if (motionAllowed()) navigator.vibrate?.(pattern);
 }
 
+/**
+ * Runs `update` so that `source` appears to grow into what replaces it. Browsers
+ * without View Transitions, and anyone who has motion off, just get the update.
+ * `update` must change the page before it returns.
+ */
+export function expandFrom(source, update, win = window) {
+  if (!motionAllowed(win) || !win.document.startViewTransition) {
+    update();
+    return;
+  }
+  source.classList.add('expand-source');
+  const transition = win.document.startViewTransition(() => {
+    // Only one element may carry the name, and the new screen has it now.
+    source.classList.remove('expand-source');
+    update();
+  });
+  // A skipped animation is not an error: the update has still happened.
+  transition.ready.catch(() => {});
+}
+
 const between = (min, max) => min + Math.random() * (max - min);
 
 function element(className, parent, text = '') {
