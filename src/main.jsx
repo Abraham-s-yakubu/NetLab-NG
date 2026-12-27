@@ -20,7 +20,7 @@ function getInitialLowData() {
 
 // The fonts in fonts.css. Screens opened later use some the first one does not.
 const FONT_FACES = [
-  ...[400, 500, 600, 700].map((weight) => `${weight} 1em "Plus Jakarta Sans"`),
+  '1em "Plus Jakarta Sans Variable"',
   ...[400, 600].map((weight) => `${weight} 1em "JetBrains Mono"`)
 ];
 

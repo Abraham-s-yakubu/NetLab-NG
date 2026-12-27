@@ -1,6 +1,7 @@
-// The build replaces the next two lines (see scripts/sw-precache.mjs).
+// The build replaces the next three lines (see scripts/sw-precache.mjs).
 const BUILD_ID = 'dev';
 const PRECACHE_ASSETS = [];
+const FONT_ASSETS = [];
 
 const CACHE_PREFIX = 'netlab-ng-';
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD_ID}`;
@@ -15,17 +16,28 @@ const APP_SHELL = [
   '/icon-512.png'
 ];
 
+// Files under /assets/ have a hash in their name, so a copy saved by the last
+// version is still right. Copying it saves the learner's data on an update.
+async function copySaved(cache, url) {
+  const saved = await caches.match(url, { ignoreVary: true });
+  if (saved) await cache.put(url, saved);
+  return Boolean(saved);
+}
+
+async function install() {
+  const cache = await caches.open(CACHE_NAME);
+  const copied = await Promise.all(PRECACHE_ASSETS.map((url) => copySaved(cache, url)));
+  // Fonts are only kept, never fetched here: Low-data users have none saved.
+  await Promise.all(FONT_ASSETS.map((url) => copySaved(cache, url)));
+  await cache.addAll([
+    // Unhashed files must come from the server so they match this build.
+    ...APP_SHELL.map((url) => new Request(url, { cache: 'reload' })),
+    ...PRECACHE_ASSETS.filter((_, index) => !copied[index])
+  ]);
+}
+
 self.addEventListener('install', (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      cache.addAll([
-        // Unhashed files must come from the server so they match this build.
-        ...APP_SHELL.map((url) => new Request(url, { cache: 'reload' })),
-        // Hashed files never change, so the browser's own copy saves data.
-        ...PRECACHE_ASSETS
-      ])
-    )
-  );
+  event.waitUntil(install());
   // No skipWaiting(): an update takes over once the app is closed, so an open
   // page never loses the files it was built with.
 });

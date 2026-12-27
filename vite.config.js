@@ -11,7 +11,10 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
-          vendor: ['react', 'react-dom']
+          vendor: ['react', 'react-dom'],
+          // Lesson text changes less often than the screens, so an update
+          // usually does not download it again.
+          course: ['./src/lib/course/units.js', './src/lib/course/glossary.js']
         }
       }
     }
