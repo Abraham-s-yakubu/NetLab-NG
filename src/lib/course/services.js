@@ -180,7 +180,7 @@ export const dns = {
 export const web = {
   id: 'web',
   title: 'The web: HTTP and HTTPS',
-  summary: 'Requests, replies and the padlock.',
+  summary: 'Requests, replies and HTTPS.',
   hook: 'You see “404 not found”. Who is talking to you, and what do they mean?',
   cards: [
     {
@@ -215,8 +215,8 @@ export const web = {
       text: 'HTTPS is HTTP inside [[tls|TLS]] encryption. Others on the way cannot read or change what you send, and the server proves it really holds that name.'
     },
     {
-      heading: 'What the padlock does not say',
-      text: 'A padlock means the connection is private, not that the site is honest. A cheat can have HTTPS too. Always read the name in the address carefully.',
+      heading: 'What HTTPS does not promise',
+      text: 'HTTPS means the connection is private, not that the site is honest: a cheat can have it too. Some browsers show a padlock for it, but Chrome no longer does. Always read the name in the address carefully.',
       picture: {
         type: 'parts',
         label: 'In a web address, https is how, example.com is which server, /results is which page',
@@ -257,8 +257,8 @@ export const web = {
       why: 'TLS protects the conversation and checks the name.'
     },
     {
-      prompt: 'A site shows a padlock. Is it certainly honest?',
-      options: ['No, only the connection is protected', 'Yes, cheats cannot get a padlock', 'Yes, if the page also looks professional'],
+      prompt: 'A site’s address starts with https. Is it certainly honest?',
+      options: ['No, only the connection is protected', 'Yes, cheats cannot get HTTPS', 'Yes, if the page also looks professional'],
       answer: 0,
       why: 'A fake site can use HTTPS as well. Check the name.'
     },
@@ -272,7 +272,7 @@ export const web = {
   recap: [
     'A browser sends requests; a server sends responses with status codes.',
     'HTTPS encrypts and checks the server’s name.',
-    'A padlock does not prove a site is honest.'
+    'HTTPS does not prove a site is honest.'
   ],
   tryIt: { page: 'web', label: 'Watch a website load' }
 };

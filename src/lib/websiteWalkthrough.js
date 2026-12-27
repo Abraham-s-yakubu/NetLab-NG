@@ -134,7 +134,7 @@ export const STEPS = [
     explanation:
       'Your phone has checked the certificate against the authorities it trusts, and confirms that both sides have the same keys. It can send its first request straight away.',
     canGoWrong:
-      'If setup messages were changed on the way, this check fails and the connection is dropped. A padlock means the connection is private, not that the site is honest: scam sites can have one too.'
+      'If setup messages were changed on the way, this check fails and the connection is dropped. HTTPS means the connection is private, not that the site is honest: scam sites can use it too.'
   },
   {
     id: 'http-request',

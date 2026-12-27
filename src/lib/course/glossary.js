@@ -215,7 +215,7 @@ export const GLOSSARY = {
   },
   hub: {
     term: 'hub',
-    meaning: 'An old device that repeats everything to every port.'
+    meaning: 'An old device that repeats everything to all its other ports.'
   },
   osi: {
     term: 'OSI model',
