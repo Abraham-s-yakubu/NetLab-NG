@@ -177,7 +177,11 @@ export default function WebsiteWalkthrough() {
               >
                 <span className="w-5 shrink-0 font-mono text-xs text-muted">{i + 1}</span>
                 <span className="shrink-0 font-mono text-sm font-bold text-brand">
-                  <span aria-hidden="true">{item.from === 'phone' ? '→' : '←'}</span>
+                  {item.from === 'phone' ? (
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                  )}
                   <span className="sr-only">{item.from === 'phone' ? 'Sent' : 'Received'}</span>
                 </span>
                 <span className="min-w-0 break-words font-mono text-xs font-semibold">

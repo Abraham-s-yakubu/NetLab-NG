@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { CheckCircle2, XCircle } from 'lucide-react';
 import { buzz, celebrate } from '../../lib/motion.js';
+import ArrowText from '../ArrowText.jsx';
 
 /** Feedback and worked steps, shown after every answer. */
 export default function WorkedSolution({ question, result, note, praise }) {
@@ -49,7 +50,9 @@ export default function WorkedSolution({ question, result, note, praise }) {
               <span className="flex h-5 w-5 shrink-0 items-center justify-center mt-0.5 rounded-full bg-brand font-mono text-xs font-bold text-white">
                 {idx + 1}
               </span>
-              <span className="min-w-0 break-words">{step}</span>
+              <span className="min-w-0 break-words">
+                <ArrowText text={step} />
+              </span>
             </li>
           ))}
         </ol>

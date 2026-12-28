@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, CheckCircle2 } from 'lucide-react';
 import { shuffle } from '../../lib/activities.js';
 import { buzz, celebrate } from '../../lib/motion.js';
+import ArrowText from '../ArrowText.jsx';
 import { FOCUS_RING } from '../ui.js';
 
 const CHOICE = `choice min-h-12 w-full px-3 py-2 text-[15px] font-semibold ${FOCUS_RING}`;
@@ -220,7 +221,11 @@ export default function Activity({ activity, onSlip, onDone }) {
             </p>
           </div>
         ) : (
-          note && <p className="text-[13px] font-semibold">{note}</p>
+          note && (
+            <p className="text-[13px] font-semibold">
+              <ArrowText text={note} />
+            </p>
+          )
         )}
       </div>
       {complete && (
