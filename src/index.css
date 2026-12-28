@@ -61,6 +61,12 @@ html {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
+/* How far a word's meaning must stay from the bars above and below a lesson. */
+.meaning {
+  scroll-margin: 4.5rem 0 8.5rem;
+  scroll-margin-bottom: calc(8.5rem + env(safe-area-inset-bottom));
+}
+
 .above-nav {
   padding-bottom: calc(5rem + env(safe-area-inset-bottom));
 }
